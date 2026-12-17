@@ -1,0 +1,143 @@
+{
+ "name": "greenlidar",
+ "title": "Substrate and vegetation per 1 m cell from airborne green lidar point clouds (marine_v5_final, epoch 94)",
+ "points": {
+  "crs": "EPSG:25833",
+  "features": [
+   "x",
+   "y",
+   "z",
+   "intensity_n",
+   "red",
+   "green",
+   "blue",
+   "return_number",
+   "number_of_returns"
+  ],
+  "withheld": "dropped",
+  "bottom_margin_m": 20.0,
+  "rgb": "16 bit; 8-bit sources are multiplied by 257",
+  "returns_clip": 7,
+  "intensity_n": "the intensity's percentile (0-1) among the survey's seabed and vegetation points: np.interp(intensity, table x, table y), the table from every 7th such point (1001 quantiles) unless one is given"
+ },
+ "window": {
+  "size": 32.0,
+  "stride": 16.0,
+  "cell": 1.0,
+  "max_points": 300000,
+  "tent_floor": 0.05,
+  "note": "square windows on a lattice of the given stride; a window is used when it holds a bottom cell. Each cell's softmax is averaged over the windows that saw it, weighted (1 - |dx|/half) x (1 - |dy|/half) from the window centre, each factor at least tent_floor"
+ },
+ "network": {
+  "type": "SparseBEVNet",
+  "voxel_size": 0.2,
+  "align": 16,
+  "in_channels": 12,
+  "planes": [
+   32,
+   64,
+   96,
+   128,
+   160
+  ],
+  "block_reps": 2,
+  "cell_size": 1.0,
+  "bev_channels": 64,
+  "bev_layers": 3,
+  "heads": {
+   "sub": 4,
+   "veg": 3
+  }
+ },
+ "normalization": {
+  "channels": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "values": [
+   16.0,
+   16.0,
+   20.0,
+   1.0,
+   65535.0,
+   65535.0,
+   65535.0,
+   7.0,
+   7.0
+  ],
+  "note": "voxel features: 0-2 offset from the voxel centre (voxel units), 3-5 centred x, y, z (m), 6-11 the other point features; channels are divided by values"
+ },
+ "outputs": [
+  {
+   "name": "substrate",
+   "head": "sub",
+   "levels": [
+    {
+     "index": 0,
+     "code": "soft",
+     "label": "sediment"
+    },
+    {
+     "index": 1,
+     "code": "mixed",
+     "label": "blandet"
+    },
+    {
+     "index": 2,
+     "code": "stones_boulders",
+     "label": "stein og blokk"
+    },
+    {
+     "index": 3,
+     "code": "bedrock",
+     "label": "fjell"
+    }
+   ]
+  },
+  {
+   "name": "vegetation",
+   "head": "veg",
+   "levels": [
+    {
+     "index": 0,
+     "code": "none",
+     "label": "ingen vegetasjon"
+    },
+    {
+     "index": 1,
+     "code": "eelgrass",
+     "label": "ålegras"
+    },
+    {
+     "index": 2,
+     "code": "brown_algae",
+     "label": "brunalger"
+    }
+   ]
+  }
+ ],
+ "members": [
+  {
+   "name": "marine_v5_final_e94",
+   "weights": "marine_v5_final_e94.safetensors",
+   "sha256": "37f6e7a04bd919458cccbce77ee1ca347be77240e80c425d731fb8c1f3d6431f",
+   "source_checkpoint": "epoch=94-step=47500.ckpt",
+   "source_sha256": "8c2b24e95e613672cf498130ca71ad7ba0fdbb14455361a72ce337a4c21b3e66",
+   "epoch": 94,
+   "global_step": 47500,
+   "training_config": "configs/training/greenlidar/config_marine_v5_final.yaml"
+  }
+ ],
+ "provenance": {
+  "trained_with": "pcml (Field Geospatial), SparseBEVNet: 0.2 m voxels, sparse residual U-Net (pure PyTorch), 1 m bird's-eye cells, 2D CNN, two heads",
+  "labels": "airborne green lidar label polygons of six surveys (Tromøya, Runde, Bliksvær, Helligvær, Fauske, Fjøløy), substrate in four classes and vegetation in three, vegetation type unknown allowed as a partial label",
+  "delivered_run": "every survey predicted with 32 m windows, stride 16 m, batches of 4, bf16 autocast on GPU; the epoch with the best validation loss (94 of 100)"
+ }
+}

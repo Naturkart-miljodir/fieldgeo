@@ -1,0 +1,17 @@
+[
+ {
+  "file": "cloud.laz",
+  "source": "Airborne green lidar Fjøløy 2021 (MGK ALB pilot, Kartverket, hoydedata.no), classified point cloud (26 seabed, 27 water surface, 29 vegetation), RGB from the 2021 orthophoto",
+  "how": "points in (-39197, 6589567, -38701, 6590063) EPSG:25833, standard LAS dimensions only; 0 points more than 30 m below the water surface removed (surface at the 95th percentile of class 27, z -0.26 m)"
+ },
+ {
+  "file": "depth.tif",
+  "source": "Water depth per 1 m cell (water surface minus seabed, metres, positive down) from the same point cloud",
+  "how": "cut to (-39197, 6589567, -38701, 6590063) EPSG:25833 on the source's 1 m grid; 0 cells deeper than 30 m left empty"
+ },
+ {
+  "file": "intensity_table.json",
+  "source": "the survey's intensity table of the delivered prediction",
+  "how": "intensity -> intensity_n of the delivered prediction input, 2306 intensities"
+ }
+]

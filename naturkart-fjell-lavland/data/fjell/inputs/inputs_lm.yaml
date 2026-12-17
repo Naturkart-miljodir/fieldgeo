@@ -1,0 +1,8 @@
+# Input rasters for `naturkart predict --model models/fjell/lm` on the fjell test area (paths relative to this
+# file): the LM model was run with orthophoto 1 and AlphaEarth 2024 only (one member). See inputs.yaml for
+# the sources of the rasters.
+rgb: rgb_1.tif
+rgb_dino: dino_rgb_1.tif
+dtm: dtm.tif
+dtm_dino: dino_dtm_vat.tif
+ae: ae_2024.tif

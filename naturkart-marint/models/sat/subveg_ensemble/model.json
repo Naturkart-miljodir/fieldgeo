@@ -1,0 +1,256 @@
+{
+ "name": "sat_subveg",
+ "title": "Substrate and vegetation from Sentinel-2, AlphaEarth and bathymetry: 5-seed ensemble without HB19 labels (delivered nkm-satellitt-habitat 1-anbefalt-utenhb19)",
+ "window": {
+  "size": 1024,
+  "stride": 768,
+  "overlap": 128,
+  "resolution": 10.0,
+  "writer": "blend",
+  "origin": [
+   7230.0,
+   6550.0
+  ],
+  "origin_crs": "EPSG:32633",
+  "origin_note": "upper-left corner of one window of the delivered national run (geoml-predict over the coastal AOI); windows are placed on this lattice, so the prediction of any area repeats the delivered map"
+ },
+ "inputs": {
+  "s2": {
+   "description": "Sentinel-2 L2A median mosaic May-August 2024-2025 (25-75 % percentile composite), 12 bands B01-B12 without B10, 10 m, uint16 reflectance x 10000 + 1000 (raw integers; scale/offset not applied)",
+   "bands": 12
+  },
+  "ae": {
+   "description": "AlphaEarth satellite embedding 2025, 64 bands, 10 m, float32",
+   "bands": 64
+  },
+  "bathy": {
+   "description": "bathymetry, 50 m, uint16 raw integers (depth = raw x 0.0237381 - 1550.024 m; scale/offset not applied), read at 10 m (nearest)",
+   "bands": 1
+  }
+ },
+ "preprocessing": {
+  "s2": [
+   {
+    "op": "normalize",
+    "mean": [
+     1601,
+     1634,
+     1700,
+     1627,
+     1874,
+     2346,
+     2468,
+     2532,
+     2573,
+     2575,
+     1963,
+     1571
+    ],
+    "std": [
+     914,
+     946,
+     985,
+     985,
+     1083,
+     1293,
+     1347,
+     1387,
+     1410,
+     1437,
+     846,
+     510
+    ]
+   }
+  ],
+  "bathy": [
+   {
+    "op": "normalize",
+    "mean": [
+     65535
+    ],
+    "std": [
+     2000
+    ]
+   }
+  ]
+ },
+ "network": {
+  "type": "segmentation_models_pytorch.Unet",
+  "encoder_name": "timm-efficientnet-b0",
+  "encoder_depth": 5,
+  "decoder_use_batchnorm": false,
+  "decoder_channels": [
+   128,
+   96,
+   64,
+   32,
+   16
+  ],
+  "in_channels": 77,
+  "classes": 9
+ },
+ "outputs": [
+  {
+   "name": "substrate",
+   "levels": [
+    {
+     "index": 0,
+     "code": "soft",
+     "label": "sediment",
+     "color": [
+      212,
+      160,
+      23
+     ]
+    },
+    {
+     "index": 1,
+     "code": "mixed",
+     "label": "blandet",
+     "color": [
+      156,
+      107,
+      48
+     ]
+    },
+    {
+     "index": 2,
+     "code": "stones_boulders",
+     "label": "stein og blokk",
+     "color": [
+      127,
+      147,
+      168
+     ]
+    },
+    {
+     "index": 3,
+     "code": "bedrock",
+     "label": "fjell",
+     "color": [
+      79,
+      79,
+      79
+     ]
+    },
+    {
+     "index": 4,
+     "code": "no_signal",
+     "label": "ingen gjenkjennelig signal",
+     "color": [
+      31,
+      78,
+      121
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vegetation",
+   "levels": [
+    {
+     "index": 0,
+     "code": "none",
+     "label": "ingen vegetasjon",
+     "color": [
+      186,
+      177,
+      156
+     ]
+    },
+    {
+     "index": 1,
+     "code": "eelgrass",
+     "label": "ålegras",
+     "color": [
+      46,
+      158,
+      95
+     ]
+    },
+    {
+     "index": 2,
+     "code": "brown_algae",
+     "label": "brunalger",
+     "color": [
+      122,
+      92,
+      30
+     ]
+    },
+    {
+     "index": 3,
+     "code": "no_signal",
+     "label": "ingen gjenkjennelig signal",
+     "color": [
+      31,
+      78,
+      121
+     ]
+    }
+   ]
+  }
+ ],
+ "members": [
+  {
+   "name": "seed42",
+   "weights": "seed42.safetensors",
+   "sha256": "e296c766d7782358c8ce4d6e9d9b5e098df978fd7e4324ab9d9f8f0be55deacb",
+   "source_checkpoint": "epoch=65-step=13200.ckpt",
+   "source_sha256": "5703bb4a419ff2128f171729ed3305ffadba0e1c9773dec635496d781d3dadd3",
+   "epoch": 65,
+   "global_step": 13200,
+   "training_config": "configs/training/sat/config_subveg_no_hb19.yaml",
+   "seed": 42
+  },
+  {
+   "name": "seed1",
+   "weights": "seed1.safetensors",
+   "sha256": "f9a30921246f7e06bfb7e69b21674d6620300abfc7b8fa97a5e3c0aebac3f3ef",
+   "source_checkpoint": "epoch=84-step=17000.ckpt",
+   "source_sha256": "d33ff54b4a9484fd97c0b336b60b4fea87881343b2cb6ca34b3fe84905450c16",
+   "epoch": 84,
+   "global_step": 17000,
+   "training_config": "configs/training/sat/config_subveg_no_hb19.yaml",
+   "seed": 1
+  },
+  {
+   "name": "seed2",
+   "weights": "seed2.safetensors",
+   "sha256": "cae222cba10a1d3971e11fd9d2ff8f3167f1d3e7370dcecb0b6a675712fa9c1e",
+   "source_checkpoint": "epoch=39-step=8000.ckpt",
+   "source_sha256": "66fcb1830c287a35e54a04bace62f3639b287a7907f0476da97bb725eaab0611",
+   "epoch": 39,
+   "global_step": 8000,
+   "training_config": "configs/training/sat/config_subveg_no_hb19.yaml",
+   "seed": 2
+  },
+  {
+   "name": "seed3",
+   "weights": "seed3.safetensors",
+   "sha256": "06d92c9b7e8d71ed32c0237148dad59964f70c8cc4b9f1d1ba93dd588981c470",
+   "source_checkpoint": "epoch=94-step=19000.ckpt",
+   "source_sha256": "b5cbf1b866bdf018dc7e1bcc873cbc038e0b2bcbec699bcdb9fa5e6be97646df",
+   "epoch": 94,
+   "global_step": 19000,
+   "training_config": "configs/training/sat/config_subveg_no_hb19.yaml",
+   "seed": 3
+  },
+  {
+   "name": "seed4",
+   "weights": "seed4.safetensors",
+   "sha256": "0571167d70b50eaa88c7e7cfd1d4faca0eee352dc102bf975ce1e636304b1f14",
+   "source_checkpoint": "epoch=97-step=19600.ckpt",
+   "source_sha256": "0908e845ca4223237e023d8e907134ce8b2a9b4598e9150a5908d6aaf4947f8c",
+   "epoch": 97,
+   "global_step": 19600,
+   "training_config": "configs/training/sat/config_subveg_no_hb19.yaml",
+   "seed": 4
+  }
+ ],
+ "provenance": {
+  "trained_with": "geoml (Field Geospatial), version of 20 November 2026",
+  "labels": "the training-label database of 13 November 2026 without the Naturbase eelgrass (HB19), in substrate and vegetation classes (delivered as nkm-satellitt-habitat-annoteringer)",
+  "delivered_run": "the national prediction of 22 November 2026 over the coastal prediction area: 1024 px windows every 768 px on the lattice of window.origin, mean of the 5 members' probabilities; habitat by merge rule C, polygons by scenario T19"
+ }
+}

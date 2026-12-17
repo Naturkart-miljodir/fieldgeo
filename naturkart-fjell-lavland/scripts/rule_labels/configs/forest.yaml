@@ -1,0 +1,68 @@
+# Forest and mire candidates: NA-VM01 sterkt endret torvmark, NA-TM05 ny løs fastmark på drenert våtmark |
+# NA-VI01 klart endret våtmarksskogsmark (one of them), NA-VB01 myr- og sumpskogsmark, NA-VF01 nedbørsmyr-skogsmark,
+# NA-VF02 strandsumpskogsmark, NA-TF02 flomskogsmark, NA-TI01 klart endret skogsmark | NA-TM06 sterkt endret
+# skogsmark (one of them), NA-TI01 klart endret skogsmark.
+# Source batch fgeo_rule_forest_v4_202609 in configs/nin/datasets/naturkart_fgeo_desktop.yaml.
+name: forest
+domain: forest
+res_m: 1
+
+inputs:
+  ditch: <ditch prediction in mires, 0-100 per cell, 1 m (Field Geospatial's ditch model)>
+  dtm: <national 1 m DTM (Kartverket)>
+  chm: <national 1 m canopy height model (DSM minus DTM)>
+  dtw: <depth to water (NIBIO markfuktighetskart), int16 cm>
+  naturskog: <naturskog probability (NIBIO naturskog map), 0-100>
+  grunnkart: <Nasjonalt grunnkart for arealanalyse, FileGDB with layer grunnkartflate>
+  losmasser: <NGU Løsmasser, layer LosmasseFlate>
+  flood: <NVE flomaktsomhetsområder, layer FlomAktsomhetOmr>
+  fylker: <Kartverket fylker, layer fylke>
+
+params:
+  ditch_smooth_m: 20
+  ditch_density_scale: 5
+  ditch_mask_threshold: 30  # ditch prediction from which a cell is a ditch, left out of the slope
+  ditch_mask_dilate_px: 3
+  slope_median_px: 40
+  canopy_height_min_m: 2
+  canopy_smooth_m: 15
+  canopy_height_window_px: 11
+  dtw_nodata: -1
+  naturskog_nodata: 255
+  lake_min_area_m2: 1000000
+  lake_buffer_m: 50
+  lake_max_height_above_m: 2
+  myr_buffer_m: 50
+  open_bog_min_area_m2: 50000
+  open_bog_buffer_m: 50
+  farmland_buffer_m: 30
+  ferskvann_buffer_m: 50
+  gran_outside_range_fylkesnummer: [11, 15, 18, 46, 55, 56]  # Rogaland, Møre og Romsdal, Nordland, Vestland, Troms, Finnmark
+  # grunnkart arealdekkekode
+  grunnkart_skog_codes: [31, 32, 33, 34, 35]  # gran, furu, lauv, barblanding, blanding
+  grunnkart_skog_gran_codes: [31]
+  grunnkart_skog_lauv_codes: [33]
+  grunnkart_myr_codes: [60, 61, 62, 63, 64, 65]  # åpen myr; tresatt myr gran, furu, lauv, barblanding, blanding
+  grunnkart_myr_conifer_codes: [62, 64]
+  grunnkart_open_myr_codes: [60]
+  grunnkart_farmland_codes: [21, 22, 23]  # fulldyrka, overflatedyrka, åpen innmarksbeite
+  grunnkart_ferskvann_codes: [81, 82, 83, 84]  # elv/bekk, innsjø/tjern, kanal, regulert innsjø/tjern
+  grunnkart_lake_codes: [82, 84]
+  grunnkart_organisk_codes: [45]  # grunnkart grunnforholdkode: organiske jordlag
+  fluvial_losmasse_codes: [50, 51, 52, 56, 57, 206]  # NGU losmassetype
+
+rules:
+  NA-VM01: (ditch_density >= 0.3) & (slope <= 4) & (canopy_fraction < 0.2) & grunnkart_myr
+  "NA-TM05|NA-VI01": (ditch_density >= 0.3) & (canopy_fraction >= 0.3) & grunnkart_myr
+  NA-VB01: (naturskog_prob > 50) & (dtw < 1) & (slope <= 6) & (canopy_fraction >= 0.2) & grunnkart_skog & ~fluvial_deposit & (ditch_density < 0.05) & ~near_large_lake & ~near_ferskvann
+  NA-VF01: grunnkart_myr_conifer & near_open_bog & (ditch_density < 0.05) & (slope <= 4) & (canopy_fraction >= 0.05) & (canopy_fraction < 0.7) & (canopy_height <= 10)
+  NA-VF02: near_large_lake & (dtw < 2) & (slope <= 6) & (canopy_fraction >= 0.5) & grunnkart_skog_lauv
+  NA-TF02: fluvial_deposit & (naturskog_prob > 50) & (dtw < 3) & (slope <= 6) & (canopy_fraction >= 0.5) & grunnkart_skog & flood_zone & ~near_myr
+  # spruce planted outside its natural range
+  "NA-TI01|NA-TM06": outside_gran_range & grunnkart_skog_gran & (canopy_fraction >= 0.7)
+  # ditched forest on mineral soil
+  NA-TI01: (ditch_density >= 0.5) & grunnkart_skog & ~grunnkart_organisk & (canopy_fraction >= 0.5) & ~near_myr & ~near_farmland
+
+min_area_m2: 2000
+min_area_m2_by_class:
+  NA-VF01: 500

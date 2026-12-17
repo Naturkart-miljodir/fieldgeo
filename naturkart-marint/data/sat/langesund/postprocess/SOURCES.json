@@ -1,0 +1,12 @@
+[
+ {
+  "file": "sea.gpkg",
+  "source": "N50 Kartdata (Kartverket, CC BY 4.0), layer N50_Arealdekke_omrade, objtype Havflate",
+  "how": "dissolved and cut to the predicted box (195225.0, 6549910.0, 199230.0, 6555030.0); 1 polygons, 9.33 km2"
+ },
+ {
+  "file": "tile.gpkg",
+  "source": "the predicted box (aoi_predict.gpkg)",
+  "how": "cut at the 50 km cell lines of the delivered run, one processing tile per cell (tile_id = the cell)"
+ }
+]

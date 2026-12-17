@@ -1,0 +1,60 @@
+# Naturkart fjell desktop mapping by Sallir, as harmonized for the delivered fjell models.
+#
+# Dummy data: the polygons nearest the fjell box, the 2 nearest with registered variabel trinn (LM-SV) and the nearest
+# with a code that is no NiN 3 hovedtype (TX03, dropped). Mapper names replaced by placeholders, comments blanked.
+dataset_id: naturkart_fjell_desktop
+description: Desktop (2D) interpretation from aerial imagery for the naturkart fjell project, delivered by Sallir
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_fjell_desktop/2D_20260608_sallir_labels_cleaned.gpkg
+  batch: fjell_desktop_20260608
+processed_save_path: outputs/nin/harmonized/naturkart_fjell_desktop.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  id: registration_id
+  dato: survey_date
+
+# Source uncertainty columns, captured verbatim into original_uncertainty
+uncertainty_columns:
+  - usikkerhet
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kilde
+  - innsamlingstype
+  - kartlegger
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - kommentar
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - subtype_kode
+  - hovedtype_kode
+
+mapping_scale_default: M005
+
+# Registered variabel trinn (source column -> NiN variabel)
+variabeltrinn_columns:
+  uf: LM-UF
+  ki: LM-KI
+  sv: LM-SV
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "hovedtype_kode.notna() and hovedtype_kode != ''"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

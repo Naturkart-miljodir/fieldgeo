@@ -1,0 +1,167 @@
+[
+ {
+  "file": "grunnkart_burn.gpkg",
+  "source": "Nasjonalt grunnkart for arealanalyse 2025 (not included: FKB-based; see data/README.md); the sea from land_mask_osm.gpkg (OpenStreetMap, ODbL)",
+  "how": "the production schema with the sea only: the crop + 256 m minus land_mask_osm.gpkg, one row per part (4), as hav with the attributes of production's hav rows (class_id 26, okosystemtype_kode 1200; grunnkart_kilde osmCoastline instead of ssbHav); replace by the grunnkart features meeting the crop + 256 m, whole"
+ },
+ {
+  "file": "ssb_5km_tiles.gpkg",
+  "source": "Statistisk rutenett 5000 m (SSB, from Geonorge): statistisk-rutenett-5000m_ssb_25833_20260227.gpkg",
+  "how": "features meeting (250001, 6595001, 252499, 6597499), whole"
+ },
+ {
+  "file": "eea_1km_grid.gpkg",
+  "source": "EEA reference grid 1 km, Norway (EEA), EPSG:3035: NO_1km.gpkg",
+  "how": "features meeting (249744, 6594744, 252756, 6597756), whole"
+ },
+ {
+  "file": "fylker.gpkg",
+  "source": "fylker: Kartverket's kommuner (sea included) dissolved by fylke and cut on the 5 km grid",
+  "how": "features meeting (249744, 6594744, 252756, 6597756), whole"
+ },
+ {
+  "file": "zones/lavland_overgangssone.gpkg",
+  "source": "countrywide delivery area, lavland zone + overgangssone (built on FKB and OpenStreetMap), cut at the national border",
+  "how": "clipped to (250000, 6595000, 252500, 6597500)"
+ },
+ {
+  "file": "land_mask_osm.gpkg",
+  "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL): natural=coastline ways of Geofabrik norway-latest.osm.pbf of 2026-12-02",
+  "how": "land side of the coastline ways (land on their left) plus the islands (closed ways), clipped to the crop + 256 m; the deliveries used a land mask built on FKB and OpenStreetMap"
+ },
+ {
+  "file": "zones/fjell_smooth.gpkg",
+  "source": "countrywide fjell zone (built on FKB and OpenStreetMap), smoothed outline",
+  "how": "clipped to (249744, 6594744, 252756, 6597756)"
+ },
+ {
+  "file": "zones/fjell_coarse.gpkg",
+  "source": "countrywide fjell zone (built on FKB and OpenStreetMap), coarse outline (50 m cell edges)",
+  "how": "clipped to (249744, 6594744, 252756, 6597756)"
+ },
+ {
+  "file": "dtw.tif",
+  "source": "countrywide rule raster: depth to water (cm) (2 of 4198 sources)",
+  "how": "native 1 m grid, window (249744.0, 6594744.0, 252756.0, 6597756.0)"
+ },
+ {
+  "file": "height_above_treeline.tif",
+  "source": "countrywide rule raster: height (m) above the treeline surface (0 of 3094 sources)",
+  "how": "native 1 m grid, window (249744.0, 6594744.0, 252756.0, 6597756.0)"
+ },
+ {
+  "file": "kystlynghei.gpkg",
+  "source": "potential distribution of kystlynghei (Miljødirektoratet), repaired copy",
+  "how": "clipped to (248976, 6593976, 253524, 6598524)"
+ },
+ {
+  "file": "beach_weight.tif",
+  "source": "countrywide rule raster: beach weight (%) for sanddynemark (NA-TE01) (1 of 161 sources)",
+  "how": "native 10 m grid, window (249710.0, 6594710.0, 252790.0, 6597790.0)"
+ },
+ {
+  "file": "beach_weight.vrt",
+  "source": "countrywide rule raster: beach weight (%) for sanddynemark (NA-TE01)",
+  "how": "1 m VRT over beach_weight.tif, source element as production"
+ },
+ {
+  "file": "raised_beach.tif",
+  "source": "countrywide rule raster: raised gravel and stone beaches (Troms and Finnmark) (0 of 212 sources)",
+  "how": "native 1 m grid, window (249744.0, 6594744.0, 252756.0, 6597756.0)"
+ },
+ {
+  "file": "dist_water.tif",
+  "source": "countrywide rule raster: distance (m) to the sea, a lake or a river of the grunnkart (1 of 236 sources)",
+  "how": "native 10 m grid, window (249710.0, 6594710.0, 252790.0, 6597790.0)"
+ },
+ {
+  "file": "dist_water.vrt",
+  "source": "countrywide rule raster: distance (m) to the sea, a lake or a river of the grunnkart",
+  "how": "1 m VRT over dist_water.tif, source element as production"
+ },
+ {
+  "file": "height_above_water.tif",
+  "source": "countrywide rule raster: height (m) above the nearest sea (at highest astronomical tide), lake or river of the grunnkart (1 of 236 sources)",
+  "how": "native 10 m grid, window (249710.0, 6594710.0, 252790.0, 6597790.0)"
+ },
+ {
+  "file": "height_above_water.vrt",
+  "source": "countrywide rule raster: height (m) above the nearest sea (at highest astronomical tide), lake or river of the grunnkart",
+  "how": "1 m VRT over height_above_water.tif, source element as production"
+ },
+ {
+  "file": "dist_sea.tif",
+  "source": "countrywide rule raster: distance (m) to salt water (1 of 236 sources)",
+  "how": "native 10 m grid, window (249710.0, 6594710.0, 252790.0, 6597790.0)"
+ },
+ {
+  "file": "dist_sea.vrt",
+  "source": "countrywide rule raster: distance (m) to salt water",
+  "how": "1 m VRT over dist_sea.tif, source element as production"
+ },
+ {
+  "file": "dist_hat_line.tif",
+  "source": "countrywide rule raster: distance (m) to the highest astronomical tide (HAT) line (2 of 2904 sources)",
+  "how": "native 2 m grid, window (249738.0, 6594738.0, 252762.0, 6597762.0)"
+ },
+ {
+  "file": "dist_hat_line.vrt",
+  "source": "countrywide rule raster: distance (m) to the highest astronomical tide (HAT) line",
+  "how": "1 m VRT over dist_hat_line.tif, source element as production"
+ },
+ {
+  "file": "dist_sand.tif",
+  "source": "countrywide rule raster: distance (m) to NGU sand deposits (1 of 236 sources)",
+  "how": "native 10 m grid, window (249710.0, 6594710.0, 252790.0, 6597790.0)"
+ },
+ {
+  "file": "dist_sand.vrt",
+  "source": "countrywide rule raster: distance (m) to NGU sand deposits",
+  "how": "1 m VRT over dist_sand.tif, source element as production"
+ },
+ {
+  "file": "nedborsmyr_boost.tif",
+  "source": "countrywide rule raster: boost factor for nedbørsmyr (NA-VC01), stored as 5 x the factor (0 of 601 sources)",
+  "how": "native 1 m grid, window (249744.0, 6594744.0, 252756.0, 6597756.0)"
+ },
+ {
+  "file": "hat.tif",
+  "source": "countrywide rule raster: highest astronomical tide (m), from Kartverket's water-level data (1 of 236 sources)",
+  "how": "native 10 m grid, window (249710.0, 6594710.0, 252790.0, 6597790.0)"
+ },
+ {
+  "file": "hat.vrt",
+  "source": "countrywide rule raster: highest astronomical tide (m), from Kartverket's water-level data",
+  "how": "1 m VRT over hat.tif, source element as production"
+ },
+ {
+  "file": "latitude.tif",
+  "source": "countrywide rule raster: latitude (degrees) of 1 km cells (1 of 1 sources)",
+  "how": "native 1000 m grid, window (248000.0, 6593000.0, 254000.0, 6599000.0)"
+ },
+ {
+  "file": "latitude.vrt",
+  "source": "countrywide rule raster: latitude (degrees) of 1 km cells",
+  "how": "1 m VRT over latitude.tif, source element as production"
+ },
+ {
+  "file": "height_above_hat.vrt",
+  "source": "countrywide rule raster: the 1 m DTM minus the highest astronomical tide (m)",
+  "how": "same pixel function over the crops"
+ },
+ {
+  "file": "hat_levels.csv",
+  "source": "highest astronomical tide (m above NN2000) from Kartverket's tide and water level API (©Kartverket, CC BY 4.0)",
+  "how": "the 4 points the tide surface of the example draws on, of one point per 25 km square"
+ },
+ {
+  "file": "ngu_losmasser.gpkg",
+  "source": "Løsmasser (superficial deposits), layer LosmasseFlate, Norges geologiske undersøkelse (NGU): Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Norges geologiske undersøkelse (NGU)",
+  "how": "columns losmassetype and losmassetype_navn; polygons clipped to the example box + 1000 m"
+ },
+ {
+  "file": "water_osm.gpkg",
+  "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL): Geofabrik norway-latest.osm.pbf of 2026-12-02",
+  "how": "water polygons for the rule builders, clipped to (244500, 6589500, 258000, 6603000) (the crop + 5.5 km): the sea from the natural=coastline ways (land on their left) as okosystemtype_kode 1200; natural=water, waterway=riverbank and landuse=reservoir areas as lakes (0910) or, with water=river/canal/stream/ditch/rapids or waterway=riverbank, river areas (0810); the shipped rule layers used the water of Nasjonalt grunnkart for arealanalyse"
+ }
+]

@@ -1,0 +1,4 @@
+"review_unit","class","polygon_ids","qa_choice","qa_verdict","qa_suggested_hovedtype","qa_comment","reviewer","reviewed_at","deck","slide"
+"3","NA-TC08","naturkart_fjell_fieldwork_fcadd07441240451","moderat snøleie (ab)","keep","","","Reviewer A","2026-12-16T10:02:11.204Z","example_fjell_snowbed","1"
+"1","NA-VC04","naturkart_fjell_fieldwork_44e00373055ea4da","ekstremsnøleie (ef)","keep","","snow lies late in the hollow, sparse vegetation","Reviewer A","2026-12-16T10:03:05.517Z","example_fjell_snowbed","2"
+"2","NA-TC08","naturkart_fjell_fieldwork_91ca04a49b5063c5","moderat snøleie (ab)","keep","","melts out early on the open slope","Reviewer A","2026-12-16T10:04:40.862Z","example_fjell_snowbed","3"

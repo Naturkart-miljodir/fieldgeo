@@ -1,0 +1,56 @@
+# Class systems: one block per delivered product.
+#
+# Each entry is a class index -> {code, label, color}. `code` is the class name of the delivered product, `label` its
+# Norwegian description, `color` an RGB(A) triple/quad used for the embedded TIFF colour table and the generated QGIS
+# styles. Alpha defaults to 255; index 255 is the nodata sentinel and is rendered transparent automatically.
+
+# Satellite habitat map (marinkart sat postprocess): the habitat bands made from the two heads by the merge rule, in
+# the band order of the delivered habitat raster. 5 ANTHRO is not modelled; it only comes from the burn layer (floating
+# docks), its band is 0 everywhere.
+marint:
+  0: { code: "ROCK", label: "fast bunn", color: [178, 178, 178] }
+  1: { code: "SEDIMENT", label: "sediment", color: [172, 245, 213] }
+  2: { code: "ALGAE", label: "alger", color: [153, 102, 51] }
+  3: { code: "ANGIO", label: "ålegras", color: [167, 253, 103] }
+  4: { code: "DEEP", label: "dypt, ingen synlig bunn", color: [20, 67, 106] }
+  5: { code: "ANTHRO", label: "menneskeskapt, fra FKB", color: [3, 122, 201] }
+
+# The two heads of the satellite model (marinkart sat predict), in output channel order.
+sat_substrate:
+  0: { code: "soft", label: "sediment", color: [212, 160, 23] }
+  1: { code: "mixed", label: "blandet", color: [156, 107, 48] }
+  2: { code: "stones_boulders", label: "stein og blokk", color: [127, 147, 168] }
+  3: { code: "bedrock", label: "fjell", color: [79, 79, 79] }
+  4: { code: "no_signal", label: "ingen gjenkjennelig signal", color: [31, 78, 121] }
+sat_vegetation:
+  0: { code: "none", label: "ingen vegetasjon", color: [186, 177, 156] }
+  1: { code: "eelgrass", label: "ålegras", color: [46, 158, 95] }
+  2: { code: "brown_algae", label: "brunalger", color: [122, 92, 30] }
+  3: { code: "no_signal", label: "ingen gjenkjennelig signal", color: [31, 78, 121] }
+
+# The two heads of the airborne green lidar model (marinkart greenlidar predict), in output channel order.
+lidar_substrate:
+  0: { code: "soft", label: "sediment", color: [172, 245, 213] }
+  1: { code: "mixed", label: "blandet", color: [227, 199, 122] }
+  2: { code: "stones_boulders", label: "stein og blokk", color: [140, 140, 140] }
+  3: { code: "bedrock", label: "fjell", color: [77, 77, 77] }
+lidar_vegetation:
+  0: { code: "none", label: "ingen vegetasjon", color: [217, 217, 217] }
+  1: { code: "eelgrass", label: "ålegras", color: [167, 253, 103] }
+  2: { code: "brown_algae", label: "brunalger", color: [153, 102, 51] }
+
+# Airborne green lidar habitat map (marinkart greenlidar postprocess).
+lidar_habitat:
+  0: { code: "SEDIMENT", label: "sediment, uten vegetasjon", color: [232, 207, 128] }
+  1: { code: "ANGIO", label: "ålegras", color: [64, 163, 77] }
+  2: { code: "BROWN_ALGAE", label: "brunalger", color: [140, 90, 40] }
+  3: { code: "UNDERWATER_ROCK", label: "bart fjell eller stein", color: [150, 150, 150] }
+  4: { code: "NO_SIGNAL", label: "ingen gjenkjennelig signal", color: [31, 58, 104] }
+
+# Helofytter (reed beds) and littoral basins: binary models, background and the class.
+helofytt:
+  0: { code: "background", label: "bakgrunn", color: [0, 0, 0, 0] }
+  1: { code: "helofytt", label: "helofyttsump", color: [196, 214, 0] }
+littoralbasseng:
+  0: { code: "background", label: "bakgrunn", color: [0, 0, 0, 0] }
+  1: { code: "littoralbasseng", label: "littoralbasseng", color: [0, 150, 220] }

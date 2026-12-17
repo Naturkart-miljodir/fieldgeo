@@ -1,0 +1,551 @@
+# Training config of the delivered lavland hovedtype models (geoml LightningCLI). Kept for documentation: training
+# needs geoml, which is not part of naturkart, and the paths are placeholders:
+# <data>/ is the folder with the inputs, the rasters named as in data/<domain>/inputs/.
+# The heads in models/lavland/hovedtype: v143.safetensors to v145.safetensors are this config with seed 4, 9 and 10
+# and max_epochs 400, stopped after epoch 319 (last checkpoint); v146.safetensors and v147.safetensors are fine-tunes
+# with this config (seed 11 and 12, lr 1e-4, max_epochs 80, stopped after epoch 59) of two models trained with an
+# earlier version of it. At training time ae_2023.tif held a copy of the AlphaEarth 2021 data.
+seed_everything: 42
+
+# AdamW + cosine 1e-3 -> 1e-4. Parameters tagged with lr_scale (none here: both DINOv3 backbones are frozen)
+# get lr * lr_scale and anneal to the same fraction of their own start lr
+optimizer:
+  class_path: geoml.optim.LRScaledAdamW
+  init_args:
+    lr: 0.001
+    weight_decay: 0.01
+
+lr_scheduler:
+  class_path: geoml.optim.GroupCosineAnnealingLR
+  init_args:
+    T_max: 300
+    eta_min_ratio: 0.1
+
+trainer:
+  accelerator: auto
+  max_epochs: 300
+  check_val_every_n_epoch: 5
+  gradient_clip_val: 10
+  log_every_n_steps: 1000
+  benchmark: true
+  accumulate_grad_batches: 1
+  logger:
+    class_path: pytorch_lightning.loggers.TensorBoardLogger
+    init_args:
+      save_dir: logs
+      name: null
+      version: null
+  callbacks:
+  - class_path: geoml.callbacks.WandbCallback
+    init_args:
+      project: lavland
+      # entity: your-wandb-team
+      # tags: [lavland, foundation]
+      metadata:
+        features: "RGB,DTM,CHM,AE"
+        nin_version: "NiN 3.0, labels of the fjell_lavland_onehot recipe"
+        network: "foundation"
+        dtm_encoder: "DINOv3 SAT-493M ViT-L, frozen"
+        dtm_preprocessing: "VATBlend (SW light 45 deg, sky light 0.3, slope 0-70 deg), grey copied to 3 channels"
+        input_normalisation: "DINOv3 SAT mean/std on the RGB and terrain branches"
+        dino_precision: "bf16 autocast on both frozen DINOv3 backbones"
+        chm: "decoder identity channels at 1 m and 8 m (log1p, max 40 m)"
+        loss: CE
+        class_weights: "per class, tuned on the validation confusion matrix (overpredicted classes lower); half weight for the burned-in classes 23-26"
+        ae_years: "2023-2025 in training, 2024 in val/test/predict, read at 8 m"
+        input_drop: "none"
+        ortho: "training: ortho 1 or ortho 2 at random per draw; val/test/predict: ortho 1"
+  - class_path: pytorch_lightning.callbacks.ModelCheckpoint
+    init_args:
+      monitor: val/F1
+      mode: max
+      save_top_k: 3
+      save_last: true
+      filename: '{epoch}-{step}'
+  - class_path: geoml.callbacks.ExportTorchModel
+    init_args:
+      monitor: val/F1
+      mode: max
+      top_k: 3
+
+model:
+  loss:
+    class_path: geoml.losses.GeomlLossWrapper
+    init_args:
+      prediction_key: nin_pred
+      label_key: nin
+      mask_keys: [dtm_mask, rgb_mask, ae_mask, nin_mask]
+      loss:
+        class_path: torch.nn.CrossEntropyLoss
+        init_args:
+          reduction: mean
+      class_weights:
+      # One weight per class, tuned on the validation confusion matrix (overpredicted classes lower). The classes
+      # 23-26, which postprocessing burns in from the grunnkart, have half that weight.
+      - 0.7    # 0. Nakent berg
+      - 1.1    # 1. Nakne løsmasser
+      - 2.7    # 2. Åpen grunnlendt mark
+      - 1.4    # 3. Eng
+      - 1.0    # 4. Skog
+      - 0.9    # 5. Flomskogsmark
+      - 0.6    # 6. Strandsumpskogsmark
+      - 0.8    # 7. Wetland forest
+      - 1.6    # 8. Disturbed forest
+      - 1.0    # 9. Ditched forest
+      - 0.9    # 10. Myr
+      - 2.4    # 11. Nedbørsmyr
+      - 0.8    # 12. Sterkt endret torvmark
+      - 0.7    # 13. Strandberg
+      - 0.9    # 14. Løsmasse-strand
+      - 0.7    # 15. Strandeng
+      - 2.4    # 16. Sanddynemark
+      - 1.8    # 17. Hei
+      - 0.7    # 18. Rasmark
+      - 2.1    # 19. Rasmarkeng
+      - 2.6    # 20. Aktiv skredmark
+      - 0.7    # 21. Åpen flomfastmark
+      - 2.2    # 22. Flommarkseng
+      - 0.7    # 23. Jordbruk
+      - 0.2    # 24. Urban
+      - 0.8    # 25. Urban grønt
+      - 0.4    # 26. Vann
+  network:
+    class_path: geoml.networks.fm.FoundationModelNetwork
+    init_args:
+      prediction_key: nin_pred
+      backbones:
+      - class_path: geoml.networks.fm.TransformersBackbone
+        init_args:
+          model_name: facebook/dinov3-vitl16-pretrain-sat493m
+          feature_key: rgb
+          out_indices: [23]
+          pool_scales: [1]
+          freeze: true
+          bf16: true   # bfloat16 autocast on the frozen backbone
+      # Terrain encoder: frozen DINOv3 on a grey render of the DTM
+      - class_path: geoml.networks.fm.TransformersBackbone
+        init_args:
+          model_name: facebook/dinov3-vitl16-pretrain-sat493m
+          feature_key: dtm
+          out_indices: [23]
+          pool_scales: [1]
+          freeze: true
+          bf16: true   # bfloat16 autocast on the frozen backbone
+      - class_path: geoml.networks.fm.IdentityBackbone
+        init_args:
+          feature_key: ae
+          channels: 64
+          scale: 8
+          downsample: 8
+      - class_path: geoml.networks.fm.IdentityBackbone
+        init_args:
+          feature_key: rgb
+          channels: 3
+          scale: 1
+      - class_path: geoml.networks.fm.IdentityBackbone
+        init_args:
+          feature_key: dtm
+          channels: 3
+          scale: 1
+      # Canopy height straight to the decoder: per pixel at 1 m, and averaged to
+      # 8 m next to AlphaEarth
+      - class_path: geoml.networks.fm.IdentityBackbone
+        init_args:
+          feature_key: chm
+          channels: 1
+          scale: 1
+      - class_path: geoml.networks.fm.IdentityBackbone
+        init_args:
+          feature_key: chm
+          channels: 1
+          scale: 8
+          downsample: 8
+      fusion:
+        class_path: geoml.networks.fm.ConcatFusion
+        init_args:
+          backbone_channels: [[1024], [1024], [64], [3], [3], [1], [1]]
+          backbone_scales: [[16], [16], [8], [1], [1], [1], [8]]
+      head:
+        class_path: geoml.networks.fm.SimpleSequentialDecoderHead
+        init_args:
+          encoder_channels: [2048, 65, 7]
+          encoder_scales: [16, 8, 1]
+          decoder_channels: [32, 32, 32, 32]
+          n_classes: &n_classes 27
+      pre_processing:
+      - class_path: geoml.transforms.GeomlTransformWrapper
+        init_args:
+          keys: [rgb]
+          transforms:
+          # DINOv3 SAT-493M mean (0.430, 0.411, 0.296) and std (0.213, 0.156, 0.143), on 0-255 values.
+          # v2 Normalize, because torch.export cannot trace the v1 one
+          - class_path: torchvision.transforms.v2.Normalize
+            init_args:
+              mean: [109.65, 104.805, 75.48]
+              std: [54.315, 39.78, 36.465]
+      # DTM -> grey render in [0, 1], copied to 3 channels and normalised like a
+      # greyscale satellite image for DINOv3
+      - class_path: geoml.transforms.GeomlTransformWrapper
+        init_args:
+          keys: [dtm]
+          transforms:
+          - class_path: geoml.transforms.VATBlend   # SW light 45 deg, sky light 0.3, slope 0-70 deg
+      - class_path: geoml.transforms.StackInput
+        init_args:
+          input_keys: [dtm, dtm, dtm]
+          output_key: dtm
+      - class_path: geoml.transforms.GeomlTransformWrapper
+        init_args:
+          keys: [dtm]
+          transforms:
+          - class_path: torchvision.transforms.v2.Normalize
+            init_args:
+              mean: [0.430, 0.411, 0.296]
+              std: [0.213, 0.156, 0.143]
+      - class_path: geoml.transforms.GeomlTransformWrapper
+        init_args:
+          keys: [chm]
+          transforms:
+          - class_path: geoml.transforms.Log1pNormalize
+            init_args:
+              max: 40               # canopy height 0-40 m -> [0, 1], log scaled
+  metrics:
+    F1:
+      class_path: geoml.metrics.GeomlMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassF1Score
+          init_args:
+            num_classes: *n_classes
+            average: macro
+        prediction_key: nin_pred
+        label_key: nin
+        mask_keys: [rgb_mask, dtm_mask, ae_mask, nin_mask]
+    F1_W:
+      class_path: geoml.metrics.GeomlMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassF1Score
+          init_args:
+            num_classes: *n_classes
+            average: weighted
+        prediction_key: nin_pred
+        label_key: nin
+        mask_keys: [rgb_mask, dtm_mask, ae_mask, nin_mask]
+    CM:
+      class_path: geoml.metrics.GeomlMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassConfusionMatrix
+          init_args:
+            num_classes: *n_classes
+            normalize: 'none'
+        prediction_key: nin_pred
+        label_key: nin
+        mask_keys: [rgb_mask, dtm_mask, ae_mask, nin_mask]
+    CM_norm:
+      class_path: geoml.metrics.GeomlMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassConfusionMatrix
+          init_args:
+            num_classes: *n_classes
+            normalize: 'true'
+        prediction_key: nin_pred
+        label_key: nin
+        mask_keys: [rgb_mask, dtm_mask, ae_mask, nin_mask]
+  augmentations:
+  # RGB augments
+  - class_path: geoml.transforms.GeomlAugmentationWrapper
+    init_args:
+      keys: [rgb]
+      normalize: 255
+      augmentations:
+      - class_path: torchvision.transforms.v2.ColorJitter
+        init_args:
+          brightness: 0.2
+          contrast: 0.2
+          saturation: 0.2
+          hue: 0.05
+      - class_path: torchvision.transforms.v2.GaussianBlur
+        init_args:
+          kernel_size: 3
+          sigma: [0.1, 0.5]
+      - class_path: torchvision.transforms.v2.GaussianNoise
+        init_args:
+          mean: 0.0
+          sigma: 0.01
+          clip: false
+      - class_path: torchvision.transforms.v2.RandomAdjustSharpness
+        init_args:
+          sharpness_factor: 1.5
+          p: 0.3
+      - class_path: torchvision.transforms.v2.RandomEqualize
+        init_args:
+          p: 0.2
+  # DTM augments
+  - class_path: geoml.transforms.GeomlAugmentationWrapper
+    init_args:
+      keys: [dtm]
+      augmentations:
+      - class_path: torchvision.transforms.v2.GaussianBlur
+        init_args:
+          kernel_size: 3
+          sigma: [0.1, 0.5]
+      - class_path: torchvision.transforms.v2.GaussianNoise
+        init_args:
+          mean: 0.0
+          sigma: 0.01
+          clip: false
+  # AE augments
+  - class_path: geoml.transforms.GeomlAugmentationWrapper
+    init_args:
+      keys: [ae]
+      augmentations:
+      - class_path: geoml.transforms.RandomFeatureRotation
+        init_args:
+          epsilon: 0.2
+          p: 1
+  # geometric augments
+  - class_path: geoml.transforms.GeomlAugmentationWrapper
+    init_args:
+      keys: [rgb, dtm, chm, nin, ae, rgb_mask, dtm_mask, chm_mask, nin_mask, ae_mask]
+      augmentations:
+      - class_path: torchvision.transforms.v2.RandomHorizontalFlip
+        init_args:
+          p: 0.5
+      - class_path: torchvision.transforms.v2.RandomVerticalFlip
+        init_args:
+          p: 0.5
+      - class_path: torchvision.transforms.v2.RandomAffine
+        init_args:
+          degrees: [-10, 10]
+          translate: [0.1, 0.1]
+          scale: [0.9, 1.1]
+
+data:
+  train_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds & chm_ds & ae_ds & nin_ds
+      datasets:
+        # Each training window is listed once per ortho mosaic, so every draw takes a random one: ortho 1 (nodata 0)
+        # or ortho 2 (nodata 255), built from partly different Norgeibilder projects; val/test/predict use ortho 1
+        rgb_ds:
+          class_path: geoml.datasets.MultiRasterDataset
+          init_args:
+            raster_pattern_list:
+            - <data>/rgb_1.tif
+            - <data>/rgb_2.tif
+            name: rgb
+            bbox_coverage: true
+        dtm_ds: &dtm_ds
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: <data>/dtm.tif
+            name: dtm
+            bbox_coverage: true
+        chm_ds: &chm_ds
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            # canopy height model: DSM - DTM
+            raster_path: <data>/chm.tif
+            name: chm
+            bbox_coverage: true
+        # Each training window is listed once per AlphaEarth year, so every draw
+        # takes a random year; val/test/predict use 2024 (ae_ds below)
+        ae_ds:
+          class_path: geoml.datasets.MultiRasterDataset
+          init_args:
+            raster_pattern_list:
+            - <data>/ae_2023.tif
+            - <data>/ae_2024.tif
+            - <data>/ae_2025.tif
+            name: ae
+            bbox_coverage: true
+            network_read_scale: 8
+        nin_ds:
+          class_path: geoml.datasets.VectorDataset
+          init_args:
+            shapes_path: <data>/fjell_lavland_onehot_20261028.parquet
+            aoi_path:
+            - <data>/splits_0-7.gpkg
+            # lavland zone = lavland + overgangssone, plus the sea within 1 km of it, so that the NA-S sea polygons
+            # near the coast are kept
+            - <data>/lavland_overgangssone_sea.gpkg
+            # Left out: external mappings that no expert checked, ANO points, the FiftyOne negatives and FKB-derived
+            # fastmarksskogsmark (NA-TB01). Polygons kept by an expert review (kept_by_review) come in from any source.
+            filter: &nin_filter "(dataset_id not in ('md_naturtyper', 'natur_i_vern', 'naturkart_marint_niva', 'ano_250m2', 'naturkart_fjell_fiftyone_negatives') and not (dataset_id == 'fgeo_fkb_to_nin_hovedtype' and `NA-TB01` > 0)) or kept_by_review == True"
+            classes: &nin_classes
+            # Bare classes
+            - 'NA-TA01' # Nakent berg
+            - 'NA-TG01' # Nake Loesmasser
+            - 'NA-TA02' # Apen grunnlendt mark
+            - 'NA-TK01' # Eng (semi-naturlig eng)
+            # Forest classes
+            - ['NA-TB01', 'NA-TF01', 'NA-TB01|NA-TF01'] # Skog
+            - 'NA-TF02' # Flomskogsmark
+            - 'NA-VF02' # Strandsumpskogsmark
+            - ['NA-VB01', 'NA-VF01'] # wetland forest (myr- og sumpskogmark, nedborsmyr-skogsmark)
+            - ['NA-TI01', 'NA-TM06', 'NA-TI01|NA-TM06'] # disturbed forest (klart og sterkt endret)
+            - ['NA-TM05', 'NA-VI01', 'NA-TM05|NA-VI01'] # ditched/drained forest (..., ...)
+            # Myr classes
+            - ['NA-VA01', 'NA-VK01', 'NA-VK02', ] # myr (Apen jordvannsmyr, Slottemyr, Semi-naturlig vateng)
+            - 'NA-VC01' # Nedboersmyr
+            - 'NA-VM01' # Sterkt endret torvmark (ditched wetland)
+            # Coastal classes
+            - 'NA-TC01' # Strandberg
+            - 'NA-TC03' # Loesmasse strand
+            - ['NA-TC05', 'NA-TK02', 'NA-TC04', 'NA-TE06'] # Strandeng (Strandeng, Semi-naturlig strandeng, Saltanrikningsmark, Marint driftvoll)
+            - 'NA-TE01' # Sanddynemark
+            - ['NA-TH01', 'NA-TK03'] # Hei (avskoget hei og eng, kystlynghei)
+            # Ras/skred mark classes
+            - 'NA-TD01' # Rasmark
+            - 'NA-TD03' # Rasmarkeng
+            - 'NA-TE02' # Aktiv skredmark
+            # Flom classes
+            - 'NA-TE03' # Apen flomfastmark
+            - 'NA-TE08' # Flommarkseng
+            # Agriculture classes
+            - ['NA-TO01', 'NA-TO02', 'NA-TO03', 'NA-TO04', 'NA-TO03|NA-TO04'] # Jordbruk
+            # Urban classes
+            - ['NA-TM01', 'NA-TM03'] # Urban
+            - ['NA-TN01', 'NA-TN02', 'NA-TN03'] # Urban gron
+            # Water: fresh water (NA-F) and sea (NA-S, fgeo_ocean_2026 polygons)
+            - ['NA-F', 'NA-S']
+            name: nin
+            add_missing_classes: true
+            sample_weights:
+            # About 2000 ha / label area of the class in the training AOI, clipped to [0.5, 10]
+            - 4      # 0.  Nakent berg
+            - 10     # 1.  Nakne løsmasser
+            - 10     # 2.  Åpen grunnlendt mark
+            - 10     # 3.  Eng
+            - 0.5    # 4.  Skog
+            - 6      # 5.  Flomskogsmark
+            - 6.5    # 6.  Strandsumpskogsmark
+            - 4      # 7.  Wetland forest
+            - 4.5    # 8.  Disturbed forest
+            - 2      # 9.  Ditched/drained forest
+            - 0.5    # 10. Myr
+            - 10     # 11. Nedbørsmyr
+            - 8      # 12. Sterkt endret torvmark
+            - 4.5    # 13. Strandberg
+            - 10     # 14. Løsmasse-strand
+            - 6      # 15. Strandeng
+            - 5      # 16. Sanddynemark
+            - 4.5    # 17. Hei
+            - 7      # 18. Rasmark
+            - 10     # 19. Rasmarkeng
+            - 10     # 20. Aktiv skredmark
+            - 10     # 21. Åpen flomfastmark
+            - 10     # 22. Flommarkseng
+            - 0.5    # 23. Jordbruk
+            - 0.5    # 24. Urban
+            - 0.5    # 25. Urban grønt
+            - 0.5    # 26. Vann
+            export_shapes: train_shapes.gpkg
+  val_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds & chm_ds & ae_ds & nin_ds
+      datasets:
+        rgb_ds: &rgb_ds
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: <data>/rgb_1.tif
+            name: rgb
+            bbox_coverage: true
+        dtm_ds: *dtm_ds
+        chm_ds: *chm_ds
+        ae_ds: &ae_ds
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: <data>/ae_2024.tif
+            name: ae
+            bbox_coverage: true
+            network_read_scale: 8
+        nin_ds:
+          class_path: geoml.datasets.VectorDataset
+          init_args:
+            shapes_path: <data>/fjell_lavland_onehot_20261028.parquet
+            aoi_path:
+            - <data>/splits_8.gpkg
+            # lavland zone = lavland + overgangssone, plus the sea within 1 km of it, so that the NA-S sea polygons
+            # near the coast are kept
+            - <data>/lavland_overgangssone_sea.gpkg
+            filter: *nin_filter
+            classes: *nin_classes
+            name: nin
+            add_missing_classes: true
+            export_shapes: val_shapes.gpkg
+  test_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds & chm_ds & ae_ds & nin_ds
+      datasets:
+        rgb_ds: *rgb_ds
+        dtm_ds: *dtm_ds
+        chm_ds: *chm_ds
+        ae_ds: *ae_ds
+        nin_ds:
+          class_path: geoml.datasets.VectorDataset
+          init_args:
+            shapes_path: <data>/fjell_lavland_onehot_20261028.parquet
+            aoi_path:
+            - <data>/splits_test.gpkg
+            # lavland zone = lavland + overgangssone, plus the sea within 1 km of it, so that the NA-S sea polygons
+            # near the coast are kept
+            - <data>/lavland_overgangssone_sea.gpkg
+            filter: *nin_filter
+            classes: *nin_classes
+            name: nin
+            add_missing_classes: true
+  predict_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds & chm_ds & ae_ds
+      datasets:
+        rgb_ds: *rgb_ds
+        dtm_ds: *dtm_ds
+        chm_ds: *chm_ds
+        ae_ds: *ae_ds
+      write_config:
+        resolution: 1
+        overlap: 128
+        mode: argmax
+        nodata: 255
+        output_path: ./predictions/{date}_{name}_{key}.tif
+  train_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape: [1024, 1024]
+      stride: [1024, 1024]
+      weighted: true
+      shuffled: true
+      num_samples: 1600
+      export_windows: data/windows_train.gpkg
+  val_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape: [1024, 1024]
+      stride: [1024, 1024]
+      export_windows: data/windows_val.gpkg
+  test_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape: [1024, 1024]
+      stride: [1024, 1024]
+      export_windows: data/windows_test.gpkg
+  predict_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape: [1024, 1024]
+      stride: [768, 768]    # 1024 - 2*128 overlap
+      aoi_path: <data>/moss.gpkg
+      export_windows: data/windows_pred.gpkg
+  dataloader_kwargs:
+    batch_size: 4
+    num_workers: 12
+    #prefetch_factor: 2
+    #persistent_workers: false

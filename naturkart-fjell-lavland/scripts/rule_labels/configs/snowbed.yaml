@@ -1,0 +1,43 @@
+# Snowbed candidates in the fjell area by snow-bed level (LM-SV), coded as kartleggingsenheter of NA-TC08 snøleie and
+# NA-VC04 våt- og kildesnøleie (one of them):
+#   level 1: TC08-M020-01 kalkfattig moderat til seint snøleie, TC08-M020-02 intermediært til litt kalkrikt moderat
+#     til seint snøleie, TC08-M020-03 sterkt kalkrikt moderat til seint snøleie, VC04-M020-01 kalkfattig til litt
+#     rikt moderat våtsnøleie og kildepåvirket snøleie, VC04-M020-02 sterkt kalkrikt våtsnøleie og kildepåvirket
+#     snøleie;
+#   level 2: TC08-M020-04 fattig til litt kalkrikt ekstrem-snøleie, TC08-M020-05 sterkt kalkrikt ekstrem-snøleie.
+# Rules of source batch fgeo_rule_snowbed_sv_l2ma_202610 (configs/nin/datasets/naturkart_fgeo_desktop.yaml); the
+# other snowbed batches used the variants in README.md.
+name: snowbed
+domain: snowbed
+res_m: 5
+
+inputs:
+  pred: <hovedtype probabilities of the fjell model, one band per class, 0-100 (naturkart predict *_nin_pred_raw.tif)>
+  melt: <snow melt-out day from Copernicus HR-WSI, median over the seasons 2016-2025, days from 1 September, 20 m>
+  dtm: <national 50 m DTM (Kartverket)>
+  fjell_aoi: <fjell area polygons>
+
+# bands in the fjell class order (src/naturkart/class_systems.yaml, band = id + 1)
+params:
+  pred_band_tc08: 6
+  pred_band_vc04: 15
+  pred_band_te02: 10
+  pred_band_ta03: 4
+  pred_band_ta04: 5
+  delta_min_p_snowbed: 70
+  ref_min_p_ta03: 50
+  ref_radius_m: 10000
+  ref_max_dz_m: 50
+  ref_percentile: 75
+  ref_shift_days: -2.4
+  ref_min_n: 20
+  ref_min_p_ta04: 50
+  ref_ta04_percentile: 25
+  ref_ta04_offset_days: 2.1
+
+# model snowbed, no avalanche deposit, not snow all year; the level from the days of melt-out delay
+rules:
+  "TC08-M020-01|TC08-M020-02|TC08-M020-03|VC04-M020-01|VC04-M020-02": fjell & (p_snowbed >= 70) & (p_te02 < 20) & (melt_out < 365) & (melt_delta >= 5) & (melt_delta <= 25)
+  "TC08-M020-04|TC08-M020-05": fjell & (p_snowbed >= 70) & (p_te02 < 20) & (melt_out < 365) & (melt_delta >= 50)
+
+min_area_m2: 200

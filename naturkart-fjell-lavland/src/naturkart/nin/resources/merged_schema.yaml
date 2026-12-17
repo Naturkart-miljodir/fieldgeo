@@ -1,0 +1,366 @@
+# Output schema of every harmonized NiN dataset (and so of the combined dataset),
+# plus a reference of all dataset config options (comment block at the end).
+
+output_schema:
+  dataset_id:
+    type: "string"
+    description: "Source dataset identifier"
+    required: true
+
+  polygon_id:
+    type: "string"
+    description: "Which polygon this is: dataset_id + geometry_hash. Unique per distinct geometry and stable across reruns and re-deliveries; rows on one polygon (mosaic registrations) share it. Auto-generated — never map a source column onto it"
+    required: true
+
+  registration_id:
+    type: "string"
+    description: "Who recorded this, in the source's own numbering (prefixed with dataset_id). Provenance for tracing a row back to the original data — NOT a key: sources restart numbering per delivery and reuse ids, so it is neither unique nor always present"
+    required: false
+
+  nin_version:
+    type: "string"
+    description: "NiN version the observation was registered in ('NiN2.3' or 'NiN3.0')"
+    required: false
+
+  original_nin_codes:
+    type: "string"
+    description: "Every NiN code as registered, verbatim, ';'-separated, most detailed first"
+    required: false
+
+  nin_mapping_scale:
+    type: "string"
+    description: "Mapping unit scale in source notation ('M005'/'M020'/'M050' for NiN 3.0, 'B'-'E' for NiN 2.3)"
+    required: false
+
+  nin3_hovedtype:
+    type: "string"
+    description: "NiN 3.0 hovedtype, derived and verified"
+    required: false
+
+  nin3_hovedtype_name:
+    type: "string"
+    description: "Full name of nin3_hovedtype"
+    required: false
+
+  nin3_kle:
+    type: "string"
+    description: "NiN 3.0 kartleggingsenhet, populated only where one was registered"
+    required: false
+
+  nin3_kle_name:
+    type: "string"
+    description: "Full name of nin3_kle"
+    required: false
+
+  nin3_grunntype:
+    type: "string"
+    description: "NiN 3.0 grunntype(s), populated only where the registration resolves that far; '|' separates alternatives"
+    required: false
+
+  nin3_grunntype_name:
+    type: "string"
+    description: "Full name of nin3_grunntype"
+    required: false
+
+  nin3_variabeltrinn:
+    type: "string"
+    description: "Registered variabel trinn: '|' joins one variabel's possible trinn ('one of these'), ';' separates variabler (e.g. 'LM-KI_0;LM-UF_a|LM-UF_b')"
+    required: false
+
+  rejected_nin3_hovedtype:
+    type: "string"
+    description: "Expert-rejected NiN 3.0 hovedtype(s), ';'-separated (only on negative-label rows; nin3_* columns are null there)"
+    required: false
+
+  label_type:
+    type: "string"
+    description: "Observation polarity: 'positive' (type registered) or 'negative' (type rejected, see rejected_nin3_hovedtype)"
+    required: true
+
+  geometry_type:
+    type: "string"
+    description: "Original geometry type before processing: 'point' or 'polygon'"
+    required: true
+
+  geometry_hash:
+    type: "string"
+    description: "16-hex SHA-256 of the geometry WKB; rows sharing a geometry share the hash (mosaic registrations, cross-dataset duplicates), so grouping needs no geometry comparison"
+    required: true
+
+  config_hash:
+    type: "string"
+    description: "Short SHA-256 hash of the config used for harmonization (lineage tracking)"
+    required: true
+
+  harmonize_date:
+    type: "string"
+    description: "ISO timestamp of when harmonization was run"
+    required: true
+
+  nin_coverage_pct:
+    type: "float"
+    description: "Cover of the recorded NiN type within the polygon, normalized to 0-100 (via per-dataset coverage_scale)"
+    required: false
+
+  original_uncertainty:
+    type: "string"
+    description: "Source uncertainty/accuracy columns verbatim, ';'-separated 'column=value' pairs (from uncertainty_columns)"
+    required: false
+
+  original_origin:
+    type: "string"
+    description: "Source provenance columns verbatim, ';'-separated 'column=value' pairs (from origin_columns) — producer, acquisition type, surveyor as the source recorded them"
+    required: false
+
+  original_comment:
+    type: "string"
+    description: "Source free-text columns verbatim, ';'-separated 'column=value' pairs (from comment_columns) — surveyor remarks, notes, reasons for doubt"
+    required: false
+
+  source_batch:
+    type: "string"
+    description: "Key identifying which raw delivery the row came from; defaults to the raw file stem"
+    required: false
+
+  derived_from:
+    type: "string"
+    description: "What the registration was produced from where it is not a direct observation (e.g. 'ar5;manual digitization'), ';'-separated"
+    required: false
+
+  requires_review:
+    type: "boolean"
+    description: "True for deliveries no NiN expert has verified (batch-level `requires_review`); such polygons enter the combined dataset only with a `keep` verdict from an expert review (combine --reviews-dir)"
+    required: false
+
+  expert_verified:
+    type: "boolean"
+    description: "True for deliveries a NiN expert drew or curated polygon by polygon (batch-level `expert_verified`); combine counts them as kept by review"
+    required: false
+
+  kept_by_review:
+    type: "boolean"
+    description: "Set at combine: True when an expert review kept the polygon and none discarded it or left it unsure, or its delivery is expert_verified; lets consumers admit reviewed polygons of datasets they otherwise exclude"
+    required: false
+
+  kle_changed_by_review:
+    type: "boolean"
+    description: "Set at combine: True when a question review's answer moved the KLE / grunntype along that LM variabel's axis (or dropped a contradicted recorded trinn)"
+    required: false
+
+  relabelled_by_review:
+    type: "boolean"
+    description: "Set at combine: True when an expert review (on_suggestion: relabel) replaced the registered hovedtype with the reviewer's suggestion; KLE and grunntype are then cleared"
+    required: false
+
+  registered_before_review:
+    type: "string"
+    description: "Set at combine: the registered values a review replaced, ';'-separated 'column=value' pairs (e.g. 'nin3_hovedtype=NA-TC08')"
+    required: false
+
+  survey_date:
+    type: "datetime"
+    description: "When the survey was conducted, as a tz-aware UTC timestamp (datetime64[ms, UTC]). Sources are parsed during harmonization, so their original formatting does not reach the output; naive source values are read as UTC"
+    required: false
+
+  geometry:
+    type: "geometry"
+    description: "Spatial geometry (polygons)"
+    required: true
+    crs: "EPSG:25833"  # UTM Zone 33N for Norway
+
+# NiN standardization settings
+nin_standardization:
+  target_version: "NiN3.0"
+
+# Coordinate reference system settings
+crs:
+  input_crs: "EPSG:25833"  # Assume UTM 33N if not specified
+  output_crs: "EPSG:25833"  # Keep in UTM 33N
+
+# =============================================================================
+# DATASET CONFIGURATION OPTIONS REFERENCE
+# =============================================================================
+# This section documents all available options for individual dataset configs.
+# See configs/nin/datasets/ for example configurations.
+
+# -----------------------------------------------------------------------------
+# CODE ALIAS AND VALIDATION OPTIONS
+# -----------------------------------------------------------------------------
+# code_aliases:
+#   # Maps raw/ambiguous codes to their canonical form before validation.
+#   # Applied case-insensitively during NiN code validation.
+#   # Default: {} (no aliases - unrecognized codes are logged and dropped)
+#   "NA-I": "NA-IA01"      # Ice/snow hovedtypegruppe -> specific hovedtype
+#   "I": "NA-IA01"
+#   "F": "NA-F"            # Freshwater shorthand
+#
+# accepted_extra_codes:
+#   # Codes accepted as valid even if they don't match the target hierarchy level.
+#   # Useful for codes like "NA-F" (hovedtypegruppe used as a standalone code).
+#   # Default: [] (only codes at the target hierarchy level are valid)
+#   - "NA-F"
+#
+# uncertainty_columns:
+#   # Source columns captured verbatim into `original_uncertainty` as
+#   # ';'-separated "column=value" pairs. The raw columns are dropped after
+#   # capture and need no entry in column_mappings.
+#   # Default: [] (nothing captured)
+#   - usikkerhet
+#   - nøyaktighetsklasse
+#
+# origin_columns:
+#   # Source columns describing where a registration came from — producing
+#   # organisation, acquisition type, surveyor. Captured verbatim into
+#   # `original_origin` in the same "column=value" form as
+#   # uncertainty_columns, and dropped from the output afterwards.
+#   # Default: [] (nothing captured)
+#   - kilde
+#   - innsamlingstype
+#   - kartlegger
+#
+# comment_columns:
+#   # Source free-text columns (remarks, notes, reasons for doubt) captured
+#   # verbatim into `original_comment` in the same "column=value" form.
+#   # Default: [] (nothing captured)
+#   - kommentar
+#
+# raw_dataset_paths:
+#   # Either plain paths, or mappings that name the delivery each file
+#   # represents. `batch` lands in the `source_batch` column and defaults to
+#   # the file stem; `derived_from` lands in `derived_from` and records what
+#   # the registrations were produced from where they are not direct
+#   # observations. A dataset-level `derived_from:` sets the default for
+#   # every batch. Recipes select or drop individual deliveries with
+#   # include_batches / exclude_batches. `description` documents what the
+#   # delivery is and how it was produced (classes covered, method, caveats).
+#   # `requires_review: true` marks a delivery no NiN expert has verified;
+#   # `naturkart nin combine` keeps its polygons only with a `keep`
+#   # verdict from an expert review (--reviews-dir); without reviews they are
+#   # left out. `review_exempt_hovedtyper` lists classes
+#   # of such a delivery an expert vouched for as a whole; their registrations
+#   # need no verdict. `expert_verified: true` marks a delivery a NiN expert
+#   # drew or curated polygon by polygon; combine sets kept_by_review on its
+#   # rows. `survey_date` is a fallback for
+#   # rows the source leaves undated (a known fieldwork season); filled rows
+#   # get "survey_date=batch_default:<date>" appended to original_origin.
+#   - path: data/x/fieldwork_2025.gpkg
+#     batch: fieldwork_2025
+#     survey_date: 2025-07-01
+#     description: Summer 2025 in-situ campaign, all hovedtyper
+#   - path: data/x/redrawn.gpkg
+#     batch: redrawn_202606
+#     derived_from: ar5;manual digitization
+#   # `rename_columns` (source name -> name the rest of the config expects)
+#   # lets a delivery with differently named columns share the dataset's
+#   # column_mappings, nin_code_columns and capture lists. Applied on load;
+#   # naming a column the file lacks is an error.
+#   - path: data/x/fieldwork_2026.gpkg
+#     batch: fieldwork_2026
+#     rename_columns:
+#       segment_id: id
+#       Hovedtype: hovedtype_kode
+#   # `corrections` overwrites source values the delivery got wrong, after
+#   # rename_columns (so with the names the config expects). Each `match`
+#   # value must hit exactly one row, or harmonization fails; corrected rows
+#   # get "corrected:<column>=<old>-><new>" appended to original_origin.
+#   # With `expected_rows`, `match` may name several columns: a row is
+#   # corrected where every column holds one of its values, and the number
+#   # of such rows must equal expected_rows.
+#     corrections:
+#       - match: {id: [11867, 11881]}
+#         set: {dato: "2025-08-07"}
+#       - match: {kildeprosjekt: [Site_A, Site_B], subtype_kode: ["TA03-M005-04"]}
+#         set: {subtype_kode: "TA03-M005-04&14"}
+#         expected_rows: 120
+#
+# coverage_scale: 10
+#   # Source value meaning 100% cover, for the column mapped to
+#   # nin_coverage_pct. Default: 100 (source already records percent)
+#
+# mapping_scale_column: malestokk
+#   # Source column holding the mapping scale per row, used verbatim as a
+#   # fallback where no recorded code carries a scale token. Needs no entry
+#   # in column_mappings; dropped after capture. Default: none
+#
+# mapping_scale_default: M005
+#   # Constant fallback for nin_mapping_scale where neither the recorded
+#   # codes nor mapping_scale_column provide one — for datasets mapped in a
+#   # single known campaign scale. Default: none (stays null)
+
+# -----------------------------------------------------------------------------
+# PREPROCESSING OPTIONS (applied before column mapping)
+# -----------------------------------------------------------------------------
+# preprocessing:
+#   fix_geometries: true/false
+#     Fix invalid geometries using Shapely's make_valid()
+#
+#   explode_multi_codes: true/false
+#     Split a ','-separated code cell (mosaic registration) into one row per
+#     code. Requires exactly one nin_code_columns entry. Sibling rows share
+#     the geometry (same geometry_hash) and get suffixed polygon_ids; any
+#     include_kartleggingsenhet_pattern filter is re-applied per code.
+#
+#   validate_nin_codes: true/false
+#     Validate and fix NiN codes against hierarchy (adds NA- prefix if missing)
+#
+#   point_to_polygon:
+#     buffer_radius: 8.92  # Buffer radius in meters for point-to-polygon conversion
+#
+#   spatial_deduplication:
+#     # Removes byte-identical duplicate geometries. conflict_policy decides
+#     # what a duplicate registration means (codes compared on original_nin_codes):
+#     enabled: true/false          # Must be true to apply
+#     conflict_policy: "keep_ranked"    # Sort by sort_by, keep the winner (even on conflict)
+#                    | "keep_distinct"  # Same geometry + different codes = mosaic, keep all;
+#                                       # identical (geometry, codes) pairs keep the ranked winner
+#                    | "drop_conflicts" # Keep one if codes agree, drop group if they conflict
+#                    | "drop_all"       # Drop every duplicated geometry, even on agreement
+#     sort_by: ["column_name"]     # Columns to sort by (for keep_ranked)
+#     ascending: true/false        # Sort order
+#
+#   code_preprocessing:
+#     remove_prefix: "NIN-"        # Remove prefix from NiN codes before processing
+#     remove_suffix_pattern: "[_ ].*"  # Regex removed from each recorded code
+#                                  # before lookup ("TA03_Arktisk-alpin hei" ->
+#                                  # "TA03"); original_nin_codes stays verbatim
+#     convert_kle_format: true     # Convert KLE codes (e.g., T4-B-1) to grunntyper
+#   # A unit written "TA03-M005-04&14" (one of two siblings, undecided) is
+#   # always expanded to both and stored as "TA03-M005-04|TA03-M005-14".
+
+# -----------------------------------------------------------------------------
+# QUALITY FILTERS (applied before column mapping)
+# -----------------------------------------------------------------------------
+# quality_filters:
+#   - name: "filter_name"
+#     description: "Human-readable description"
+#
+#     # Option 1: Condition-based filter — uses pandas df.query(engine="python")
+#     # Any valid pandas expression works:
+#     condition: "column_name.notna()"                    # Keep non-null (NaN only)
+#              | "column_name.notna() and column_name != ''"  # Also exclude empty strings
+#              | "column_name >= 50"                      # Numeric comparison
+#              | "column_name != 'value'"                 # Exclude specific string
+#              | "column_name > 5 and column_name < 10"   # Combined conditions
+#     # NOTE: .notna() only filters NaN. To also exclude empty strings,
+#     #       add "and column_name != ''" explicitly.
+#
+#     # Option 2: Method-based filter
+#     method: "drop_duplicates"
+#       subset: ["polygon_id"]               # Columns to check for duplicates
+#
+#     method: "exclude_hovedtypegruppe"
+#       exclude_values: ["L", "M"]           # Exclude these Hovedtypegruppe values
+#
+#     method: "exclude_kartleggingsenhet_pattern"
+#       exclude_patterns: ["I1", "I2"]       # Exclude codes containing these patterns
+#
+#     method: "include_kartleggingsenhet_pattern"
+#       include_patterns: ["-C-"]            # Keep only codes containing these patterns
+
+# -----------------------------------------------------------------------------
+# POSTPROCESSING OPTIONS (applied after all other processing)
+# -----------------------------------------------------------------------------
+# postprocessing:
+#   merge_classes:
+#     - ["NA-TE05", "NA-VE01"]    # Merge these classes into "NA-TE05|NA-VE01"
+#     - ["NA-L4", "NA-L5"]        # Each list is a separate merge group

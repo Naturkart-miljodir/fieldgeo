@@ -1,0 +1,102 @@
+{
+ "name": "littoralbasseng",
+ "title": "Littoralbasseng segmentation, 0.5 m (delivered as nkm-nin-hovedtyper na_mc03_omr), delivery v1",
+ "window": {
+  "size": 1024,
+  "stride": 960,
+  "overlap": 32,
+  "resolution": 0.5,
+  "writer": "cut"
+ },
+ "inputs": {
+  "rgb": {
+   "description": "orthophoto RGB, 0.5 m, uint8 (Norge i bilder omløpsmosaikk 2025)",
+   "bands": 3
+  },
+  "dtm": {
+   "description": "terrain model, 1 m, metres (not gap-filled; nodata is masked); read at 0.5 m (nearest)",
+   "bands": 1
+  }
+ },
+ "preprocessing": {
+  "rgb": [
+   {
+    "op": "normalize",
+    "mean": [
+     0
+    ],
+    "std": [
+     255
+    ]
+   }
+  ],
+  "dtm": [
+   {
+    "op": "local_relief",
+    "sigma": 20,
+    "pixel_size": 0.5,
+    "scale": 0.5,
+    "masked": true
+   }
+  ]
+ },
+ "network": {
+  "type": "segmentation_models_pytorch.Unet",
+  "encoder_name": "timm-efficientnet-b0",
+  "encoder_depth": 5,
+  "decoder_use_batchnorm": false,
+  "decoder_channels": [
+   128,
+   96,
+   64,
+   32,
+   16
+  ],
+  "in_channels": 4,
+  "classes": 2
+ },
+ "outputs": [
+  {
+   "name": "littoralbasseng",
+   "levels": [
+    {
+     "index": 0,
+     "code": "background",
+     "label": "bakgrunn",
+     "color": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "index": 1,
+     "code": "littoralbasseng",
+     "label": "littoralbasseng",
+     "color": [
+      0,
+      150,
+      220
+     ]
+    }
+   ]
+  }
+ ],
+ "members": [
+  {
+   "name": "littoralbasseng_50cm_v1",
+   "weights": "littoralbasseng_50cm_v1.safetensors",
+   "sha256": "606adc4f5533206bcf116332a93c8f3967324e4bf10c5c6c2d136938ffbc7ef0",
+   "source_checkpoint": "epoch=26-step=5400.ckpt",
+   "source_sha256": "8c941b02a8115573d21f7313b5b6480300d5df8fed69564fed4ae14be1dea09b",
+   "epoch": 26,
+   "global_step": 5400,
+   "training_config": "configs/training/littoralbasseng/config_littoralbasseng_50cm.yaml",
+   "delivered_run": "20261118_delivery_littoral_v1"
+  }
+ ],
+ "provenance": {
+  "trained_with": "geoml (Field Geospatial) 0.1.22",
+  "delivered_run": "20261118_delivery_littoral_v1: every coastal kommune, 1024 px windows every 960 px, the outer 32 px of each window cut"
+ }
+}

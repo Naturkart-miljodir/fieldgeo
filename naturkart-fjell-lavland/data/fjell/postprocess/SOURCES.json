@@ -1,0 +1,92 @@
+[
+ {
+  "file": "grunnkart_burn.gpkg",
+  "source": "Nasjonalt grunnkart for arealanalyse 2025 (not included: FKB-based; see data/README.md)",
+  "how": "empty layer with the production schema; fill with the grunnkart features meeting the crop + 256 m, whole"
+ },
+ {
+  "file": "ssb_5km_tiles.gpkg",
+  "source": "Statistisk rutenett 5000 m (SSB, from Geonorge): statistisk-rutenett-5000m_ssb_25833_20260227.gpkg",
+  "how": "features meeting (510751, 7381251, 513249, 7383749), whole"
+ },
+ {
+  "file": "eea_1km_grid.gpkg",
+  "source": "EEA reference grid 1 km, Norway (EEA), EPSG:3035: NO_1km.gpkg",
+  "how": "features meeting (510494, 7380994, 513506, 7384006), whole"
+ },
+ {
+  "file": "fylker.gpkg",
+  "source": "fylker: Kartverket's kommuner (sea included) dissolved by fylke and cut on the 5 km grid",
+  "how": "features meeting (510494, 7380994, 513506, 7384006), whole"
+ },
+ {
+  "file": "zones/fjell_overgangssone.gpkg",
+  "source": "countrywide delivery area, fjell zone + overgangssone (built on FKB and OpenStreetMap), cut at the national border",
+  "how": "clipped to (510750, 7381250, 513250, 7383750)"
+ },
+ {
+  "file": "land_mask_osm.gpkg",
+  "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL): natural=coastline ways of Geofabrik norway-latest.osm.pbf of 2026-12-02",
+  "how": "land side of the coastline ways (land on their left) plus the islands (closed ways), clipped to the crop + 256 m; the deliveries used a land mask built on FKB and OpenStreetMap"
+ },
+ {
+  "file": "zones/lavland_smooth.gpkg",
+  "source": "countrywide lavland zone (built on FKB and OpenStreetMap), smoothed outline",
+  "how": "clipped to (510494, 7380994, 513506, 7384006)"
+ },
+ {
+  "file": "zones/lavland_coarse.gpkg",
+  "source": "countrywide lavland zone (built on FKB and OpenStreetMap), coarse outline (50 m cell edges)",
+  "how": "clipped to (510494, 7380994, 513506, 7384006)"
+ },
+ {
+  "file": "dtw.tif",
+  "source": "countrywide rule raster: depth to water (cm) (1 of 4198 sources)",
+  "how": "native 1 m grid, window (510494.0, 7380994.0, 513506.0, 7384006.0)"
+ },
+ {
+  "file": "height_above_treeline.tif",
+  "source": "countrywide rule raster: height (m) above the treeline surface (1 of 3094 sources)",
+  "how": "native 1 m grid, window (510494.0, 7380994.0, 513506.0, 7384006.0)"
+ },
+ {
+  "file": "bioklim_seksjoner.tif",
+  "source": "bioklimatiske seksjoner (Miljødirektoratet), rasterized to 50 m (1 of 1 sources)",
+  "how": "native 50 m grid, window (510300.0, 7380800.0, 513700.0, 7384200.0)"
+ },
+ {
+  "file": "bioklim_seksjoner.vrt",
+  "source": "bioklimatiske seksjoner (Miljødirektoratet), rasterized to 50 m",
+  "how": "1 m VRT over bioklim_seksjoner.tif, source element as production"
+ },
+ {
+  "file": "snow_days.tif",
+  "source": "median snow-cover duration (days), Copernicus HR-WSI SCD of the seasons 2016-2025, 20 m (1 of 1 sources)",
+  "how": "native 20 m grid, window (510420.0, 7380920.0, 513580.0, 7384080.0)"
+ },
+ {
+  "file": "snow_days.vrt",
+  "source": "median snow-cover duration (days), Copernicus HR-WSI SCD of the seasons 2016-2025, 20 m",
+  "how": "1 m VRT over snow_days.tif, source element as production"
+ },
+ {
+  "file": "snow_melt_out.tif",
+  "source": "median snow melt-out day (days from 1 September), Copernicus HR-WSI Snow Phenology of the seasons 2016-2025, 20 m",
+  "how": "native 20 m grid, window (509580.0, 7379700.0, 514800.0, 7384460.0); an input of the snowbed rule in scripts/rule_labels/"
+ },
+ {
+  "file": "height_above_treeline_section_b.vrt",
+  "source": "countrywide rule raster: height (m) above the treeline surface inside bioclimatic section b",
+  "how": "same sources, offsets for the crops"
+ },
+ {
+  "file": "treeline.tif",
+  "source": "treeline surface (m above sea level): band 1 of the 100 m surfaces raster that scripts/zones/create_fjell_lavland_mask.py writes, derived from Kartverket's DTM 50 (©Kartverket, CC BY 4.0) and NIBIO's SR16 tree height (NLOD 2.0)",
+  "how": "native 100 m grid, window (510250.0, 7380750.0, 513750.0, 7384250.0)"
+ },
+ {
+  "file": "water_osm.gpkg",
+  "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL): Geofabrik norway-latest.osm.pbf of 2026-12-02",
+  "how": "water polygons for the rule builders, clipped to (505250, 7375750, 518750, 7389250) (the crop + 5.5 km): the sea from the natural=coastline ways (land on their left) as okosystemtype_kode 1200; natural=water, waterway=riverbank and landuse=reservoir areas as lakes (0910) or, with water=river/canal/stream/ditch/rapids or waterway=riverbank, river areas (0810); the shipped rule layers used the water of Nasjonalt grunnkart for arealanalyse"
+ }
+]

@@ -1,0 +1,364 @@
+{
+ "name": "fjell_hovedtype",
+ "title": "NiN 3 hovedtyper, fjell: final ensemble of the countrywide map",
+ "window": {
+  "size": 1024,
+  "stride": 768,
+  "resolution": 1.0
+ },
+ "inputs": {
+  "rgb": {
+   "description": "orthophoto RGB, 1 m, uint8",
+   "bands": 3
+  },
+  "rgb_dino": {
+   "description": "DINOv3 embedding of the normalised orthophoto, 16 m",
+   "bands": 1024,
+   "read_scale": 16,
+   "variant_of": "rgb"
+  },
+  "dtm": {
+   "description": "terrain model, 1 m, metres",
+   "bands": 1
+  },
+  "dtm_dino": {
+   "description": "DINOv3 embedding of the normalised VAT render of the DTM, 16 m",
+   "bands": 1024,
+   "read_scale": 16,
+   "variant_of": "dtm"
+  },
+  "chm": {
+   "description": "canopy height model, 1 m, metres",
+   "bands": 1
+  },
+  "ae": {
+   "description": "AlphaEarth satellite embedding (64 bands, 10 m), read at 8 m and upsampled bilinearly to 1 m",
+   "bands": 64,
+   "read_scale": 8,
+   "upsample": true
+  }
+ },
+ "preprocessing": {
+  "rgb": [
+   {
+    "op": "normalize",
+    "mean": [
+     109.65,
+     104.805,
+     75.48
+    ],
+    "std": [
+     54.315,
+     39.78,
+     36.465
+    ]
+   }
+  ],
+  "dtm": [
+   {
+    "op": "vat",
+    "azimuth": 225.0,
+    "altitude": 45.0,
+    "sky_light": 0.3,
+    "slope_max": 70.0,
+    "openness_range": [
+     68.0,
+     93.0
+    ],
+    "svf_min": 0.7,
+    "num_directions": 16,
+    "max_radius": 10,
+    "pixel_size": 1.0
+   },
+   {
+    "op": "repeat",
+    "times": 3
+   },
+   {
+    "op": "normalize",
+    "mean": [
+     0.43,
+     0.411,
+     0.296
+    ],
+    "std": [
+     0.213,
+     0.156,
+     0.143
+    ]
+   }
+  ],
+  "chm": [
+   {
+    "op": "log1p",
+    "max": 40.0
+   }
+  ]
+ },
+ "branches": [
+  {
+   "key": "rgb_dino",
+   "scale": 16,
+   "channels": 1024
+  },
+  {
+   "key": "dtm_dino",
+   "scale": 16,
+   "channels": 1024
+  },
+  {
+   "key": "ae",
+   "scale": 8,
+   "channels": 64,
+   "pool": 8
+  },
+  {
+   "key": "rgb",
+   "scale": 1,
+   "channels": 3
+  },
+  {
+   "key": "dtm",
+   "scale": 1,
+   "channels": 3
+  },
+  {
+   "key": "chm",
+   "scale": 1,
+   "channels": 1
+  },
+  {
+   "key": "chm",
+   "scale": 8,
+   "channels": 1,
+   "pool": 8
+  }
+ ],
+ "head": {
+  "decoder_channels": [
+   32,
+   32,
+   32,
+   32
+  ]
+ },
+ "outputs": [
+  {
+   "name": "nin_pred",
+   "levels": [
+    {
+     "index": 0,
+     "code": "NA-F",
+     "label": "vann",
+     "color": [
+      80,
+      130,
+      180
+     ]
+    },
+    {
+     "index": 1,
+     "code": "NA-IA01",
+     "label": "snø og isflater",
+     "color": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "index": 2,
+     "code": "NA-TA01",
+     "label": "nakent berg",
+     "color": [
+      110,
+      105,
+      105
+     ]
+    },
+    {
+     "index": 3,
+     "code": "NA-TA03",
+     "label": "arktisk-alpin hei og leside",
+     "color": [
+      110,
+      130,
+      80
+     ]
+    },
+    {
+     "index": 4,
+     "code": "NA-TA04",
+     "label": "arktisk-alpin grasmark",
+     "color": [
+      180,
+      200,
+      120
+     ]
+    },
+    {
+     "index": 5,
+     "code": "NA-TC08",
+     "label": "snøleie",
+     "color": [
+      210,
+      225,
+      235
+     ]
+    },
+    {
+     "index": 6,
+     "code": "NA-TD01",
+     "label": "rasmark",
+     "color": [
+      165,
+      140,
+      115
+     ]
+    },
+    {
+     "index": 7,
+     "code": "NA-TD03",
+     "label": "rasmarkeng",
+     "color": [
+      165,
+      180,
+      95
+     ]
+    },
+    {
+     "index": 8,
+     "code": "NA-TD06",
+     "label": "rabbe",
+     "color": [
+      220,
+      205,
+      170
+     ]
+    },
+    {
+     "index": 9,
+     "code": "NA-TE02",
+     "label": "aktiv skredmark",
+     "color": [
+      160,
+      90,
+      70
+     ]
+    },
+    {
+     "index": 10,
+     "code": "NA-TE03+NA-TE08",
+     "label": "åpen flomfastmark + flommarkseng",
+     "color": [
+      230,
+      210,
+      150
+     ]
+    },
+    {
+     "index": 11,
+     "code": "NA-TE05+NA-VE01",
+     "label": "oppfrysingsmark + oppfrysingsvåtmark",
+     "color": [
+      150,
+      100,
+      160
+     ]
+    },
+    {
+     "index": 12,
+     "code": "NA-TG01",
+     "label": "nakne løsmasser",
+     "color": [
+      195,
+      180,
+      155
+     ]
+    },
+    {
+     "index": 13,
+     "code": "NA-VA01",
+     "label": "åpen jordvannsmyr",
+     "color": [
+      95,
+      115,
+      90
+     ]
+    },
+    {
+     "index": 14,
+     "code": "NA-VC04",
+     "label": "våt- og kildesnøleie",
+     "color": [
+      130,
+      170,
+      180
+     ]
+    }
+   ]
+  }
+ ],
+ "uncertainty": true,
+ "members": [
+  {
+   "name": "v174",
+   "weights": "v174.safetensors",
+   "sha256": "3b5d54f550db0c75d1d09bc4e58f1882f936edb56602fa508dfe19cb68f85081",
+   "source_checkpoint": "v174_last.ckpt",
+   "source_sha256": "e7b18e6eea4fc692db323530195ae8538c4fe69382b13719fd80dc0923239307",
+   "epoch": 299,
+   "global_step": 120000,
+   "training_config": "configs/training/fjell.yaml"
+  },
+  {
+   "name": "v175",
+   "weights": "v175.safetensors",
+   "sha256": "8a84ad415180f7c1ef8e58bd2445a8dd3aaf8d668b90f5983f0451e09d8d7c60",
+   "source_checkpoint": "v175_last.ckpt",
+   "source_sha256": "847423721d0d7db86ea317f8a1c1084d9622fa1aa6728f53a5508ad1ec6dc406",
+   "epoch": 299,
+   "global_step": 120000,
+   "training_config": "configs/training/fjell.yaml"
+  },
+  {
+   "name": "v176",
+   "weights": "v176.safetensors",
+   "sha256": "8f3a45c463ca01b13f239a061972ac87b736ebe086f69a4ffa36b627e87c44b2",
+   "source_checkpoint": "v176_last.ckpt",
+   "source_sha256": "61b6c10b2d86c0dd7e526de35b11ada0f4d4404032ed9787d39dcec7ba2d8449",
+   "epoch": 299,
+   "global_step": 120000,
+   "training_config": "configs/training/fjell.yaml"
+  },
+  {
+   "name": "v177",
+   "weights": "v177.safetensors",
+   "sha256": "ac80782e30fe387332ed580ca45030702df2e770d1c047c52c303cdea0710071",
+   "source_checkpoint": "v177_last.ckpt",
+   "source_sha256": "d96df164032a3ed1862aa1dcdccb4dcd28fcbd67a4478f21d1922b6edf131114",
+   "epoch": 299,
+   "global_step": 120000,
+   "training_config": "configs/training/fjell.yaml"
+  }
+ ],
+ "embeddings": {
+  "model": "facebook/dinov3-vitl16-pretrain-sat493m",
+  "revision": "f692fa42da72c6797b67cd73494a168d1120d3ee",
+  "out_index": 23,
+  "patch_size": 16,
+  "channels": 1024,
+  "inputs": [
+   "rgb_dino",
+   "dtm_dino"
+  ],
+  "precision": "bfloat16 autocast in the delivered runs (GPU)"
+ },
+ "provenance": {
+  "trained_with": "geoml (Field Geospatial), FoundationModelNetwork: frozen DINOv3 on the ortho and on the DTM VAT render + AlphaEarth, ortho, VAT and CHM passed through, SimpleSequentialDecoderHead",
+  "notes": "v174-v177: four seeds trained from scratch (300 epochs, last checkpoint), labels with 8 NA-TD03 polygons relabelled NA-TA03",
+  "delivered_run": "geoml-predict --method ensemble --shared-trunk, alt inputs: ortho 2 (2025), AlphaEarth 2023 and 2025",
+  "geoml_commit": "bb9af9d (reproduces the delivered run)",
+  "checkpoints": "each checkpoint holds the head and two copies of the stock DINOv3 weights (checked bitwise equal to the Hugging Face release); only the heads are stored here"
+ }
+}

@@ -1,0 +1,126 @@
+# naturkart postprocess options for the fjell map (fjell + overgangssone). The inputs are the example crops in
+# data/fjell/ (described in data/fjell/postprocess/SOURCES.json); paths are relative to the repository root.
+#
+#   naturkart postprocess --config configs/postprocess/fjell.yaml --raster <prefix>_nin_pred_raw.tif \
+#     --polygon-mean usikkerhet=<prefix>_nin_pred_scaled_mi.vrt --output-dir WORK_DIR --output OUT.gpkg
+#
+# Options on the command line override these; naturkart postprocess --help describes each one.
+class-system: fjell
+tiles: data/fjell/postprocess/ssb_5km_tiles.gpkg
+tile-id-column: ssbid5000m
+# delivery grid: the EEA reference grid, 1 km
+delivery-tiles: data/fjell/postprocess/eea_1km_grid.gpkg
+delivery-id-column: CellCode
+# polygons are cut on the fylke borders; each piece gets its fylkesnummer
+region-layer: data/fjell/postprocess/fylker.gpkg
+region-id-column: fylkesnummer
+# map area: only tiles meeting it are processed and the output is clipped to it
+aoi: data/fjell/postprocess/zones/fjell_overgangssone.gpkg
+
+# Rules: [classes, raster, operator, value] rules the classes out where the condition holds; the classes left share the
+# pixel's probability. The rules apply together, after the smoothing; a pixel with no class left takes the allowed
+# classes of the nearest pixel within rule-donor-radius (m).
+rule:
+  # NA-F vann: only where the depth to water is under 40 cm, a limit that falls to 0 towards burned water (from 50 m),
+  # and where its own probability is at least 50 %
+  - [NA-F, "near:NA-F:0:50:0:data/fjell/postprocess/dtw.tif", ">=", 40]
+  - [NA-F, "prob:2:NA-F", "<", 50]
+  # NA-TE05+NA-VE01 oppfrysingsmark + oppfrysingsvåtmark: not below the treeline surface, not in
+  # bioclimatic section a, not on slopes of 20 degrees or more; in section b only from 400 m above the treeline surface
+  - [NA-TE05+NA-VE01, data/fjell/postprocess/height_above_treeline.tif, "<", 0]
+  - [NA-TE05+NA-VE01, data/fjell/postprocess/bioklim_seksjoner.vrt, "<=", 1]
+  - [NA-TE05+NA-VE01, "slope:2:data/fjell/inputs/dtm.tif", ">=", 20]
+  - [NA-TE05+NA-VE01, data/fjell/postprocess/height_above_treeline_section_b.vrt, "<", 400]
+  # NA-TA04 arktisk-alpin grasmark: only from 200 m above the treeline surface
+  - [NA-TA04, data/fjell/postprocess/height_above_treeline.tif, "<", 200]
+  # NA-TD03 rasmarkeng not on slopes of 40 degrees or more, NA-VA01 åpen jordvannsmyr not of 30 or more
+  - [NA-TD03, "slope:2:data/fjell/inputs/dtm.tif", ">=", 40]
+  - [NA-VA01, "slope:2:data/fjell/inputs/dtm.tif", ">=", 30]
+  # NA-IA01 snø og isflater: at least 350 snow days per year (cells without a reliable count hold 365) and its own
+  # probability at least 50 %
+  - [NA-IA01, data/fjell/postprocess/snow_days.vrt, "<", 350]
+  - [NA-IA01, "prob:2:NA-IA01", "<", 50]
+rule-donor-radius: 200
+
+# Calibration: after the rules each class's probability is multiplied by its weight and every pixel is scaled back to
+# its total. One weight per band, fitted to ANO circles.
+calibration-weights:
+  - 1.0  # 0 NA-F vann
+  - 1.0  # 1 NA-IA01 snø og isflater
+  - 1.0  # 2 NA-TA01 nakent berg
+  - 2.0  # 3 NA-TA03 arktisk-alpin hei og leside
+  - 0.5  # 4 NA-TA04 arktisk-alpin grasmark
+  - 1.4  # 5 NA-TC08 snøleie
+  - 1.9  # 6 NA-TD01 rasmark
+  - 1.0  # 7 NA-TD03 rasmarkeng
+  - 2.0  # 8 NA-TD06 rabbe
+  - 1.0  # 9 NA-TE02 aktiv skredmark
+  - 1.0  # 10 NA-TE03+NA-TE08 åpen flomfastmark + flommarkseng
+  - 0.6  # 11 NA-TE05+NA-VE01 oppfrysingsmark + oppfrysingsvåtmark
+  - 1.0  # 12 NA-TG01 nakne løsmasser
+  - 0.6  # 13 NA-VA01 åpen jordvannsmyr
+  - 0.6  # 14 NA-VC04 våt- og kildesnøleie
+
+# Burn layer (grunnkart): class ids 26 (water) -> NA-F vann 0, 23-25 (farmland, urban, urban green) -> the burn-only
+# classes 15-17; code 0140 (green areas inside the built-up zone) is not burned.
+burn-layer: data/fjell/postprocess/grunnkart_burn.gpkg
+burn-where: "role = 'burn' and okosystemtype_kode <> '0140'"
+burn-class-map: "26:0,23:15,24:16,25:17"
+burn-code-column: okosystemtype_kode
+burn-id-column: id
+# no model vann inside holes of burned water; model vann that touches burned water is dropped unless it lies on average
+# more than 50 m from it
+burn-hole-exclude: "0"
+burn-no-touch: "0"
+burn-no-touch-far: "0:50"
+
+# smoothing of the probabilities (sigma, px), minimum mapping unit (min-area, m2), simplification and smoothing of the
+# polygon borders (m), coordinates on a 1 cm grid
+sigma: 5
+despeckle: 10
+min-area: 500
+tolerance: 1.0
+smooth-iterations: 8
+final-tolerance: 0.5
+precision: 0.01
+# per polygon: the mean probability of every class, the three most likely classes, and what the burn and the minimum
+# mapping unit changed
+polygon-stats: true
+top-classes: 3
+lineage: true
+
+# attribute names and values of the client's data model; nk_fid = one polygon across the tile and grid cuts,
+# nk_fragment_fid = its pieces
+extra-attr:
+  opphav_kode: NKF
+  nk_fid: "NKF-{pid:010d}"
+  nk_fragment_fid: "NKF-{pid:010d}-{part:05d}"
+  metode_sannsynlighet: ensemble mean probability
+  metode_usikkerhet: ensemble scaled mutual information (MI / log2 classes)
+recode:
+  "source:prediction": predikert
+  "source:burn": brent
+rename:
+  # the class index is the band of the class in the probability raster
+  class_id: band_id
+  class_name: nin_kode_fkid
+  class_description: nin_type
+  source: metode_klassifisering
+  confidence_1: sannsynlighet
+  class_2: kandidat-2_kode_fkid
+  confidence_2: kandidat-2_sannsynlighet
+  class_3: kandidat-3_kode_fkid
+  confidence_3: kandidat-3_sannsynlighet
+  grense_tile: rute_grense
+  burn_code: grunnkart_kode
+  burn_reduced: redusert
+  burn_kept_share: redusert_andel
+  burn_codes: redusert_grunnkart_typer
+  mmu_merged: sammensatt
+  mmu_m2: sammensatt_areal
+  mmu_share: sammensatt_andel
+  mmu_classes: sammensatt_typer
+  mmu_count: sammensatt_antall
+  burn_replaced_m2: modell_avvik_areal
+  burn_replaced_classes: modell_avvik_klasser
+workers: 16

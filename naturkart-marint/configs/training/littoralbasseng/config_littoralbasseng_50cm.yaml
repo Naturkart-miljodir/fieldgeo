@@ -1,0 +1,625 @@
+# Training config of the delivered littoralbasseng segmentation model (50 cm v1), as the run saved it (geoml
+# LightningCLI). models/littoralbasseng/50cm_v1 holds its checkpoint of epoch 26, one of the three the run kept by
+# val/F1 and the one the delivery used (run 20261118_delivery_littoral_v1), network weights only. Kept for
+# documentation: training needs geoml, Field Geospatial's training framework, which is not part of marinkart, and the
+# paths are Field Geospatial's internal data paths. marinkart.inference is the forward pass.
+# pytorch_lightning==2.5.3
+seed_everything: 42
+trainer:
+  accelerator: auto
+  strategy: auto
+  devices: auto
+  num_nodes: 1
+  precision: null
+  logger:
+    class_path: pytorch_lightning.loggers.TensorBoardLogger
+    init_args:
+      save_dir: /data/work/logs/littoralbasseng_50cm
+      name: null
+      version: null
+      log_graph: false
+      default_hp_metric: true
+      prefix: ''
+      sub_dir: null
+      comment: ''
+      purge_step: null
+      max_queue: 10
+      flush_secs: 120
+      filename_suffix: ''
+  callbacks:
+  - class_path: geoml.callbacks.WandbCallback
+    init_args:
+      project: littoralbasseng
+      entity: null
+      tags: null
+      metadata:
+        features: RGB 50 cm (MosaikkOmlopNorge_2025), DTM 1 m warped to 50 cm
+        labels: manual + trusted negatives, PU setup
+        network: smp.Unet (efficientnet-b0)
+        loss: CE
+      name: null
+      class_system: null
+      cm_metric: CM
+      models_root: /data/export/models
+      model_name: marint_littoralbasseng_50cm
+  - class_path: pytorch_lightning.callbacks.ModelCheckpoint
+    init_args:
+      dirpath: null
+      filename: '{epoch}-{step}'
+      monitor: val/F1
+      verbose: false
+      save_last: true
+      save_top_k: 3
+      save_on_exception: false
+      save_weights_only: false
+      mode: max
+      auto_insert_metric_name: true
+      every_n_train_steps: null
+      train_time_interval: null
+      every_n_epochs: null
+      save_on_train_epoch_end: null
+      enable_version_counter: true
+  - class_path: geoml.callbacks.ExportTorchModel
+    init_args:
+      monitor: val/F1
+      mode: max
+      top_k: 3
+      preserve_dropout: false
+  fast_dev_run: false
+  max_epochs: 30
+  min_epochs: null
+  max_steps: -1
+  min_steps: null
+  max_time: null
+  limit_train_batches: null
+  limit_val_batches: null
+  limit_test_batches: null
+  limit_predict_batches: null
+  overfit_batches: 0.0
+  val_check_interval: null
+  check_val_every_n_epoch: 1
+  num_sanity_val_steps: null
+  log_every_n_steps: 20
+  enable_checkpointing: null
+  enable_progress_bar: null
+  enable_model_summary: null
+  accumulate_grad_batches: 1
+  gradient_clip_val: 10.0
+  gradient_clip_algorithm: null
+  deterministic: null
+  benchmark: true
+  inference_mode: true
+  use_distributed_sampler: true
+  profiler: null
+  detect_anomaly: false
+  barebones: false
+  plugins: null
+  sync_batchnorm: false
+  reload_dataloaders_every_n_epochs: 0
+  default_root_dir: null
+  model_registry: null
+model:
+  network:
+    class_path: geoml.networks.GeomlNetworkWrapper
+    init_args:
+      feature_keys:
+      - rgb
+      - dtm
+      prediction_keys:
+      - littoralbasseng_pred
+      prediction_channels:
+      - - 0
+        - 1
+      network:
+        class_path: segmentation_models_pytorch.Unet
+        init_args:
+          encoder_name: timm-efficientnet-b0
+          encoder_depth: 5
+          encoder_weights: imagenet
+          decoder_use_batchnorm: false
+          decoder_channels:
+          - 128
+          - 96
+          - 64
+          - 32
+          - 16
+          decoder_attention_type: null
+          in_channels: 4
+          classes: 2
+          activation: null
+          aux_params: null
+      pre_processing:
+      - class_path: geoml.transforms.GeomlTransformWrapper
+        init_args:
+          keys:
+          - rgb
+          transforms:
+          - class_path: torchvision.transforms.Normalize
+            init_args:
+              mean:
+              - 0
+              std:
+              - 255
+              inplace: false
+          nodata_mask: false
+      - class_path: geoml.transforms.GeomlTransformWrapper
+        init_args:
+          keys:
+          - dtm
+          transforms:
+          - class_path: geoml.transforms.LocalReliefModel
+            init_args:
+              sigma: 20.0
+              pixel_size: 0.5
+              scale: 0.5
+              truncate: 3.0
+              nodata_val: null
+          nodata_mask: true
+      post_processing: null
+      mode: stack
+  loss:
+    class_path: geoml.losses.GeomlLossWrapper
+    init_args:
+      prediction_key: littoralbasseng_pred
+      label_key: littoralbasseng
+      loss:
+        class_path: torch.nn.CrossEntropyLoss
+        init_args:
+          weight: null
+          size_average: null
+          ignore_index: -100
+          reduce: null
+          reduction: mean
+          label_smoothing: 0.0
+      class_weights:
+      - 4
+      - 1
+      mask_keys:
+      - rgb_mask
+      - dtm_mask
+      - littoralbasseng_mask
+  metrics:
+    F1:
+      class_path: geoml.metrics.GeomlMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassF1Score
+          init_args:
+            num_classes: 2
+            top_k: 1
+            average: macro
+            multidim_average: global
+            ignore_index: null
+            validate_args: true
+            zero_division: 0.0
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: littoralbasseng_pred
+        label_key: littoralbasseng
+        mask_keys:
+        - rgb_mask
+        - dtm_mask
+        - littoralbasseng_mask
+    CM:
+      class_path: geoml.metrics.GeomlMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassConfusionMatrix
+          init_args:
+            num_classes: 2
+            ignore_index: null
+            normalize: none
+            validate_args: true
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: littoralbasseng_pred
+        label_key: littoralbasseng
+        mask_keys:
+        - rgb_mask
+        - dtm_mask
+        - littoralbasseng_mask
+    CM_norm:
+      class_path: geoml.metrics.GeomlMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassConfusionMatrix
+          init_args:
+            num_classes: 2
+            ignore_index: null
+            normalize: 'true'
+            validate_args: true
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: littoralbasseng_pred
+        label_key: littoralbasseng
+        mask_keys:
+        - rgb_mask
+        - dtm_mask
+        - littoralbasseng_mask
+  augmentations:
+  - class_path: geoml.transforms.GeomlAugmentationWrapper
+    init_args:
+      keys:
+      - rgb
+      augmentations:
+      - class_path: torchvision.transforms.v2.ColorJitter
+        init_args:
+          brightness: 0.2
+          contrast: 0.2
+          saturation: 0.2
+          hue: 0.05
+      - class_path: torchvision.transforms.v2.RandomApply
+        init_args:
+          transforms:
+          - class_path: torchvision.transforms.v2.GaussianBlur
+            init_args:
+              kernel_size: 3
+              sigma:
+              - 0.1
+              - 0.5
+          p: 0.5
+      - class_path: torchvision.transforms.v2.RandomApply
+        init_args:
+          transforms:
+          - class_path: torchvision.transforms.v2.GaussianNoise
+            init_args:
+              mean: 0.0
+              sigma: 0.01
+              clip: false
+          p: 0.5
+      normalize: 255
+      rearrange: null
+      interpolation: null
+  - class_path: geoml.transforms.GeomlAugmentationWrapper
+    init_args:
+      keys:
+      - dtm
+      augmentations:
+      - class_path: torchvision.transforms.v2.RandomApply
+        init_args:
+          transforms:
+          - class_path: torchvision.transforms.v2.GaussianBlur
+            init_args:
+              kernel_size: 3
+              sigma:
+              - 0.1
+              - 0.5
+          p: 0.5
+      - class_path: torchvision.transforms.v2.RandomApply
+        init_args:
+          transforms:
+          - class_path: torchvision.transforms.v2.GaussianNoise
+            init_args:
+              mean: 0.0
+              sigma: 0.05
+              clip: false
+          p: 0.5
+      normalize: null
+      rearrange: null
+      interpolation: null
+  - class_path: geoml.transforms.GeomlAugmentationWrapper
+    init_args:
+      keys:
+      - rgb
+      - dtm
+      - littoralbasseng
+      - rgb_mask
+      - dtm_mask
+      - littoralbasseng_mask
+      augmentations:
+      - class_path: torchvision.transforms.v2.RandomHorizontalFlip
+        init_args:
+          p: 0.5
+      - class_path: torchvision.transforms.v2.RandomVerticalFlip
+        init_args:
+          p: 0.5
+      - class_path: torchvision.transforms.v2.RandomAffine
+        init_args:
+          degrees:
+          - -10
+          - 10
+          translate:
+          - 0.1
+          - 0.1
+          scale:
+          - 0.9
+          - 1.1
+          shear: null
+          interpolation: NEAREST
+          fill: 0
+          center: null
+      normalize: null
+      rearrange: null
+      interpolation: null
+  init_weights_from: null
+data:
+  train_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds & littoralbasseng_ds
+      datasets:
+        rgb_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/norgeibilder/MosaikkOmlopNorge_2025/norway_ortho_50cm_25833.tif
+            name: rgb
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+        dtm_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/hoydedata/dtm_norway_1m_25833/dtm_norway_1m_25833.tif
+            name: dtm
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+        littoralbasseng_ds:
+          class_path: geoml.datasets.VectorDataset
+          init_args:
+            shapes_path: /data/tmp/littoralbasseng_labels.gpkg
+            aoi_path:
+            - /data/tmp/splits/splits_train.gpkg
+            classes:
+            - background
+            - littoralbasseng
+            name: littoralbasseng
+            background_class: null
+            sample_weights: auto
+            sample_weight_max: 500
+            sample_weights_normalize: true
+            rasterize_attrs: null
+            classification: false
+            add_missing_classes: false
+            lazy_load_shapes: false
+            filter: null
+            export_shapes: data/littoralbasseng_50cm_train_shapes.gpkg
+      write_config: null
+  val_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds & littoralbasseng_ds
+      datasets:
+        rgb_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/norgeibilder/MosaikkOmlopNorge_2025/norway_ortho_50cm_25833.tif
+            name: rgb
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+        dtm_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/hoydedata/dtm_norway_1m_25833/dtm_norway_1m_25833.tif
+            name: dtm
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+        littoralbasseng_ds:
+          class_path: geoml.datasets.VectorDataset
+          init_args:
+            shapes_path: /data/tmp/littoralbasseng_labels.gpkg
+            aoi_path:
+            - /data/tmp/splits/splits_val.gpkg
+            classes:
+            - background
+            - littoralbasseng
+            name: littoralbasseng
+            background_class: null
+            sample_weights: null
+            sample_weight_max: 500
+            sample_weights_normalize: true
+            rasterize_attrs: null
+            classification: false
+            add_missing_classes: false
+            lazy_load_shapes: false
+            filter: null
+            export_shapes: data/littoralbasseng_50cm_val_shapes.gpkg
+      write_config: null
+  test_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds & littoralbasseng_ds
+      datasets:
+        rgb_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/norgeibilder/MosaikkOmlopNorge_2025/norway_ortho_50cm_25833.tif
+            name: rgb
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+        dtm_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/hoydedata/dtm_norway_1m_25833/dtm_norway_1m_25833.tif
+            name: dtm
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+        littoralbasseng_ds:
+          class_path: geoml.datasets.VectorDataset
+          init_args:
+            shapes_path: /data/tmp/littoralbasseng_labels.gpkg
+            aoi_path:
+            - /data/tmp/splits/splits_val.gpkg
+            classes:
+            - background
+            - littoralbasseng
+            name: littoralbasseng
+            background_class: null
+            sample_weights: null
+            sample_weight_max: 500
+            sample_weights_normalize: true
+            rasterize_attrs: null
+            classification: false
+            add_missing_classes: false
+            lazy_load_shapes: false
+            filter: null
+            export_shapes: data/littoralbasseng_50cm_val_shapes.gpkg
+      write_config: null
+  predict_dataset:
+    class_path: geoml.datasets.CompositeDataset
+    init_args:
+      pattern: rgb_ds & dtm_ds
+      datasets:
+        rgb_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/norgeibilder/MosaikkOmlopNorge_2025/norway_ortho_50cm_25833.tif
+            name: rgb
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+        dtm_ds:
+          class_path: geoml.datasets.RasterDataset
+          init_args:
+            raster_path: /mnt/g/08_RSA_Proc/External_data/hoydedata/dtm_norway_1m_25833/dtm_norway_1m_25833.tif
+            name: dtm
+            bbox_coverage: true
+            nodata: null
+            coverage_downsampling: 256
+            coverage_simplification: null
+            coverage_holes: false
+            network_read_scale: 1
+      write_config:
+        resolution: 0.5
+        overlap: 32
+        mode: raw
+        nodata: 255
+        output_path: ./predictions/{date}_{name}_{key}.tif
+  train_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape:
+      - 512
+      - 512
+      stride:
+      - 512
+      - 512
+      aoi_path: null
+      aoi_exclude_path: null
+      shuffled: true
+      replacement: true
+      dataset: null
+      weighted: true
+      num_samples: 1600
+      export_windows: data/windows_littoralbasseng_50cm_train.gpkg
+      cache_windows: null
+  val_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape:
+      - 512
+      - 512
+      stride:
+      - 512
+      - 512
+      aoi_path: null
+      aoi_exclude_path: null
+      shuffled: false
+      replacement: true
+      dataset: null
+      weighted: false
+      num_samples: null
+      export_windows: data/windows_littoralbasseng_50cm_val.gpkg
+      cache_windows: null
+  test_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape:
+      - 512
+      - 512
+      stride:
+      - 512
+      - 512
+      aoi_path: null
+      aoi_exclude_path: null
+      shuffled: false
+      replacement: true
+      dataset: null
+      weighted: false
+      num_samples: null
+      export_windows: data/windows_littoralbasseng_50cm_val.gpkg
+      cache_windows: null
+  predict_sampler:
+    class_path: geoml.samplers.GridSampler
+    init_args:
+      shape:
+      - 1024
+      - 1024
+      stride:
+      - 960
+      - 960
+      aoi_path: /data/tmp/littoralbasseng_aoi.gpkg
+      aoi_exclude_path: null
+      shuffled: false
+      replacement: true
+      dataset: null
+      weighted: false
+      num_samples: null
+      export_windows: data/windows_littoralbasseng_50cm_pred.gpkg
+      cache_windows: null
+  dataloader_kwargs:
+    batch_size: 8
+    num_workers: 8
+    persistent_workers: false
+optimizer:
+  class_path: torch.optim.AdamW
+  init_args:
+    lr: 0.00046
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    weight_decay: 0.001
+    amsgrad: false
+    maximize: false
+    foreach: null
+    capturable: false
+    differentiable: false
+    fused: null
+lr_scheduler:
+  class_path: torch.optim.lr_scheduler.CosineAnnealingLR
+  init_args:
+    T_max: 30
+    eta_min: 0.0001
+    last_epoch: -1
+ckpt_path: null

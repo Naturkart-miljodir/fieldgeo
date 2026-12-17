@@ -1,0 +1,152 @@
+name: fjell_lm_ordinal
+version: 20261103
+export: true
+description: LM ordinal levels for the fjell model - KI springs vs the rest, VM veldrenert
+  vs fuktmark vs våtmark, SV in the TC08 steps (ab, cd, efg) with snow and ice on
+  its own, UF in the TA03 steps (bc, de, fg) with h = rabbe and without trinn a (snøleie
+  positions, left to the hovedtype model); only hovedtype implications stated in the
+  NiN documentation; one-hot level indicators exported alongside the ordinal columns
+source: outputs/nin/combined/nin_combined.parquet
+output_dir: outputs/nin/ml_datasets
+target:
+  type: lm_ordinal
+  min_coverage_pct: 50
+  temporal_policy: latest
+  drop_mosaics: true
+  onehot: true
+  variables:
+    LM-VM:
+      levels:
+      - - '0'
+        - a
+      - - b
+        - c
+      - - z
+      implied_by_hovedtype:
+        z:
+        - NA-V*
+      not_applicable_to:
+      - NA-TA01
+      - NA-IA01
+    LM-KI:
+      levels:
+      - - '0'
+        - a
+        - b
+        - c
+      - - d
+        - e
+        - y
+      implied_by_hovedtype:
+        d|e|y:
+        - NA-VC02
+        - NA-VC03
+        0|a|b|c:
+        - NA-T*
+        - NA-VA01
+        - NA-VB01
+      not_applicable_to:
+      - NA-IA01
+    LM-UF:
+      levels:
+      - - b
+        - c
+      - - d
+        - e
+      - - f
+        - g
+      - - h
+      not_realized:
+      - a
+      implied_by_hovedtype:
+        h:
+        - NA-TD06
+      not_applicable_to:
+      - NA-TA01
+      - NA-TC08
+      - NA-IA01
+      - NA-V*
+    LM-SV:
+      levels:
+      - - '0'
+      - - a
+        - b
+      - - c
+        - d
+      - - e
+        - f
+        - g
+      - - y
+      implied_by_hovedtype:
+        y:
+        - NA-IA01
+        '0':
+        - NA-TA01
+        - NA-TD06
+        - NA-TA03
+        - NA-VA01
+  constraints:
+  - drop: LM-UF
+    where:
+      LM-SV:
+      - a
+      - b
+      - c
+      - d
+      - e
+      - f
+      - g
+      - y
+  - drop: LM-KI
+    where:
+      LM-KI:
+      - d
+      - e
+      - y
+      LM-VM:
+      - '0'
+      - a
+      - b
+      - c
+exclude_datasets:
+- ano_250m2
+dataset_priority:
+- naturkart_fjell_fieldwork
+- naturkart_lavland_fieldwork
+- kept_by_review
+- naturkart_fjell_desktop
+- naturkart_lavland_desktop
+- naturkart_fjell_falk
+- fgeo_fkb_to_nin_hovedtype
+- naturkart_fgeo_desktop
+- naturkart_fgeo_ice
+- naturkart_fgeo_water
+- naturkart_fgeo_screened
+- naturkart_marint_niva
+- naturkart_novelty_sam3
+- md_naturtyper
+- natur_i_vern
+- naturkart_fjell_fiftyone_negatives
+resolve_overlaps: true
+overlap_strategy: dataset_priority
+overlap_conflict_policy: drop_loser
+batch_priority:
+  naturkart_lavland_fieldwork:
+  - lavland_fieldwork_20260120
+  - lavland_fieldwork_segB_20261014
+  - lavland_fieldwork_segA_20261014
+conflict_change_years: 5
+dissolve_adjacent: false
+drop_empty_classes: true
+provenance:
+  created_at: '2026-11-09T13:57:14'
+  recipe_hash: 5e33ad7ca54d
+  git_commit: 55f9c44f85ff867a4cc675a95293d30ee8a97af2
+  source_rows: 533439
+  output_rows: 400215
+  output_classes: 4
+  label_columns:
+  - LM-KI
+  - LM-SV
+  - LM-UF
+  - LM-VM

@@ -1,0 +1,3 @@
+# Input rasters of models/littoralbasseng/50cm_v1, relative to this file (the first sets the output CRS).
+rgb: rgb.tif
+dtm: dtm.tif

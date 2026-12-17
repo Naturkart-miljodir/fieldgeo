@@ -1,0 +1,36 @@
+# Helofytt sumps digitized by NIVA from aerial photos.
+#
+# Dummy data: the 5 polygons nearest the lavland box. The batch has requires_review: without expert verdicts it stays
+# out of the combined dataset.
+dataset_id: naturkart_marint_niva
+description: Helofytt (reed/emergent-plant) sumps digitized from aerial photos by NIVA. The mappers did not separate NA-MB01 Marin helofyttsump from NA-LB01 Helofytt-ferskvannssump, so every registration carries the one-of-these code NA-MB01|NA-LB01 (per-batch nin_code constant).
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_marint_niva/helofytt-digitized-from-aerial-photographies_NIVA_202606.gpkg
+  batch: helofytt_niva_202606
+  requires_review: true
+  nin_code: "NA-MB01|NA-LB01"
+derived_from: aerial_photos
+processed_save_path: outputs/nin/harmonized/naturkart_marint_niva.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - MERGE_SRC
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - batch_nin_code
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

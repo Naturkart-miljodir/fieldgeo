@@ -1,0 +1,55 @@
+# One-hot hovedtype labels, the recipe the delivered fjell and lavland models
+# were trained on; only source and output_dir differ.
+name: fjell_lavland_onehot
+version: 20261028
+description: One-hot hovedtype labels from all positive datasets except ANO - train/eval/test splitting happens downstream in the ml pipeline
+
+source: outputs/nin/combined/nin_combined.parquet
+output_dir: outputs/nin/ml_datasets
+
+target:
+  type: hovedtype_onehot
+  min_coverage_pct: 50
+  temporal_policy: latest
+  ambiguous_policy: own_column
+  classes:
+    per_hovedtype: [NA-T, NA-I, NA-V]
+    per_hovedtypegruppe: [NA-F, NA-S]
+    merge:
+      - [NA-LB01, NA-MB01]
+
+exclude_datasets:
+  - ano_250m2
+  - naturkart_fjell_fiftyone_negatives
+
+exclude_batches:
+  - fkb_TB01
+
+dataset_priority:
+  - naturkart_fjell_fieldwork
+  - naturkart_lavland_fieldwork
+  - kept_by_review
+  - naturkart_fjell_desktop
+  - naturkart_lavland_desktop
+  - naturkart_fjell_falk
+  - fgeo_fkb_to_nin_hovedtype
+  - naturkart_fgeo_desktop
+  - naturkart_fgeo_ice
+  - naturkart_fgeo_water
+  - naturkart_fgeo_screened
+  - naturkart_marint_niva
+  - naturkart_novelty_sam3
+  - md_naturtyper
+  - natur_i_vern
+  - naturkart_fjell_fiftyone_negatives
+
+resolve_overlaps: true
+overlap_strategy: dataset_priority
+overlap_conflict_policy: drop_loser
+batch_priority:
+  naturkart_lavland_fieldwork:
+    - lavland_fieldwork_20260120
+    - lavland_fieldwork_segB_20261014
+    - lavland_fieldwork_segA_20261014
+conflict_change_years: 5
+drop_empty_classes: true

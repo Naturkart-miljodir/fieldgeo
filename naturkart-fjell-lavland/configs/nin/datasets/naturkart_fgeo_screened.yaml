@@ -1,0 +1,45 @@
+# Published naturtype polygons kept by a FiftyOne screening.
+#
+# Dummy data: the 4 polygons nearest the lavland box and the nearest NA-TC01, mapper names replaced by placeholders.
+# Without expert verdicts only the NA-TC01 polygon (review_exempt_hovedtyper) passes combine.
+dataset_id: naturkart_fgeo_screened
+description: Polygons from natur_i_vern and md_naturtyper kept after a FiftyOne yes/no screening by Field Geospatial - geometry as published, clipped to the FKB land mask. The screener is not a NiN expert, so this is a plausibility screening, not an expert review.
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_fgeo_screened/nin-hovedtyper-filtered-coarse-clipped-to-land-mask_25833_202606.gpkg
+  batch: external_screened_202606
+  requires_review: true
+  review_exempt_hovedtyper: [NA-TC01]
+  derived_from: md_naturtyper;natur_i_vern
+  description: FiftyOne screening export of five hovedtyper - NA-TC01 Strandberg, NA-TC05 Strandeng, NA-TD03 Rasmarkeng, NA-TE02 Aktiv skredmark, NA-TG01 Nakne loesmasser
+processed_save_path: outputs/nin/harmonized/naturkart_fgeo_screened.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  polygon_id: registration_id
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kartlegger
+  - oppdragstaker
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - nin_kode
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "nin_kode.notna() and nin_kode != ''"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

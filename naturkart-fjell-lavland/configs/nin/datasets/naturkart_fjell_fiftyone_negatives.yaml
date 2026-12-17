@@ -1,0 +1,60 @@
+# Expert-rejected model predictions from FiftyOne reviews; `naturkart nin harmonize` harmonizes a config with
+# label_type: negative as negative labels.
+#
+# Dummy data: per review file the rejected prediction nearest the fjell box, a geometry rejected in two files (merged
+# into one row), and an unreviewed and an accepted prediction (both dropped). The reviewer's first name in the file
+# and layer names is replaced by reviewer1-5.
+dataset_id: naturkart_fjell_fiftyone_negatives
+description: Expert-rejected model predictions from FiftyOne active learning over the naturkart fjell area; each source_batch is one reviewer's session for one hovedtype
+spatial_type: polygon
+label_type: negative
+
+# Input files: FiftyOne-exported GeoPackages with expert tags
+input_files:
+  - data/nin/naturkart_fjell_fiftyone_negatives/aktiv_skredmark_reviewer1_20260309.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/apen_jordvannsmyr_reviewer2_20260306.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/arktisk_alpin_grasmark_reviewer3_20260218.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/arktisk_alpin_grasmark_reviewer2_20260504.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/arktisk_alpin_hei_leside_reviewer3_20260218.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/grunnkilder_reviewer4_20260608.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/is_og_snosystemer_reviewer3_20260218.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/nakent_berg_reviewer3_20260218.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/nakent_berg_reviewer2_20260505.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/oppfrysningsmark_reviewer5_20260219.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/oppfrysningsmark_reviewer2_20260504.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/rabbe_reviewer3_20260226.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/rasmark_reviewer2_20260506.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/snoleie_reviewer3_20260220.gpkg
+  - data/nin/naturkart_fjell_fiftyone_negatives/vat_kildesnoleie_reviewer2_20260414.gpkg
+
+processed_save_path: outputs/nin/harmonized/naturkart_fjell_fiftyone_negatives.parquet
+
+# FiftyOne export column names
+class_column: class_name
+tag_column: sample_tags
+negative_tags: ["no"]
+
+# Map human-readable class names to NiN codes
+class_mapping:
+  "Aktiv Skredmark": "NA-TE02"
+  "Arktisk-alpin grasmark": "NA-TA04"
+  "Arktisk-alpin hei og leside": "NA-TA03"
+  "Grunnkilde": "NA-VC03"
+  "Nakent berg": "NA-TA01"
+  "Nakne løsmasser": "NA-TG01"
+  "Oppfrysningsmark": "NA-TE05"
+  "Rabbe": "NA-TD06"
+  "Rasmark": "NA-TD01"
+  "Snø-og-issystemer": "NA-IA01"
+  "Snøleie": "NA-TC08"
+  "Vann": "NA-F"
+  "Våt- og kildesnøleie": "NA-VC04"
+  "Åpen jordvannsmyr": "NA-VA01"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  fix_geometries: true

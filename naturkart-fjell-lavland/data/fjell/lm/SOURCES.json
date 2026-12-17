@@ -1,0 +1,27 @@
+[
+ {
+  "file": "lm_rules.csv",
+  "source": "allowed LM levels per hovedtype and bioclimatic zone (Miljødirektoratet's rules), as used for the delivered LM maps",
+  "how": "copy"
+ },
+ {
+  "file": "lm_recipe.yaml",
+  "source": "label recipe of the fjell LM model, as saved with its label export",
+  "how": "copy"
+ },
+ {
+  "file": "temperatures.json",
+  "source": "temperatures used for the delivered LM maps (1 = no calibration)",
+  "how": "copy"
+ },
+ {
+  "file": "bioklim_soner.tif",
+  "source": "bioklimatiske soner (Miljødirektoratet), rasterized to 50 m",
+  "how": "window (510300, 7380800, 513700, 7384200) (native 50 m grid, values 1-7 = RM-SO a-g, 0 nodata)"
+ },
+ {
+  "file": "ssb_1km_tiles.gpkg",
+  "source": "Statistisk rutenett 1000 m (SSB, from Geonorge): statistisk-rutenett-1000m_ssb_25833_20260227.gpkg",
+  "how": "cells overlapping (510750, 7381250, 513250, 7383750) (by area), column ssbid1000m"
+ }
+]

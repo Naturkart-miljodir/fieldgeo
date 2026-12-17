@@ -1,0 +1,37 @@
+[
+ {
+  "file": "buildings.gpkg",
+  "source": "OpenStreetMap contributors, ODbL 1.0 (Geofabrik free extract of 14 September 2026, sorlandet.gpkg)",
+  "how": "layer gis_osm_buildings_a_free meeting the bounds + 200 m; 1931 buildings"
+ },
+ {
+  "file": "chm.tif",
+  "source": "Canopy height model (DSM - DTM) 1 m, from Kartverket's hoydedata.no",
+  "how": "cut to (50973.5, 6455082.0, 54001.5, 6457610.0) on the source's pixel grid, 3029 x 2528 px"
+ },
+ {
+  "file": "coast_band_50m.gpkg",
+  "source": "N50 Kartdata (Kartverket, CC BY 4.0), layer N50_Arealdekke_omrade, objtype Havflate",
+  "how": "within 50 m of the shoreline (the boundary of the dissolved sea), on both sides, cut to the bounds (50973.5, 6455082.0, 54001.5, 6457610.0); 7 polygons, 227.6 ha"
+ },
+ {
+  "file": "dtm.tif",
+  "source": "Terrain model DTM 1 m (Kartverket, hoydedata.no), gaps filled",
+  "how": "cut to (50973.5, 6455082.0, 54001.5, 6457610.0) on the source's pixel grid, 3029 x 2528 px"
+ },
+ {
+  "file": "rgb.tif",
+  "source": "Orthophoto mosaic MosaikkOmlopNorge 2025, 0.5 m (Norge i bilder, Kartverket / Geovekst)",
+  "how": "cut to (50973.5, 6455082.0, 54001.5, 6457610.0) on the source's pixel grid, 6056 x 5056 px"
+ },
+ {
+  "file": "roads.gpkg",
+  "source": "OpenStreetMap contributors, ODbL 1.0 (Geofabrik free extract of 14 September 2026, sorlandet.gpkg)",
+  "how": "layer gis_osm_roads_free (every fclass) meeting the bounds + 200 m, buffered by 2 m as road surfaces; 621 roads"
+ },
+ {
+  "file": "water_mask.gpkg",
+  "source": "N50 Kartdata (Kartverket, CC BY 4.0), layer N50_Arealdekke_omrade, objtype Havflate",
+  "how": "dissolved and cut to the bounds + 2000 m (48973.5, 6453082.0, 56001.5, 6459610.0); 1 polygons"
+ }
+]

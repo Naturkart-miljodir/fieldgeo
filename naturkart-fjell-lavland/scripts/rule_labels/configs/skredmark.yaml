@@ -1,0 +1,42 @@
+# NA-TE02 aktiv skredmark candidates: bare, unstable clay-to-gravel slopes kept open by repeated small slides
+# (eroding river banks, ravine sides).
+# Source batch fgeo_rule_skredmark_random_v2_202610 in configs/nin/datasets/naturkart_fgeo_desktop.yaml.
+name: skredmark
+domain: skredmark
+res_m: 1
+
+inputs:
+  dtm: <national 1 m DTM (Kartverket)>
+  chm: <national 1 m canopy height model (DSM minus DTM)>
+  rgb: <1 m RGB orthophoto mosaic (Norge i bilder)>
+  cir: <1 m colour-infrared orthophoto mosaic (Norge i bilder), bands NIR, red, green>
+  streams: <FKB-Vann ElvBekk centre lines (Kartverket), layer lines>
+  grunnkart: <Nasjonalt grunnkart for arealanalyse, FileGDB with layer grunnkartflate>
+  losmasser: <NGU Løsmasser, layer LosmasseFlate>
+
+params:
+  # grunnkart arealdekkekode
+  grunnkart_water_codes: [81, 82, 83, 84, 91]  # elv/bekk, innsjø/tjern, kanal, regulert innsjø/tjern, hav
+  grunnkart_farmland_codes: [21, 22, 23, 24, 25, 26, 27, 28]
+  grunnkart_builtup_codes: [11, 12, 56]  # bebygd, samferdsel, konstruert snaumark
+  # NGU losmassetype: under water, blokkhav, skredmateriale, steinbre, torv og myr, thin organic cover, bart fjell,
+  # fill, fjellskred / steinsprang / steinskred and mixtures with them, stony creeping slope material
+  rock_or_talus_codes: [1, 73, 80, 81, 82, 88, 90, 100, 110, 120, 121, 122, 130, 140, 305, 306, 307, 308, 311, 312, 315, 316, 317, 321]
+  thin_cover_codes: [12, 43, 72]  # thin moraine, thin marine or shore deposits, thin weathered material
+  slope_median_m: 3
+  relief_radius_m: 10
+  water_reach_m: 150
+  canopy_height_min_m: 2
+  canopy_smooth_m: 3
+  brightness_smooth_m: 5
+  snow_brightness_min: 215
+  snow_spread_max: 25  # largest minus smallest RGB band
+  builtup_buffer_m: 20
+
+# a 25-60 degree scarp of at least 3 m within 100 m of water, on loose deposits that are no thin cover over bedrock,
+# treeless and bare, not snow, built-up surroundings or farmland
+rules:
+  NA-TE02: (slope >= 25) & (slope <= 60) & (relief >= 3) & (water_dist <= 100) & loose_deposit & ~thin_cover & (canopy_fraction < 0.1) & (ndvi < 0.15) & (brightness_5m >= 80) & ~snow & ~near_builtup & ~farmland
+
+min_area_m2: 250
+fill_holes_below_m2: 25

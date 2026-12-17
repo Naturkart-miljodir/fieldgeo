@@ -1,0 +1,51 @@
+# Open flood-plain candidates along rivers: NA-TE03 åpen flomfastmark and NA-TE08 flommarkseng.
+# Source batch fgeo_rule_flommark_s20_202610 in configs/nin/datasets/naturkart_fgeo_desktop.yaml.
+name: flommark
+domain: flommark
+res_m: 2
+
+inputs:
+  dtm: <national 1 m DTM (Kartverket)>
+  chm: <national 1 m canopy height model (DSM minus DTM)>
+  rgb: <1 m RGB orthophoto mosaic (Norge i bilder)>
+  cir: <1 m colour-infrared orthophoto mosaic (Norge i bilder), bands NIR, red, green>
+  grunnkart: <Nasjonalt grunnkart for arealanalyse, FileGDB with layer grunnkartflate>
+  losmasser: <NGU Løsmasser, layer LosmasseFlate>
+  flood: <NVE flomaktsomhetsområder, layer FlomAktsomhetOmr>
+
+params:
+  # grunnkart arealdekkekode
+  grunnkart_river_codes: [81, 83]  # elv/bekk, kanal
+  grunnkart_lake_codes: [82, 84]  # innsjø/tjern, regulert innsjø/tjern
+  grunnkart_sea_codes: [91]
+  grunnkart_farmland_codes: [21, 22, 23, 24, 25, 26, 27, 28]
+  grunnkart_builtup_codes: [11, 12, 56]  # bebygd, samferdsel, konstruert snaumark
+  grunnkart_myr_codes: [60, 61, 62, 63, 64, 65]
+  grunnkart_skog_codes: [31, 32, 33, 34, 35]
+  fluvial_losmasse_codes: [50, 56, 57, 21]  # NGU losmassetype: elve- og bekkeavsetning, flomavsetning, breelv- og elveavsetning
+  lake_min_area_m2: 1000000  # smaller lakes are not flood-plain water
+  skip_below_water_m2: 10000
+  water_search_m: 10
+  water_brightness_max: 75
+  water_blue_excess_min: 0.08
+  water_nir_max: 45
+  water_level_smooth_m: 100
+  slope_median_m: 40
+  canopy_height_min_m: 2
+  canopy_smooth_m: 15
+  tree_max_window_m: 6
+  farmland_buffer_m: 30
+  builtup_buffer_m: 20
+  skog_dense_canopy: 0.4
+
+# flood belt: near and barely above the river, flat, on fluvial deposits or in the NVE flood zone, not water, sea,
+# farmland, built-up land or mire
+rules:
+  # bare, bright mineral ground without trees
+  NA-TE03: (river_dist <= 80) & (hand >= -0.5) & (hand <= 2.5) & (slope <= 8) & (fluvial_deposit | flood_zone) & ~water_px & ~sea & ~near_farmland & ~near_builtup & ~myr & (canopy_fraction < 0.15) & (ndvi < 0.15) & (brightness > 80)
+  # closed herb and grass cover, at most willow scrub (nothing over 5 m within 6 m)
+  NA-TE08: (river_dist <= 80) & (hand >= -0.5) & (hand <= 2.5) & (slope <= 8) & (fluvial_deposit | flood_zone) & ~water_px & ~sea & ~near_farmland & ~near_builtup & ~myr & (canopy_fraction < 0.4) & (ndvi >= 0.25) & (tree_max <= 5.0) & ~skog_dense
+
+min_area_m2: 1000
+min_area_m2_by_class:
+  NA-TE03: 500

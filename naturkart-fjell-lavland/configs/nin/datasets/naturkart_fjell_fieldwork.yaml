@@ -1,0 +1,126 @@
+# Naturkart fjell fieldwork, as harmonized for the delivered fjell models.
+#
+# Dummy data: polygons of both deliveries: one per hovedtype in the fjell box, the nearest water polygon, the rows the
+# corrections name, a Forkastet segment and a segment without Dato. Mapper names replaced by placeholders, comments
+# blanked. expected_rows of the subtype_kode corrections counts the rows of the dummy file.
+dataset_id: naturkart_fjell_fieldwork
+description: In situ fieldwork for the naturkart fjell project by Sallir, MFU and Biota (see original_origin). Batch fjell_fieldwork_20250919 is the quality-assured 2025 season, fjell_fieldwork_20261028 the 2026 season of SLIC segments labelled in the field by Sallir.
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_fjell_fieldwork/fieldwork_data_20250919.gpkg
+  batch: fjell_fieldwork_20250919
+  survey_date: 2025-08-01
+  corrections:
+  - match: {id: [11867, 11881]}
+    set: {dato: "2025-08-07"}
+- path: data/nin/naturkart_fjell_fieldwork/fieldwork_data_20261028.gpkg
+  batch: fjell_fieldwork_20261028
+  survey_date: 2026-08-01
+  corrections:
+  - match: {id: [35922, 36005, 36075]}
+    set: {dato: "2026-07-24 15:38"}
+  - match: {id: [32066]}
+    set: {dato: "2026-09-01 09:20"}
+  - match: {id: [32176]}
+    set: {dato: "2026-09-01 09:24"}
+  - match:
+      kildeprosjekt: [Reinskartinden_2026_Fjell, Matoskja_2026_Fjell, Kirkenes_2026_Fjell, Rensfjellet_2026_Fjell]
+      subtype_kode: ["TA03-M005-02_Intermediær til litt kalkrik leside"]
+    set: {subtype_kode: "TA03-M005-02&12"}
+    expected_rows: 1
+  - match:
+      kildeprosjekt: [Reinskartinden_2026_Fjell, Matoskja_2026_Fjell, Kirkenes_2026_Fjell, Rensfjellet_2026_Fjell]
+      subtype_kode: ["TA03-M005-03_Temmelig til ekstremt kalkrik leside"]
+    set: {subtype_kode: "TA03-M005-03&13"}
+    expected_rows: 1
+  - match:
+      kildeprosjekt: [Reinskartinden_2026_Fjell, Matoskja_2026_Fjell, Kirkenes_2026_Fjell, Rensfjellet_2026_Fjell]
+      subtype_kode: ["TA03-M005-04_Kalkfattig fjell-lynghei"]
+    set: {subtype_kode: "TA03-M005-04&14"}
+    expected_rows: 1
+  - match:
+      kildeprosjekt: [Reinskartinden_2026_Fjell, Matoskja_2026_Fjell, Kirkenes_2026_Fjell, Rensfjellet_2026_Fjell]
+      subtype_kode: ["TA03-M005-05_Intermediær til litt kalkrik fjell-lynghei"]
+    set: {subtype_kode: "TA03-M005-05&15"}
+    expected_rows: 1
+  - match:
+      kildeprosjekt: [Reinskartinden_2026_Fjell, Matoskja_2026_Fjell, Kirkenes_2026_Fjell, Rensfjellet_2026_Fjell]
+      subtype_kode: ["TA03-M005-06_Temmelig til ekstremt kalkrik fjell-lynghei"]
+    set: {subtype_kode: "TA03-M005-06&16"}
+    expected_rows: 1
+  rename_columns:
+    segment_id: id
+    Hovedtype: hovedtype_kode
+    Kartleggingsenhet: subtype_kode
+    Dato: dato
+    Kommentar: kommentar
+    Kartlegger: kartlegger
+processed_save_path: outputs/nin/harmonized/naturkart_fjell_fieldwork.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  id: registration_id
+  dato: survey_date
+
+# Source uncertainty columns, captured verbatim into original_uncertainty
+uncertainty_columns:
+  - usikkerhet
+  - Usikkerhet
+  - Usikker Hovedtype
+  - Usikker Kartleggingsenhet
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kilde
+  - innsamlingstype
+  - kartlegger
+  - source_file
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - kommentar
+  - Usikkerhetsbeskrivelse HT
+  - Usikkerhetsbeskrivelse KE
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - subtype_kode
+  - hovedtype_kode
+
+# Registered variabel trinn (source column -> NiN variabel)
+variabeltrinn_columns:
+  uf: LM-UF
+  ki: LM-KI
+  sv: LM-SV
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "hovedtype_kode.notna() and hovedtype_kode != ''"
+  - name: remove_discarded_segments
+    description: Remove segments the field team marked Forkastet
+    condition: "Status != 'Forkastet'"
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+  "FLO": "NA-F"
+  "I": "NA-IA01"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  code_preprocessing:
+    remove_suffix_pattern: "[_ ].*"
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

@@ -1,0 +1,250 @@
+{
+ "name": "fjell_lm",
+ "title": "NiN 3 local environmental variables (LM-VM, LM-KI, LM-UF, LM-SV) in fjell: model of the countrywide LM maps",
+ "window": {
+  "size": 1024,
+  "stride": 768,
+  "resolution": 1.0
+ },
+ "inputs": {
+  "rgb": {
+   "description": "orthophoto RGB, 1 m, uint8",
+   "bands": 3
+  },
+  "rgb_dino": {
+   "description": "DINOv3 embedding of the normalised orthophoto, 16 m",
+   "bands": 1024,
+   "read_scale": 16,
+   "variant_of": "rgb"
+  },
+  "dtm": {
+   "description": "terrain model, 1 m, metres",
+   "bands": 1
+  },
+  "dtm_dino": {
+   "description": "DINOv3 embedding of the normalised VAT render of the DTM, 16 m",
+   "bands": 1024,
+   "read_scale": 16,
+   "variant_of": "dtm"
+  },
+  "ae": {
+   "description": "AlphaEarth satellite embedding (64 bands, 10 m), read at 8 m and upsampled bilinearly to 1 m",
+   "bands": 64,
+   "read_scale": 8,
+   "upsample": true
+  }
+ },
+ "preprocessing": {
+  "rgb": [
+   {
+    "op": "normalize",
+    "mean": [
+     109.65,
+     104.805,
+     75.48
+    ],
+    "std": [
+     54.315,
+     39.78,
+     36.465
+    ]
+   }
+  ],
+  "dtm": [
+   {
+    "op": "vat",
+    "azimuth": 225.0,
+    "altitude": 45.0,
+    "sky_light": 0.3,
+    "slope_max": 70.0,
+    "openness_range": [
+     68.0,
+     93.0
+    ],
+    "svf_min": 0.7,
+    "num_directions": 16,
+    "max_radius": 10,
+    "pixel_size": 1.0
+   },
+   {
+    "op": "repeat",
+    "times": 3
+   },
+   {
+    "op": "normalize",
+    "mean": [
+     0.43,
+     0.411,
+     0.296
+    ],
+    "std": [
+     0.213,
+     0.156,
+     0.143
+    ]
+   }
+  ]
+ },
+ "branches": [
+  {
+   "key": "rgb_dino",
+   "scale": 16,
+   "channels": 1024
+  },
+  {
+   "key": "dtm_dino",
+   "scale": 16,
+   "channels": 1024
+  },
+  {
+   "key": "ae",
+   "scale": 8,
+   "channels": 64,
+   "pool": 8
+  },
+  {
+   "key": "rgb",
+   "scale": 1,
+   "channels": 3
+  },
+  {
+   "key": "dtm",
+   "scale": 1,
+   "channels": 3
+  }
+ ],
+ "head": {
+  "decoder_channels": [
+   32,
+   32,
+   32,
+   32
+  ]
+ },
+ "outputs": [
+  {
+   "name": "lm_vm_pred",
+   "variable": "LM-VM",
+   "levels": [
+    {
+     "index": 0,
+     "code": "0a",
+     "band": "LM-VM_0a"
+    },
+    {
+     "index": 1,
+     "code": "bc",
+     "band": "LM-VM_bc"
+    },
+    {
+     "index": 2,
+     "code": "z",
+     "band": "LM-VM_z"
+    }
+   ]
+  },
+  {
+   "name": "lm_ki_pred",
+   "variable": "LM-KI",
+   "levels": [
+    {
+     "index": 0,
+     "code": "0abc",
+     "band": "LM-KI_0abc"
+    },
+    {
+     "index": 1,
+     "code": "dey",
+     "band": "LM-KI_dey"
+    }
+   ]
+  },
+  {
+   "name": "lm_uf_pred",
+   "variable": "LM-UF",
+   "levels": [
+    {
+     "index": 0,
+     "code": "bc",
+     "band": "LM-UF_bc"
+    },
+    {
+     "index": 1,
+     "code": "de",
+     "band": "LM-UF_de"
+    },
+    {
+     "index": 2,
+     "code": "fg",
+     "band": "LM-UF_fg"
+    },
+    {
+     "index": 3,
+     "code": "h",
+     "band": "LM-UF_h"
+    }
+   ]
+  },
+  {
+   "name": "lm_sv_pred",
+   "variable": "LM-SV",
+   "levels": [
+    {
+     "index": 0,
+     "code": "0",
+     "band": "LM-SV_0"
+    },
+    {
+     "index": 1,
+     "code": "ab",
+     "band": "LM-SV_ab"
+    },
+    {
+     "index": 2,
+     "code": "cd",
+     "band": "LM-SV_cd"
+    },
+    {
+     "index": 3,
+     "code": "efg",
+     "band": "LM-SV_efg"
+    },
+    {
+     "index": 4,
+     "code": "y",
+     "band": "LM-SV_y"
+    }
+   ]
+  }
+ ],
+ "uncertainty": false,
+ "stack_raw": "sannsynlighet",
+ "members": [
+  {
+   "name": "v0_e74",
+   "weights": "v0_e74.safetensors",
+   "sha256": "795bfea74f1319c7249dc4e81ac7c21ed344d01ba9f0eea07d60879b7c188960",
+   "source_model": "v0_e74.pt2",
+   "source_sha256": "a14033cf41fedb75f77f3cac80f75c752111197439cd132389acbc7a447ed5f6",
+   "epoch": 74,
+   "training_config": "configs/training/fjell_lm.yaml"
+  }
+ ],
+ "embeddings": {
+  "model": "facebook/dinov3-vitl16-pretrain-sat493m",
+  "revision": "f692fa42da72c6797b67cd73494a168d1120d3ee",
+  "out_index": 23,
+  "patch_size": 16,
+  "channels": 1024,
+  "inputs": [
+   "rgb_dino",
+   "dtm_dino"
+  ],
+  "precision": "bfloat16 autocast in the delivered runs (GPU)"
+ },
+ "provenance": {
+  "trained_with": "geoml (Field Geospatial), epoch 74 (best val/loss): the fjell hovedtype architecture without CHM, one softmax head per LM variable (ordinal levels, cross-entropy + ordinal penalty); labels: recipe data/fjell/lm/lm_recipe.yaml; most levels follow from the hovedtype",
+  "delivered_run": "geoml-predict --raw-only, one model, AlphaEarth 2024, ortho 1; six northing chunks, each with its own window lattice; the delivered probability raster = the chunks stacked",
+  "checkpoints": "the .pt2 export holds the head and two copies of the stock DINOv3 weights (checked bitwise equal to the Hugging Face release); only the head is stored here"
+ }
+}

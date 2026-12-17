@@ -1,0 +1,185 @@
+# In-house desktop and rule-based labels by Field Geospatial, one batch per delivery.
+#
+# Dummy data: 1-2 polygons per delivery, nearest the fjell or lavland box, in one folder; the batch descriptions
+# describe the production deliveries. Without expert verdicts (nin combine --reviews-dir) combine leaves out the
+# requires_review batches, except the review_exempt_hovedtyper polygon of fgeo_manual_202606; the expert_verified
+# batches are kept. Mapper names replaced by placeholders, reviewer remarks blanked.
+dataset_id: naturkart_fgeo_desktop
+description: Desktop mapping and rule-based candidates by Field Geospatial (oppdragstaker fieldgeo), one batch per delivery. Provenance and trust differ per batch (filter on source_batch); requires_review batches enter the combined dataset only with an expert keep verdict.
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_fgeo_desktop/TC03_merged.gpkg
+  batch: fgeo_tc03_202603
+  survey_date: 2025-07-01
+  derived_from: fkb-ar5
+  description: Single hovedtype NA-TC03 Loesmasse-strand; source_dataset names FKB-AR5 as its base
+- path: data/nin/naturkart_fgeo_desktop/TM02_merged.gpkg
+  batch: fgeo_tm02_202603
+  survey_date: 2025-07-01
+  description: Single hovedtype NA-TM02 Ny hard fastmark på tørrlagt ferskvannsbunn
+- path: data/nin/naturkart_fgeo_desktop/nin-hovedtyper-manually-collected_25833_202606.gpkg
+  batch: fgeo_manual_202606
+  survey_date: 2025-07-01
+  requires_review: true
+  review_exempt_hovedtyper: [NA-TC01, NA-TD01, NA-TE01, NA-TF02]
+  description: 18 hovedtyper of NA-T Fastmarkssystemer, hand-drawn over aerial photos guided by natur_i_vern polygons. Partly expert-reviewed by Sallir, hence requires_review; review_exempt_hovedtyper were vouched for as whole classes, three more are superseded by fgeo_manual_v2_*_202609.
+- path: data/nin/naturkart_fgeo_desktop/nin_forest_curated_merged_20260618.gpkg
+  batch: fgeo_forest_20260618
+  survey_date: 2025-07-01
+  requires_review: true
+  description: 7 forest hovedtyper assembled by Field Geospatial through rule-based GIS analysis of auxiliary datasets, then screened by a Field Geospatial screener for very rough QC. A sample was expert-reviewed by Sallir; the rest awaits review, hence requires_review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_forest_20260926.gpkg
+  batch: fgeo_rule_forest_v4_202609
+  survey_date: 2026-09-26
+  requires_review: true
+  derived_from: grunnkart arealanalyse;chm;dtm;ditch prediction;naturskog;markfuktighet dtw;ngu loesmasser;nve flomaktsomhet
+  rename_columns:
+    nin_code: nin_kode
+  description: Rule-based forest and mire candidates from a national run, 8 classes incl. the pipe codes NA-TI01|NA-TM06 (planted gran outside its range) and NA-TM05|NA-VI01 (drained treed mire). Independent of fgeo_forest_20260618, which it overlaps. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_l2_20261009.gpkg
+  batch: fgeo_rule_snowbed_l2_202610
+  survey_date: 2026-10-09
+  requires_review: true
+  derived_from: hovedtype model;HR-WSI snow melt-out;CIR orthophoto mosaic 2025
+  rename_columns:
+    nin_code: nin_kode
+    candidate_id: geom_id
+  description: Rule-based LM-SV level 2 snowbed candidates (ekstremsnøleie, TC08-M020-04|TC08-M020-05) - model snowbed probability >= 20, melt-out >= day 320 from 1 Sep, NDVI < -0.03, no NA-TE02 aktiv skredmark; 2000-20000 m2, spread over 50 km cells. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l1_20261020.gpkg
+  batch: fgeo_rule_snowbed_sv_l1_202610
+  survey_date: 2026-10-20
+  requires_review: true
+  derived_from: hovedtype model;HR-WSI snow melt-out;dtm50;orthophoto mosaic 2025
+  rename_columns:
+    nin_code: nin_kode
+    candidate_id: geom_id
+  description: Rule-based LM-SV level 1 snowbed candidates (moderat to seint snøleie, TC08-M020-01|02|03 or VC04-M020-01|02) - model snowbed probability >= 70, melting out 5-25 days later than nearby model NA-TA03 arktisk-alpin hei og leside; 200-5000 m2. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l2_20261020.gpkg
+  batch: fgeo_rule_snowbed_sv_l2_202610
+  survey_date: 2026-10-20
+  requires_review: true
+  derived_from: hovedtype model;HR-WSI snow melt-out;dtm50;orthophoto mosaic 2025
+  rename_columns:
+    nin_code: nin_kode
+    candidate_id: geom_id
+  description: Rule-based LM-SV level 2 snowbed candidates (ekstremsnøleie, TC08-M020-04|05) - model snowbed probability >= 70, melting out >= 45 days later than nearby model NA-TA03 arktisk-alpin hei og leside; 200-5000 m2. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l2b_20261021.gpkg
+  batch: fgeo_rule_snowbed_sv_l2b_202610
+  survey_date: 2026-10-21
+  requires_review: true
+  derived_from: hovedtype model;HR-WSI snow melt-out;dtm50;orthophoto mosaic 2025
+  rename_columns:
+    nin_code: nin_kode
+    candidate_id: geom_id
+  description: Rule-based LM-SV level 2 snowbed candidates (ekstremsnøleie, TC08-M020-04|05), second set - the rules of fgeo_rule_snowbed_sv_l2_202610 on a snow melt-out raster in which lake artefacts are filled from land. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l2ma_20261023.gpkg
+  batch: fgeo_rule_snowbed_sv_l2ma_202610
+  survey_date: 2026-10-23
+  requires_review: true
+  derived_from: hovedtype model;HR-WSI snow melt-out;dtm50;orthophoto mosaic 2025;bioklimatiske soner (Miljødirektoratet test version 2026-07-06)
+  rename_columns:
+    nin_code: nin_kode
+    candidate_id: geom_id
+  description: Rule-based LM-SV level 2 snowbed candidates (ekstremsnøleie, TC08-M020-04|05) in mellomalpin sone - melting out >= 50 days later than the local reference (above the highest heath, model NA-TA04 arktisk-alpin grasmark); 200-5000 m2. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_readmit_20261027.gpkg
+  batch: fgeo_rule_snowbed_readmit_202610
+  survey_date: 2026-10-27
+  requires_review: true
+  derived_from: hovedtype model;HR-WSI snow melt-out;CIR orthophoto mosaic 2025
+  rename_columns:
+    nin_code: nin_kode
+    candidate_id: geom_id
+  description: Snowbed candidates dropped from fgeo_rule_snowbed_l2_202610 and fgeo_rule_snowbed_sv_l2_202610 as picks on lake artefacts in the melt-out raster, re-admitted because Sallir had already kept them in review. requires_review, so only the kept verdicts let them in.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_flommark_20261014.gpkg
+  batch: fgeo_rule_flommark_s20_202610
+  survey_date: 2026-10-14
+  requires_review: true
+  derived_from: grunnkart arealanalyse;chm;dtm;CIR orthophoto mosaic 2025;ngu loesmasser;nve flomaktsomhet
+  rename_columns:
+    nin_code: nin_kode
+  description: Rule-based open flood-plain candidates along rivers, NA-TE03 åpen flomfastmark and NA-TE08 flommarkseng, from every 20th river tile of a national run; the subset an automatic image screening found plausible goes to expert review. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_kilde_20261015.gpkg
+  batch: fgeo_rule_kilde_202610
+  survey_date: 2026-10-15
+  requires_review: true
+  derived_from: hovedtype model;dtm;natur_i_vern;md_naturtyper
+  description: LM-KI (spring) candidates in the fjell area, two kinds (source column) - 'rule', concave hollows with model NA-VC04 våt- og kildesnøleie probability >= 70, and 'circle_seed', natur_i_vern / md_naturtyper spring circles redrawn as the DTM hollow. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/KI-dey.gpkg
+  batch: fgeo_manual_kilde_202610
+  expert_verified: true
+  survey_date: 2026-10-26
+  nin_code: VC03-01|VC03-02|VC03-03|VC03-04|VC03-05|VC04-09|VC04-10|VC04-13|VC04-14
+  derived_from: manual digitization
+  description: Springs (LM-KI d, e or y) hand-drawn by Sallir Natur from orthophotos in the fjell area, geometry only. Each is a NA-VC03 grunnkilde or a NA-VC04 våt- og kildesnøleie (not recorded which), so the batch code is the union of their grunntyper with LM-KI d-y; expert_verified.
+- path: data/nin/naturkart_fgeo_desktop/fgeo_rule_based_skredmark_v2_screened_20261022.gpkg
+  batch: fgeo_rule_skredmark_random_v2_202610
+  survey_date: 2026-10-22
+  requires_review: true
+  derived_from: dtm;chm;orthophoto mosaic 2025 (RGB+CIR);fkb-vann ElvBekk;grunnkart arealanalyse;ngu loesmasser
+  description: Rule-based NA-TE02 aktiv skredmark candidates on random 1 km tiles - steep (25-60 degrees), treeless, bare and bright scarps of at least 3 m height and 250 m2 on loose deposits within 100 m of water, kept by an automatic image screening. Never trusted without review.
+- path: data/nin/naturkart_fgeo_desktop/forest_at_forestline_sallir_20260922.gpkg
+  batch: fgeo_forestline_202609
+  expert_verified: true
+  survey_date: 2026-09-28
+  derived_from: SR16;treeline model;historical orthophotos (Norge i bilder)
+  rename_columns:
+    part_id: geom_id
+  description: SR16 forest polygons of 1-5 ha at or up to 100 m above the modelled treeline, expert-reviewed by Sallir on historical orthophotos (Norge i bilder). Only kept polygons carry a code, NA-TB01 Fastmarksskogsmark or NA-TH01 Avskoget hei og eng; remove_no_nin_code drops the rest.
+- path: data/nin/naturkart_fgeo_desktop/nakent_berg_ncp_manual_v2.gpkg
+  batch: fgeo_manual_v2_ta01_202609
+  expert_verified: true
+  survey_date: 2025-07-01
+  nin_code: NA-TA01
+  derived_from: fgeo_manual_202606;manual digitization
+  description: Expert-curated second pass over the NA-TA01 Nakent berg polygons of fgeo_manual_202606 - kept, trimmed, dropped or newly drawn. Geometry only (the class comes from the per-batch nin_code constant); supersedes the old polygons and is treated as trusted.
+- path: data/nin/naturkart_fgeo_desktop/løsmasse_strand_ncp_manual.gpkg
+  batch: fgeo_manual_v2_tc03_202609
+  expert_verified: true
+  survey_date: 2025-07-01
+  nin_code: NA-TC03
+  derived_from: fgeo_manual_202606;manual digitization
+  description: Same expert-curated second pass for NA-TC03 Loesmasse-strand. Supersedes the old polygons of that class in fgeo_manual_202606.
+- path: data/nin/naturkart_fgeo_desktop/nakne_losmasser_ncp_manual.gpkg
+  batch: fgeo_manual_v2_tg01_202609
+  expert_verified: true
+  survey_date: 2025-07-01
+  nin_code: NA-TG01
+  derived_from: fgeo_manual_202606;manual digitization
+  description: Same expert-curated second pass for NA-TG01 Nakne loesmasser, including old NA-TA01 Nakent berg polygons relabelled to it. Supersedes the old polygons of that class in fgeo_manual_202606.
+processed_save_path: outputs/nin/harmonized/naturkart_fgeo_desktop.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  geom_id: registration_id
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kartlegger
+  - oppdragstaker
+  - source_dataset
+
+# Reviewer remarks, captured verbatim into original_comment
+comment_columns:
+  - expert_verdict
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - nin_kode
+  - batch_nin_code
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code (from the source column or the batch constant)
+    condition: "(nin_kode.notna() and nin_kode != '') or batch_nin_code.notna()"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true
