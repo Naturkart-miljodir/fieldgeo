@@ -104,9 +104,33 @@ _Document all prerequisites needed to run the analysis and reproduce the results
 
 ## Installation
 
-Each project folder installs on its own with uv and Git LFS: see the Install section of
-[naturkart-fjell-lavland/README.md](naturkart-fjell-lavland/README.md#install) and
-[naturkart-marint/README.md](naturkart-marint/README.md#install).
+Needs [uv](https://docs.astral.sh/uv/) and [Git LFS](https://git-lfs.com/). The rasters, point clouds and models are
+stored in Git LFS: 1.05 GB for naturkart-fjell-lavland and 0.81 GB for naturkart-marint (delivery-2025 has none).
+Clone without them, then fetch only the folder you need, from inside that folder:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Naturkart-miljodir/nk-fieldgeo.git
+cd nk-fieldgeo
+git lfs install
+
+# Naturkart Fjell and Lavland (command: naturkart)
+cd naturkart-fjell-lavland
+git lfs pull --include="naturkart-fjell-lavland/**"
+uv sync
+uv run naturkart --help
+
+# Naturkart Marint (command: marinkart)
+cd ../naturkart-marint
+git lfs pull --include="naturkart-marint/**"
+uv sync
+uv run marinkart --help
+```
+
+The `--include` path is always written from the repository root, wherever the command runs. A plain `git clone`
+(without `GIT_LFS_SKIP_SMUDGE=1`) downloads the large files of both folders. Each folder is its own uv project:
+run its commands from inside it. The pipeline and the example data are described in
+[naturkart-fjell-lavland/README.md](naturkart-fjell-lavland/README.md) and
+[naturkart-marint/README.md](naturkart-marint/README.md).
 
 ## Development Workflow
 
