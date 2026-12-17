@@ -77,12 +77,11 @@ nk-fieldgeo/
     `sat` step of naturkart-marint and `ogr2ogr` for the split per fylke in naturkart-fjell-lavland. The Python
     packages bring their own GDAL.
 - **Software:** none beyond the above. A GIS such as QGIS is useful for viewing the GeoTIFF and GeoPackage outputs.
-- **AI tools:**
-  - **naturkart-marint:** Claude Code (Anthropic, Claude Opus models) was used to write the code, tests and
-    documentation. The code has tests, and the example outputs are compared with the delivered maps
-    in [naturkart-marint/data/README.md](naturkart-marint/data/README.md). The instruction files used with it hold
-    internal project paths and notes and are not included.
-  - **naturkart-fjell-lavland:** _to be completed._
+- **AI tools:** Claude Code (Anthropic, Claude Opus models) was used to write the code, tests and documentation of
+  both folders. The code has tests, and the runs on the example data are compared with the delivered maps in
+  [naturkart-fjell-lavland/models/README.md](naturkart-fjell-lavland/models/README.md#how-close-the-reruns-are-to-the-delivered-maps)
+  and [naturkart-marint/data/README.md](naturkart-marint/data/README.md). The instruction files used with it hold
+  internal project paths and notes and are not included.
 - **Programming languages:** Python 3.12 or newer (uv installs it if needed); Bash for `pipeline.sh`.
 - **Analysis environment definition:** `pyproject.toml` and `uv.lock` in each folder; `uv sync` recreates the
   environment with the pinned versions. The geospatial libraries are pinned to the versions the delivered maps were
