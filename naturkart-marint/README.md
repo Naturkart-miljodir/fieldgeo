@@ -23,8 +23,9 @@ at this scale.
 
 ## Install
 
-Needs [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 if needed) and [Git LFS](https://git-lfs.com/) for the
-rasters, point clouds and models (0.8 GB). The code is the `naturkart-marint` folder of
+Needs [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 if needed), [Git LFS](https://git-lfs.com/) for the
+rasters, point clouds and models (0.8 GB), and GDAL's command-line tools (`gdal_translate`, used by `sat`; e.g.
+`apt install gdal-bin`). The code is the `naturkart-marint` folder of
 [nk-fieldgeo](https://github.com/Naturkart-miljodir/nk-fieldgeo); the clone below leaves the large files of every
 folder out, and `git lfs pull --include` fetches this folder's:
 

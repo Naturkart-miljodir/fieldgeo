@@ -25,11 +25,17 @@ For **marine areas** (Naturkart Marint), the models produce habitat maps based o
 
 ### Resulting Products
 
-_List the main resulting datasetts, applications, or other products resulting from this project._
+The maps of the 2026 delivery. Each folder's README describes how they are made and what each output holds.
 
 | Product | Description | URL |
 | ------- | ----------- | --- |
-|         |             |     |
+| NiN 3.0 hovedtype map, Naturkart Fjell | Main nature types in the fjell zone: 15 predicted classes (hovedtyper, water, snow and ice) plus farmland and built-up areas from the grunnkart. Predicted at 1 m from orthophoto, terrain, canopy height and AlphaEarth (ensemble of 24 members); delivered as polygons, sea removed, clipped to the fjell zone, one GeoPackage per fylke with a QGIS style. `naturkart predict`, `postprocess`, `scripts/delivery/run_after_steps.sh` | [maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/) · [code](naturkart-fjell-lavland/README.md#pipeline) |
+| NiN 3.0 hovedtype map, Naturkart Lavland | Main nature types in the lavland zone: 27 classes (hovedtyper, water, farmland, built-up and urban green areas). Same inputs and delivery form as fjell (ensemble of 30 members), clipped to the lavland zone. `naturkart predict`, `postprocess`, `scripts/delivery/run_after_steps.sh` | [maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/) · [code](naturkart-fjell-lavland/README.md#pipeline) |
+| Local environmental variables (LM), Naturkart Fjell | The fjell hovedtype polygons split by the levels of four lokale miljøvariabler: vannmetning (LM-VM), kildevannspåvirkning (LM-KI), uttørkingsfare (LM-UF) and snødekkebetinget vekstsesongreduksjon (LM-SV); one layer per variable, plus a version with adjacent levels merged. `naturkart predict`, `postprocess-lm` | [maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/) · [code](naturkart-fjell-lavland/README.md#pipeline) |
+| Green lidar habitat maps (`nkm-lidar-fly-seabee-habitat`) | Substrate, vegetation and habitat maps (sediment, eelgrass, brown algae, no recoverable signal) of the airborne green lidar surveys, 1 m. `marinkart greenlidar` | [maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/) · [code](naturkart-marint/README.md#pipeline) |
+| Satellite habitat map (`nkm-satellitt-habitat`) | National habitat map from Sentinel-2, AlphaEarth and bathymetry, 10 m (rock, sediment, brown algae, eelgrass, no recoverable signal, anthropogenic). `marinkart sat` | [maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/) · [code](naturkart-marint/README.md#pipeline) |
+| Helofyttsump (`nkm-nin-hovedtyper`, layer `na_mb01_omr`) | Reed beds from orthophoto, terrain and canopy height. `marinkart helofytt` | [maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/) · [code](naturkart-marint/README.md#pipeline) |
+| Littoral basins (`nkm-nin-hovedtyper`, layer `na_mc03_omr`) | Rock pools from orthophoto and terrain. `marinkart littoralbasseng` | [maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/) · [code](naturkart-marint/README.md#pipeline) |
 
 ### Repository Structure
 
@@ -55,52 +61,32 @@ nk-fieldgeo/
 
 ## Prerequisites
 
-_Document all prerequisites needed to run the analysis and reproduce the results. Complete the relevant sections below and remove any sections that do not apply._
-
 - **Hardware:**
-  - **OS:** [name, version/build]
-  - **Memory (RAM):** [total GB, speed]
-  - **CPU:** [model, total cores/threads]
-  - **GPU:** [model, VRAM, driver/CUDA]
-  - **Storage:** [type, size]
-  - **Performance:** _Preferably specify expected runtime or benchmark tests for the analyses._
-- **Runtime environment:**
-  - **Container:** _Dockerfile, docker compose, and other relevant config files._
-  - **Local PC:** _OS and version/build, key system dependencies (e.g., GDAL), and any other dependencies required by Python/R packages._
-  - **Databricks:** _Databricks Runtime version, any cluster init scripts, or policy requirements._
-  - **Other runtime environments:** _Describe relevant configurations and system requirements._
-- **Software:**
-  - [Software (version ≥ x.x)]
-  - _Document all required software dependencies and versions (QGIS, ArcGIS Pro, E-cognition, FME, etc.)._
+  - **CPU / GPU:** a CPU is enough for every command; a GPU is optional (`predict --device cuda`).
+  - **Memory (RAM):** up to 10 GB for a naturkart-fjell-lavland hovedtype prediction of an example area; at most
+    2.8 GB for naturkart-marint.
+  - **Storage:** 1.05 GB (naturkart-fjell-lavland) and 0.81 GB (naturkart-marint) of large files, plus the Python
+    environment and the outputs.
+  - **Performance:** `pipeline.sh` on the example data takes about 12 minutes on a 16-thread CPU
+    (naturkart-fjell-lavland) and about 6.5 minutes on a 32-thread CPU (naturkart-marint).
+  - **Tested on:** Ubuntu 24.04, Intel Core i9-13900K (32 threads), 125 GB RAM, NVIDIA GeForce RTX 4090 (24 GB).
+- **Runtime environment:** local PC with Linux (tested on Ubuntu 24.04; the `pipeline.sh` scripts need Bash). System
+  dependencies outside the Python environment:
+  - [Git LFS](https://git-lfs.com/), for the rasters, point clouds and models;
+  - GDAL's command-line tools (e.g. `apt install gdal-bin`; tested with GDAL 3.8): `gdal_translate` for the
+    `sat` step of naturkart-marint and `ogr2ogr` for the split per fylke in naturkart-fjell-lavland. The Python
+    packages bring their own GDAL.
+- **Software:** none beyond the above. A GIS such as QGIS is useful for viewing the GeoTIFF and GeoPackage outputs.
 - **AI tools:**
-  - [AI tool (model + version ≥ x.x)]
-  - _Document all AI tools and versions used (ChatGPT, Claude, etc.)._
-  - _Include all relevant instruction files (e.g., `AGENTS.md` or `CLAUDE.md`) in the repository._
-  - _Briefly describe how the AI tools were used (e.g., documentation, analysis, code generation)._
-- **Programming languages:**
-  - [Programming language (version ≥ x.x)]
-  - _Document all programming languages and versions used (Python, R, SQL, etc.)._
-- **Analysis environment definition:**
-  - All required packages, dependencies, and versions must be specified in an environment file stored in the repository.
-  - The environment file must be sufficient to recreate the analysis environment without manual installation or manual package/version specification.
-  - `renv.lock` (_recommended for R_), `pyproject.toml` (_recommended for Python_), `environment.yml`, `pixi.toml`, or `requirements.txt`.
-
-  **R environment:**
-  - We recommend using `renv` to manage packages and dependencies.
-  - Any system dependencies required to build or run packages (e.g., GDAL, PROJ, and GEOS for geospatial packages) must be documented.
-  - If installing system dependencies requires dedicated commands, we recommend including a script (e.g., `.sh`) that documents the installation steps.
-  - R version must be >4.4.
-
-  **Python environment:**
-  - We recommend using `uv` as the package manager and defining the environment in `pyproject.toml`.
-  - If conda support is required, we recommend using `pixi`.
-  - See the [uv-demo](https://github.com/miljodirektoratet/uv-demo) repository for recommended practices for Python development and reproducible environments.
-  - Python version must be >3.11.
-
-  **ArcPy environment:**
-  - For analyses using ArcPy, ArcGIS Pro's conda environment is recommended.
-  - The environment should be exported to an `environment.yml` file stored in the repository.
-  - See [gis-utils-public](https://github.com/miljodirektoratet/gis-utils-public) for recommended practices for ArcPy development and reproducible environments.
+  - **naturkart-marint:** Claude Code (Anthropic, Claude Opus models) was used to write the code, tests and
+    documentation. The code has tests, and the example outputs are compared with the delivered maps
+    in [naturkart-marint/data/README.md](naturkart-marint/data/README.md). The instruction files used with it hold
+    internal project paths and notes and are not included.
+  - **naturkart-fjell-lavland:** _to be completed._
+- **Programming languages:** Python 3.12 or newer (uv installs it if needed); Bash for `pipeline.sh`.
+- **Analysis environment definition:** `pyproject.toml` and `uv.lock` in each folder; `uv sync` recreates the
+  environment with the pinned versions. The geospatial libraries are pinned to the versions the delivered maps were
+  made with.
 
 ## Installation
 
@@ -134,103 +120,30 @@ run its commands from inside it. The pipeline and the example data are described
 
 ## Development Workflow
 
-_Provide instructions for the typical development workflow here (e.g. in which order to run scripts, how to test changes and how to make contributions)._
+Each folder is developed, tested and run on its own, from inside the folder:
 
-For the 2026 delivery, see the READMEs of [naturkart-fjell-lavland](naturkart-fjell-lavland/README.md) and
-[naturkart-marint](naturkart-marint/README.md). The tools described below are the 2025 delivery, now in
-[delivery-2025/](delivery-2025/).
+```bash
+uv sync                 # environment from pyproject.toml + uv.lock
+uv run pytest -q        # tests
+./pipeline.sh           # every step on the example data, in order (writes to outputs/)
+```
 
-### Downloaders
-
-#### Google Earth Engine downloader (alphaearth-downloader)
-Downloads and prepares AlphaEarth satellite embeddings, which are 64-band foundation model features used as input to both the OBIA and DL pipelines.
-
-#### Copernicus Land Monitoring Service downloader (clms-download)
-Downloads Sentinel-2-derived biophysical features (TPROD, SPROD, SOSV, AMPL). These were part of earlier model iterations but were dropped after AlphaEarth was integrated.
-
-#### Copernicus Data Space Ecosystem downloader (cdse-download)
-Downloads raw Sentinel-2 imagery. Handcrafted S2 features were initially part of the pipeline but were superseded by AlphaEarth. Some manually derived S2 features (e.g. snow season length) may still be reintroduced in later iterations. Can also be used to download Copernicus Contributing Missions (CCM) Optic data. For any Miljødirektoratet’s projects, access to CCM Optic data can be gained by sending an email to support@dataspace.copernicus.eu with project leader from MD's side.
-
-#### Microsoft Planetary Computer CLI Tool (mspc)
-A comprehensive command-line interface for accessing and downloading geospatial data from Microsoft Planetary Computer using STAC (SpatioTemporal Asset Catalog) APIs.
-
-### Data preparation
-
-#### NIN
-Toolkit for preparing NiN training data from heterogeneous sources (`nin-tools` CLI). Harmonizes datasets from multiple providers (FALK field/RS, SALLIR 2D photo-interpretation, Miljodirektoratet 5K/20K, ANO, AR50) into a standardized schema. Handles NiN 2.3 to 3.0 code conversion using lookup tables, quality filtering, geometry validation, spatial deduplication, and one-hot encoding. Config-driven YAML pipeline per dataset. Output is ML-ready GeoPackages filtered to the mountain AOI.
-
-#### Ortho [^1]
-Preparation of the countrywide mosaic of ortho images over entire Norway at 1m, 50cm and 25cm resolution.
-
-#### DTM [^1]
-Preparation of the countrywide DTM. The 1m NDH can be downloaded from hoydedata.no. There is an ongoing effort generating the 50cm DTM based on the raw point cloud data.
-
-#### TWI [^1]
-Generation of 1m and 10m countrywide TWI from the 1m DTM.
-
-#### Embeddings [^1]
-Generation of ortho and dtm based DINOv3 and other foundation model embeddings for all NiN polygons.
-
-#### Fiftyone-tools
-Tool to prepare geospatial dataset into a format that can be ingested by fiftyone. Includes tools to: 
-- extract image samples from raster mosaics such as rgb aerial photography (image classification)
-- extract metadata from multiple rasters/geopackages and attached it to a dataset
-- convert rasters and labels into a COCO json format that can be directly imported in fiftyone
-- extract n random geometries from national prediction rasters for rounds of active learning
-
-This tools is currently under significant development. New versions will be uploaded.
-
-### Modelling/Evaluation
-
-#### OBIA
-Object-Based Image Analysis pipeline (`fjelz` package). Segments the RGB orthophoto into superpixels using SLIC, then extracts per-segment features and classifies with a Random Forest.
-
-**Segmentation**: Masked SLIC on RGB, producing ~5000 segments per 1152x1152 window. Segments are vectorized to polygons and clipped at tile overlaps.
-
-**Features**: Per-segment statistics including RGB/HSV mean and std, vegetation indices (ExG, VARI), edge density, multi-scale DTM derivatives (slope, aspect/eastness/northness, profile and plan curvature, TPI, TRI at 1m/4m/16m/64m), TWI, Copernicus median values, and AlphaEarth 64-band means.
-
-**Training**: Random Forest with balanced class weights, GridSearchCV over spatial cross-validation folds. Folds are created by tiling Norway into 10km grid cells randomly assigned to splits. Evaluation includes per-fold metrics, confusion matrices, and feature importance.
-
-**CLI**:
-
-- `fjelz build` - Builds the segment dataset for a given AOI: runs SLIC segmentation, assigns dominant NiN class labels from training polygons, extracts all features, and exports to GeoPackage. This is the main data preparation step before training.
-- `fjelz train` - Trains a Random Forest on a built segment dataset. Creates spatial CV splits, runs GridSearchCV, evaluates on a held-out test fold, and saves the model as a timestamped pickle.
-- `fjelz predict` - Runs a trained model over new areas: segments each window, extracts features, classifies segments, and exports predictions as both raster (GeoTIFF) and vector (GeoPackage).
-- `fjelz test` - Segment-level evaluation against an independent test set or ANO data. Spatially joins predicted segments with ground truth polygons and computes area-weighted accuracy using the dominant prediction per test polygon.
-- `fjelz test_pix` - Pixel-level evaluation. Rasterizes segment-level class probabilities back to the original pixel grid and computes metrics (F1, confusion matrix) against the rasterized test labels via `geoml` metrics.
-- `fjelz segment` - Generates SLIC segments without classification for a given AOI and exports them as vector polygons. Used to produce segmentation maps for fieldwork campaigns in which NiN data is collected.
-
-#### GEOML [^2]
-
-`geoml` is a geospatial ML framework built on PyTorch Lightning that covers the entire deep learning pipeline: data loading, sampling, preprocessing, augmentation, training, evaluation, and prediction export. The full pipeline is defined declaratively in a single YAML config file. This repo contains two fjellkartlegging configs: `config_fjellkartlegging_unet.yaml` and `config_fjellkartlegging_fd.yaml`.
-
-**Datasets**: Composable `CompositeDataset` that combines multiple raster inputs (`RasterDataset` for RGB, DTM, AlphaEarth) and vector label layers (`VectorDataset` pointing at NiN GeoPackages with one-hot encoded classes). Separate dataset definitions for train, val, test, and predict, allowing different label sources per split (e.g. project training data vs. ANO test set).
-
-**Samplers**: `GridSampler` tiles an AOI into fixed-size windows (e.g. 1024x1024 for training, 2048x2048 for prediction) with configurable stride and overlap. Supports AOI exclusion masks (e.g. excluding the Trollheimen validation area from training), weighted sampling to balance spatial coverage, shuffling, and sample count limits.
-
-**Preprocessing**: Per-input transforms applied before the network. RGB is normalized to [0, 1], DTM is converted to a hillshade representation.
-
-**Augmentation**: Separate augmentation pipelines per modality. RGB: color jitter, Gaussian blur/noise, sharpness, histogram equalization. DTM: Gaussian blur/noise. AlphaEarth: random feature rotation. Geometric (applied jointly to all inputs and masks): random flips and affine transforms.
-
-**Network**: Pluggable architectures wrapped in `GeomlNetworkWrapper` which handles mapping input keys to channels and output channels to prediction keys.
-- **U-Net**: `segmentation_models_pytorch.Unet` with EfficientNet-B0 encoder (ImageNet pretrained). 68 input channels (3 RGB + 1 DTM hillshade + 64 AlphaEarth), decoder channels [128, 96, 64, 32, 16], 14 output classes.
-- **Foundation model**: `geoml.networks.FoundationNetwork` with the same inputs and output classes.
-
-**Loss**: `GeomlLossWrapper` around weighted `CrossEntropyLoss` with per-class weights to handle class imbalance. Applies nodata masks (RGB, DTM, AE, NiN) so only valid pixels contribute to the loss.
-
-**Metrics**: `GeomlMetricWrapper` around `torchmetrics` metrics. Macro F1 (primary), weighted F1, and confusion matrices (raw and normalized). Same mask-aware logic as the loss. Evaluated on val and test splits.
-
-**Trainer**: PyTorch Lightning with TensorBoard logging, gradient clipping, model checkpointing (top-3 by val F1), and up to 1000 epochs.
-
-**Prediction export**: `write_config` on the predict dataset defines output resolution, overlap handling, argmax mode, and nodata value for writing spatial predictions to raster.
+The steps, their inputs and the example data are described in each folder's README. Changes go through a pull
+request to `main`. The tools of the 2025 delivery are described in [delivery-2025/README.md](delivery-2025/README.md).
 
 ## Documentation
 
-_Provide details about documentation here or refer to the /docs directory._
+Each project folder documents itself:
+
+- **naturkart-fjell-lavland:** [README.md](naturkart-fjell-lavland/README.md) (pipeline, quick start, licences),
+  [models/README.md](naturkart-fjell-lavland/models/README.md), [data/README.md](naturkart-fjell-lavland/data/README.md),
+  and READMEs for the rule, calibration and zone scripts under `scripts/`.
+- **naturkart-marint:** [README.md](naturkart-marint/README.md) (pipeline, quick start, known limitations, licences),
+  [models/README.md](naturkart-marint/models/README.md), [data/README.md](naturkart-marint/data/README.md) (example
+  data and their comparison with the delivered maps).
+
+The methods and results are described in the project report (see Releases above).
 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-[^1]: Not considered core naturkart code and therefore not included in this repository. Available on request.
-[^2]: Only configuration files are included. The `geoml` framework is company IP and was developed outside this project.
