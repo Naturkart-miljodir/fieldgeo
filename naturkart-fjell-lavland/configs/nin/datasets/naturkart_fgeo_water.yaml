@@ -1,0 +1,75 @@
+# Water polygons digitized by Field Geospatial: lakes (NA-F) and ocean chips (NA-S).
+#
+# Dummy data: the 4 lake polygons nearest the fjell box and the 4 ocean chips nearest the lavland box, mapper name
+# replaced by a placeholder.
+dataset_id: naturkart_fgeo_water
+description: Water polygons digitized in-house by Field Geospatial, one batch per kind - NA-F Limniske vannmassesystemer (fjell-area lakes and rivers) and NA-S Marine vannmassesystemer (open ocean, drawn to give the models marine context).
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_fgeo_water/2D_20250624_water_labels_selection_cleaned.gpkg
+  batch: fgeo_water_20250624
+  derived_from: manual digitization
+  description: Limniske vannmassesystemer (NA-F) hand-digitized for the naturkart fjell area
+- path: data/nin/naturkart_fgeo_water/water_training_polygons_clean.gpkg
+  batch: fgeo_ocean_2026
+  nin_code: "NA-S"
+  derived_from: aerial_photos
+  description: Ocean water chips drawn or selected over aerial photos (partly pre-selected automatically, then checked by a person) to give the models marine context; no NiN assessment beyond "this is sea", hence the group-level code NA-S Marine vannmassesystemer.
+processed_save_path: outputs/nin/harmonized/naturkart_fgeo_water.parquet
+
+# Column mappings (source column -> target column)
+# hovedtype_kode is "F" for all rows — code_aliases maps it to NA-F
+column_mappings:
+  geometry: geometry
+  id: registration_id
+  dato: survey_date
+
+# Source uncertainty columns, captured verbatim into original_uncertainty
+uncertainty_columns:
+  - usikkerhet
+  - cls
+  - verified
+  - review_hint
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kilde
+  - innsamlingstype
+  - kartlegger
+  - sel_reason
+  - PROJECT
+  - YEAR
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - kommentar
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - hovedtype_kode
+  - batch_nin_code
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "(hovedtype_kode.notna() and hovedtype_kode != '') or batch_nin_code.notna()"
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+  - "NA-S"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

@@ -1,0 +1,18 @@
+[
+ {
+  "file": "ae.tif",
+  "source": "AlphaEarth Foundations Satellite Embedding 2025, 64 bands, 10 m (Google and Google DeepMind, CC BY 4.0)",
+  "how": "cut to (191550.0, 6547350.0, 201790.0, 6557590.0) on the source's pixel grid, 1024 x 1024 px"
+ },
+ {
+  "file": "bathy.tif",
+  "source": "Depth model DEM50, gaps filled (NIVA, Nisjedata substrat feature norge_dem50_depth_filled), 50 m, uint16 (depth = raw x 0.0237381 - 1550.024 m)",
+  "how": "read as the model reads it (nearest neighbour, 10 m, EPSG:32633; geoml's warp grid on the whole source) on (191550.0, 6547350.0, 201790.0, 6557590.0), 1024 x 1024 px; 305871 pixels deeper than -30.0 m set to -30.0 m (no graded depth shared)",
+  "note": "on the S2 10 m grid in EPSG:32633 as the model reads the 50 m EPSG:25833 source; scale/offset kept"
+ },
+ {
+  "file": "s2.tif",
+  "source": "Sentinel-2 L2A percentile mosaic May-August 2024-2025 (25-75 % percentile composite), 12 bands, 10 m; FieldGeo, from Copernicus Sentinel-2 data (ESA)",
+  "how": "cut to (191550.0, 6547350.0, 201790.0, 6557590.0) on the source's pixel grid, 1024 x 1024 px"
+ }
+]

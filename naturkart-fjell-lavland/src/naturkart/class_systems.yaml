@@ -1,0 +1,62 @@
+# Class systems: one block per delivered product.
+#
+# Each entry is a class index -> {code, label, color}. `code` is the NiN
+# hovedtype (merged classes joined with " + "), `label` the Norwegian
+# description, `color` an RGB(A) triple/quad used for the embedded TIFF
+# ColorTable and for generated QGIS styles. Alpha defaults to 255; index 255
+# is the nodata sentinel and is rendered transparent automatically.
+#
+# Class order mirrors `classes:` in the matching configs/training/<name>.yaml,
+# which stays the training-time source of truth.
+
+fjell:
+  0: { code: "NA-F", label: "vann", color: [80, 130, 180] }
+  1: { code: "NA-IA01", label: "snø og isflater", color: [255, 255, 255] }
+  2: { code: "NA-TA01", label: "nakent berg", color: [110, 105, 105] }
+  3: { code: "NA-TA03", label: "arktisk-alpin hei og leside", color: [110, 130, 80] }
+  4: { code: "NA-TA04", label: "arktisk-alpin grasmark", color: [180, 200, 120] }
+  5: { code: "NA-TC08", label: "snøleie", color: [210, 225, 235] }
+  6: { code: "NA-TD01", label: "rasmark", color: [165, 140, 115] }
+  7: { code: "NA-TD03", label: "rasmarkeng", color: [165, 180, 95] }
+  8: { code: "NA-TD06", label: "rabbe", color: [220, 205, 170] }
+  9: { code: "NA-TE02", label: "aktiv skredmark", color: [160, 90, 70] }
+  10: { code: "NA-TE03+NA-TE08", label: "åpen flomfastmark + flommarkseng", color: [230, 210, 150] }
+  11: { code: "NA-TE05+NA-VE01", label: "oppfrysingsmark + oppfrysingsvåtmark", color: [150, 100, 160] }
+  12: { code: "NA-TG01", label: "nakne løsmasser", color: [195, 180, 155] }
+  13: { code: "NA-VA01", label: "åpen jordvannsmyr", color: [95, 115, 90] }
+  14: { code: "NA-VC04", label: "våt- og kildesnøleie", color: [130, 170, 180] }
+  # not predicted by the fjell model; burned in from grunnkart as in lavland
+  # (naturkart postprocess --burn-class-map), with lavland's codes, labels and colours
+  15: { code: "NA-TO01 + NA-TO02 + NA-TO03 + NA-TO04", label: "jordbruk", color: [224, 154, 62], burn_only: true }
+  16: { code: "NA-TM01 + NA-TM03", label: "urban", color: [74, 74, 74], burn_only: true }
+  17: { code: "NA-TN01 + NA-TN02 + NA-TN03", label: "urban grønt", color: [143, 174, 155], burn_only: true }
+
+lavland:
+  # 27 classes, order matches configs/training/lavland.yaml `classes: &nin_classes`.
+  0: { code: "NA-TA01", label: "nakent berg", color: [140, 140, 140] }
+  1: { code: "NA-TG01", label: "nakne løsmasser", color: [194, 179, 154] }
+  2: { code: "NA-TA02", label: "åpen grunnlendt mark", color: [205, 201, 140] }
+  3: { code: "NA-TK01", label: "eng", color: [165, 207, 74] }
+  4: { code: "NA-TB01 + NA-TF01", label: "skog", color: [45, 106, 47] }
+  5: { code: "NA-TF02", label: "flomskogsmark", color: [127, 176, 105] }
+  6: { code: "NA-VF02", label: "strandsumpskogsmark", color: [42, 138, 138] }
+  7: { code: "NA-VB01 + NA-VF01", label: "wetland forest", color: [63, 122, 99] }
+  8: { code: "NA-TI01 + NA-TM06", label: "disturbed forest", color: [163, 161, 91] }
+  9: { code: "NA-TM05 + NA-VI01", label: "ditched/drained forest", color: [109, 122, 74] }
+  10: { code: "NA-VA01 + NA-VK01 + NA-VK02", label: "myr", color: [169, 116, 60] }
+  11: { code: "NA-VC01", label: "nedbørsmyr", color: [107, 66, 38] }
+  12: { code: "NA-VM01", label: "sterkt endret torvmark", color: [140, 100, 78] }
+  13: { code: "NA-TC01", label: "strandberg", color: [168, 154, 144] }
+  14: { code: "NA-TC03", label: "løsmassestrand", color: [207, 160, 106] }
+  15: { code: "NA-TC05 + NA-TK02 + NA-TC04 + NA-TE06", label: "strandeng", color: [156, 198, 135] }
+  16: { code: "NA-TE01", label: "sanddynemark", color: [240, 226, 160] }
+  17: { code: "NA-TH01 + NA-TK03", label: "hei", color: [147, 112, 168] }
+  18: { code: "NA-TD01", label: "rasmark", color: [160, 128, 97] }
+  19: { code: "NA-TD03", label: "rasmarkeng", color: [143, 166, 60] }
+  20: { code: "NA-TE02", label: "aktiv skredmark", color: [160, 90, 70] }
+  21: { code: "NA-TE03", label: "åpen flomfastmark", color: [216, 192, 112] }
+  22: { code: "NA-TE08", label: "flommarkseng", color: [210, 224, 106] }
+  23: { code: "NA-TO01 + NA-TO02 + NA-TO03 + NA-TO04", label: "jordbruk", color: [224, 154, 62] }
+  24: { code: "NA-TM01 + NA-TM03", label: "urban", color: [74, 74, 74] }
+  25: { code: "NA-TN01 + NA-TN02 + NA-TN03", label: "urban grønt", color: [143, 174, 155] }
+  26: { code: "NA-F", label: "vann", color: [74, 128, 200] }

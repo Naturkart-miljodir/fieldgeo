@@ -1,0 +1,174 @@
+# naturkart postprocess options for the lavland map (lavland + overgangssone). The inputs are the example crops in
+# data/lavland/ (described in data/lavland/postprocess/SOURCES.json); paths are relative to the repository root.
+#
+#   naturkart postprocess --config configs/postprocess/lavland.yaml --raster <prefix>_nin_pred_raw.tif \
+#     --polygon-mean usikkerhet=<prefix>_nin_pred_scaled_mi.vrt --output-dir WORK_DIR --output OUT.gpkg
+#
+# Options on the command line override these; naturkart postprocess --help describes each one.
+class-system: lavland
+tiles: data/lavland/postprocess/ssb_5km_tiles.gpkg
+tile-id-column: ssbid5000m
+# delivery grid: the EEA reference grid, 1 km
+delivery-tiles: data/lavland/postprocess/eea_1km_grid.gpkg
+delivery-id-column: CellCode
+# polygons are cut on the fylke borders; each piece gets its fylkesnummer
+region-layer: data/lavland/postprocess/fylker.gpkg
+region-id-column: fylkesnummer
+# map area: only tiles meeting it are processed and the output is clipped to it
+aoi: data/lavland/postprocess/zones/lavland_overgangssone.gpkg
+
+# Rules: [classes, raster, operator, value] rules the classes out where the condition holds; the classes left share the
+# pixel's probability. The rules apply together, after the smoothing; a pixel with no class left takes the allowed
+# classes of the nearest pixel within rule-donor-radius (m).
+rule:
+  # NA-F vann: only where the depth to water is under 40 cm, a limit that falls to 0 towards burned water (from 50 m),
+  # and where its own probability is at least 50 %
+  - [NA-F, "near:NA-F:0:50:0:data/lavland/postprocess/dtw.tif", ">=", 40]
+  - [NA-F, "prob:2:NA-F", "<", 50]
+  # NA-TD03 rasmarkeng not on slopes of 40 degrees or more, NA-VA01 + NA-VK01 + NA-VK02 myr not of 30 or more
+  - [NA-TD03, "slope:2:data/lavland/inputs/dtm.tif", ">=", 40]
+  - ["NA-VA01 + NA-VK01 + NA-VK02", "slope:2:data/lavland/inputs/dtm.tif", ">=", 30]
+  # NA-TE01 sanddynemark: not above the treeline surface, not where 30 % or more of the surroundings has vegetation of 2
+  # m or more, not where the beach weight is 0, not on raised gravel and stone beaches
+  - [NA-TE01, data/lavland/postprocess/height_above_treeline.tif, ">=", 0]
+  - [NA-TE01, "cover:10:2:data/lavland/inputs/chm.tif", ">=", 30]
+  - [NA-TE01, data/lavland/postprocess/beach_weight.vrt, "<=", 0]
+  - [NA-TE01, data/lavland/postprocess/raised_beach.tif, ">", 0]
+  # NA-VF02 strandsumpskogsmark: not on slopes of 30 degrees or more, within 500 m of the sea, a lake or a river and
+  # less than 4 m above it; own probability at least 20 %
+  - [NA-VF02, "slope:2:data/lavland/inputs/dtm.tif", ">=", 30]
+  - [NA-VF02, data/lavland/postprocess/dist_water.vrt, ">=", 500]
+  - [NA-VF02, data/lavland/postprocess/height_above_water.vrt, ">=", 4]
+  - [NA-VF02, "prob:2:NA-VF02", "<", 20]
+  # NA-TC05 + NA-TK02 + NA-TC04 + NA-TE06 strandeng: less than 2 m above the highest astronomical tide (HAT) and within
+  # 1 km of salt water
+  - ["NA-TC05 + NA-TK02 + NA-TC04 + NA-TE06", data/lavland/postprocess/height_above_hat.vrt, ">=", 2]
+  - ["NA-TC05 + NA-TK02 + NA-TC04 + NA-TE06", data/lavland/postprocess/dist_sea.vrt, ">=", 1000]
+  # NA-TC01 strandberg: less than 30 m above HAT, within 100 m of the HAT line and within 150 m of salt water
+  - [NA-TC01, data/lavland/postprocess/height_above_hat.vrt, ">=", 30]
+  - [NA-TC01, data/lavland/postprocess/dist_hat_line.vrt, ">=", 100]
+  - [NA-TC01, data/lavland/postprocess/dist_sea.vrt, ">=", 150]
+
+# Ramps: [classes, raster, a, b] multiplies the classes' probability by a weight that goes from 1 at value a to 0 at
+# value b ("b:w" ends at weight w); every pixel is scaled back to its total.
+rule-ramp:
+  # NA-VF02 strandsumpskogsmark fades from 2 to 4 m above the nearest water
+  - [NA-VF02, data/lavland/postprocess/height_above_water.vrt, 2, 4]
+  # NA-TE01 sanddynemark fades from 100 to 500 m from an NGU sand deposit
+  - [NA-TE01, data/lavland/postprocess/dist_sand.vrt, 100, 500]
+  # NA-TE01 sanddynemark is halved from 68.5 to 69.5 degrees north
+  - [NA-TE01, data/lavland/postprocess/latitude.vrt, 68.5, "69.5:0.5"]
+  # NA-TD03 rasmarkeng fades where the slope varies by 3 to 6 degrees (stepped bedrock)
+  - [NA-TD03, "slopestd:2:6:data/lavland/inputs/dtm.tif", 3, 6]
+  # NA-TE01 sanddynemark fades on the beach, from 1.5 m above HAT down to HAT
+  - [NA-TE01, data/lavland/postprocess/height_above_hat.vrt, 1.5, 0]
+  # beach weight (%), low on coasts without sand beaches
+  - [NA-TE01, data/lavland/postprocess/beach_weight.vrt, 100, 0]
+  # NA-TC01 strandberg fades from 15 to 30 m above HAT and from 50 to 100 m from the HAT line
+  - [NA-TC01, data/lavland/postprocess/height_above_hat.vrt, 15, 30]
+  - [NA-TC01, data/lavland/postprocess/dist_hat_line.vrt, 50, 100]
+  # NA-VC01 nedbørsmyr is raised on rain-fed open mire: its probability times the raster value / 5, at most 50
+  - [NA-VC01, data/lavland/postprocess/nedborsmyr_boost.tif, 5, "250:50"]
+rule-donor-radius: 200
+
+# Calibration: after the rules each class's probability is multiplied by its weight and every pixel is scaled back to
+# its total. One weight per band, fitted to ANO circles.
+calibration-weights:
+  - 1.6  # 0 NA-TA01 nakent berg
+  - 1.0  # 1 NA-TG01 nakne løsmasser
+  - 1.8  # 2 NA-TA02 åpen grunnlendt mark
+  - 1.6  # 3 NA-TK01 eng
+  - 2.0  # 4 NA-TB01 + NA-TF01 skog
+  - 1.0  # 5 NA-TF02 flomskogsmark
+  - 1.0  # 6 NA-VF02 strandsumpskogsmark
+  - 1.0  # 7 NA-VB01 + NA-VF01 wetland forest
+  - 2.0  # 8 NA-TI01 + NA-TM06 disturbed forest
+  - 0.6  # 9 NA-TM05 + NA-VI01 ditched/drained forest
+  - 1.6  # 10 NA-VA01 + NA-VK01 + NA-VK02 myr
+  - 1.4  # 11 NA-VC01 nedbørsmyr
+  - 1.0  # 12 NA-VM01 sterkt endret torvmark
+  - 1.0  # 13 NA-TC01 strandberg
+  - 1.0  # 14 NA-TC03 løsmassestrand
+  - 1.0  # 15 NA-TC05 + NA-TK02 + NA-TC04 + NA-TE06 strandeng
+  - 1.0  # 16 NA-TE01 sanddynemark (lowered by its rules and ramps instead)
+  - 1.0  # 17 NA-TH01 + NA-TK03 hei
+  - 1.2  # 18 NA-TD01 rasmark
+  - 1.0  # 19 NA-TD03 rasmarkeng
+  - 1.0  # 20 NA-TE02 aktiv skredmark
+  - 1.0  # 21 NA-TE03 åpen flomfastmark
+  - 1.0  # 22 NA-TE08 flommarkseng
+  - 1.0  # 23 NA-TO01 + NA-TO02 + NA-TO03 + NA-TO04 jordbruk
+  - 1.0  # 24 NA-TM01 + NA-TM03 urban
+  - 1.0  # 25 NA-TN01 + NA-TN02 + NA-TN03 urban grønt
+  - 1.0  # 26 NA-F vann
+
+# NA-TH01 + NA-TK03 hei is split by the potential distribution of kystlynghei: NA-TK03 kystlynghei inside (class id 27),
+# NA-TH01 avskoget hei og eng outside
+split-class:
+  - ["NA-TH01 + NA-TK03", data/lavland/postprocess/kystlynghei.gpkg, "NA-TK03|kystlynghei", "NA-TH01|avskoget hei og eng"]
+
+# Burn layer (grunnkart): farmland 23, urban 24, urban green 25 and water 26.
+burn-layer: data/lavland/postprocess/grunnkart_burn.gpkg
+burn-where: "role = 'burn'"
+burn-code-column: okosystemtype_kode
+burn-id-column: id
+# no model vann inside holes of burned water
+burn-hole-exclude: "26"
+# urban (24) and urban green (25) come from the burn only; model farmland (23) and vann (26) that touch a burned polygon
+# of their class are dropped (vann not when on average more than 50 m from it)
+burn-only: "24,25"
+burn-no-touch: "23,26"
+burn-no-touch-far: "26:50"
+# inside code 0140 (green areas inside the built-up zone) the model's natural classes 0-22 win over the burn
+burn-yield: "0:0140,1:0140,2:0140,3:0140,4:0140,5:0140,6:0140,7:0140,8:0140,9:0140,10:0140,11:0140,12:0140,13:0140,14:0140,15:0140,16:0140,17:0140,18:0140,19:0140,20:0140,21:0140,22:0140"
+
+# smoothing of the probabilities (sigma, px), minimum mapping unit (min-area, m2), simplification and smoothing of the
+# polygon borders (m), coordinates on a 1 cm grid
+sigma: 5
+despeckle: 10
+min-area: 500
+tolerance: 1.0
+smooth-iterations: 8
+final-tolerance: 0.5
+precision: 0.01
+# per polygon: the mean probability of every class, the three most likely classes, and what the burn and the minimum
+# mapping unit changed
+polygon-stats: true
+top-classes: 3
+lineage: true
+
+# attribute names and values of the client's data model; nk_fid = one polygon across the tile and grid cuts,
+# nk_fragment_fid = its pieces
+extra-attr:
+  opphav_kode: NKL
+  nk_fid: "NKL-{pid:010d}"
+  nk_fragment_fid: "NKL-{pid:010d}-{part:05d}"
+  metode_sannsynlighet: ensemble mean probability
+  metode_usikkerhet: ensemble scaled mutual information (MI / log2 classes)
+recode:
+  "source:prediction": predikert
+  "source:burn": brent
+rename:
+  # the class index is the band of the class in the probability raster
+  class_id: band_id
+  class_name: nin_kode_fkid
+  class_description: nin_type
+  source: metode_klassifisering
+  confidence_1: sannsynlighet
+  class_2: kandidat-2_kode_fkid
+  confidence_2: kandidat-2_sannsynlighet
+  class_3: kandidat-3_kode_fkid
+  confidence_3: kandidat-3_sannsynlighet
+  grense_tile: rute_grense
+  burn_code: grunnkart_kode
+  burn_reduced: redusert
+  burn_kept_share: redusert_andel
+  burn_codes: redusert_grunnkart_typer
+  mmu_merged: sammensatt
+  mmu_m2: sammensatt_areal
+  mmu_share: sammensatt_andel
+  mmu_classes: sammensatt_typer
+  mmu_count: sammensatt_antall
+  burn_replaced_m2: modell_avvik_areal
+  burn_replaced_classes: modell_avvik_klasser
+workers: 16

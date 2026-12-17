@@ -1,0 +1,48 @@
+# naturkart postprocess-lm options for the fjell LM map: the hovedtype polygons split into pieces per NiN lokal
+# miljøvariabel (layers lm_vm, lm_ki, lm_uf, lm_sv). The inputs are the example crops in data/fjell/lm/ (described in
+# data/fjell/lm/SOURCES.json); paths are relative to the repository root.
+#
+#   naturkart postprocess-lm --config configs/postprocess/fjell_lm.yaml --lm-raster <prefix>_sannsynlighet.tif \
+#     --hovedtype HOVEDTYPE.gpkg --output-dir WORK_DIR --output fjell_lm.gpkg \
+#     --merged-output fjell_lm_konservativ.gpkg
+#
+# --lm-raster: the LM level probabilities of naturkart predict (%, 255 nodata); --hovedtype: the hovedtype map of
+# naturkart postprocess. Options on the command line override these; naturkart postprocess-lm --help describes each one.
+# rules: the LM levels allowed per hovedtype and bioclimatic zone; recipe: the label recipe of the LM model (its levels)
+rules: data/fjell/lm/lm_rules.csv
+recipe: data/fjell/lm/lm_recipe.yaml
+# bioclimatic zones (50 m; 1-7 = a-g, 0 nodata): the majority zone per hovedtype polygon
+bioklim: data/fjell/lm/bioklim_soner.tif
+
+# processing tiles: the SSB 1 km grid
+tiles: data/fjell/lm/ssb_1km_tiles.gpkg
+tile-id-column: ssbid1000m
+hovedtype-layer: polygons
+hovedtype-column: nin_kode_fkid
+# the pieces of one hovedtype polygon share nk_fid: zone and hovedtype probabilities are pooled over the polygon
+group-column: nk_fid
+keep-column:
+  - nk_fid
+  - nk_fragment_fid
+  - metode_klassifisering
+  - rute_fkid
+
+# smoothing within one hovedtype (Gaussian, sigma in m), pieces of at least mmu m2, margin m of context around a tile
+sigma: 10
+mmu: 500
+margin: 100
+tolerance: 1.0
+smooth-iterations: 8
+final-tolerance: 0.5
+
+# P(level) is combined over the hovedtype probabilities where the hovedtype comes from the model (model-source);
+# temperatures of 1 = no calibration
+temperatures: data/fjell/lm/temperatures.json
+model-source: metode_klassifisering=predikert
+
+# the conservative version (--merged-output): adjacent levels merged
+merge:
+  - LM-VM=0a+bc
+  - LM-UF=de+fg
+  - LM-SV=ab+cd
+workers: 16

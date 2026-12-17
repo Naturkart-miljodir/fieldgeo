@@ -1,0 +1,22 @@
+<VRTDataset rasterXSize="3012" rasterYSize="3012">
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["ETRS89 / UTM zone 33N",GEOGCS["ETRS89",DATUM["European_Terrestrial_Reference_System_1989",SPHEROID["GRS 1980",6378137,298.257222101,AUTHORITY["EPSG","7019"]],AUTHORITY["EPSG","6258"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4258"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",15],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","25833"]]</SRS>
+  <GeoTransform>249744.0, 1, 0, 6597756.0, 0, -1</GeoTransform>
+  <VRTRasterBand dataType="Float32" band="1" subClass="VRTDerivedRasterBand">
+    <NoDataValue>nan</NoDataValue>
+    <Description>1 m DTM minus HAT (m); strandeng candidate rule raster</Description>
+    <PixelFunctionType>diff</PixelFunctionType>
+    <SourceTransferType>Float32</SourceTransferType>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">../inputs/dtm.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="660" yOff="717" xSize="3012" ySize="3012" />
+      <DstRect xOff="0" yOff="0" xSize="3012" ySize="3012" />
+    </SimpleSource>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">hat.vrt</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="34" yOff="34" xSize="3012" ySize="3012" />
+      <DstRect xOff="0" yOff="0" xSize="3012" ySize="3012" />
+    </SimpleSource>
+  </VRTRasterBand>
+</VRTDataset>

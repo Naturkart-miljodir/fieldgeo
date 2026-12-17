@@ -1,0 +1,27 @@
+# Input rasters for `naturkart predict` on the lavland test area (paths relative to this file).
+# Per model input: the main raster first, then its variants. Every combination of variants (2 orthos x 3
+# AlphaEarth years) is an ensemble member for every head; rgb_dino variant i is the embedding of rgb variant i.
+# Nodata in a variant is filled from the main raster.
+#
+# Crops (lossless, own grid and CRS) of the national rasters used for the delivered maps; they cover the
+# prediction area (../aoi_predict.gpkg: 249100, 6594488, 253012, 6598456, EPSG:25833; crop box 250000, 6595000, 252500, 6597500)
+# + 1024 m to the east and south. Sources:
+#   rgb_1.tif                 ortho 1: national 1 m orthophoto mosaic (imagery 2018 or older), nodata 0
+#   rgb_2.tif                 ortho 2: national 1 m orthophoto mosaic (imagery 2025), nodata 255
+#   dtm.tif                   national 1 m DTM (Kartverket), nodata -100
+#   chm.tif                   national 1 m canopy height model (DSM minus DTM), nodata -32767
+#   ae_<year>.tif             AlphaEarth satellite embedding of <year> (EPSG:32633, 10 m), nodata -10
+#   dino_*.tif                made by scripts/embeddings/make_dino_embeddings.py (DINOv3, 16 m, uint8 + scale/offset per band)
+rgb:
+  - rgb_1.tif
+  - rgb_2.tif
+rgb_dino:
+  - dino_rgb_1.tif
+  - dino_rgb_2.tif
+dtm: dtm.tif
+dtm_dino: dino_dtm_vat.tif
+chm: chm.tif
+ae:
+  - ae_2024.tif
+  - ae_2023.tif
+  - ae_2025.tif

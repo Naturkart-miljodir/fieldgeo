@@ -1,0 +1,36 @@
+# Example question review: the snøleie level (LM-SV) of the snow-bed polygons in the fjell example area.
+#
+#   naturkart nin review create configs/nin/reviews/example_fjell_snowbed.yaml --source <harmonized dir> \
+#     --reviews-dir <dir>
+#
+# The slides ask about one LM variabel instead of the class: each answer is a set of its trinn. At combine an answer
+# moves a kept polygon's KLE / grunntype along that axis (keeping its place on the other axes); the old value goes to
+# registered_before_review. Needs the example_fjell review in the reviews folder (its polygons are sent again).
+# data/nin/review_exports/ holds a made-up export of this deck for `naturkart nin review ingest`.
+name: example_fjell_snowbed
+reviewer: Reviewer A
+title: Example review of the snøleie level (LM-SV) of the snow beds in the fjell example area
+purpose: Made-up review that shows a question review (create, deck, returned CSV, ingest, combine). Not a real review.
+background: |
+  ## What these polygons are
+
+  The NA-TC08 snøleie and NA-VC04 våt- og kildesnøleie polygons of the example_fjell review. Choose the snøleie
+  level the polygon has: moderat (LM-SV a-b), seint (c-d), ekstrem (e-f) or vegetasjonsfritt (g); "other" if it is
+  not a snow bed at all.
+select:
+  # the polygons of example_fjell (inside the fjell example rasters), sent again although they have a verdict there
+  from_reviews: [{review: example_fjell}]
+  hovedtyper: [NA-TC08, NA-VC04]
+question:
+  variabel: LM-SV
+  answers:  # label: trinn of the variabel, or 'discard'
+    moderat snøleie (ab): [a, b]
+    seint snøleie (cd): [c, d]
+    ekstremsnøleie (ef): [e, f]
+    vegetasjonsfritt snøleie (g): [g]
+deck:
+  rgb: data/fjell/inputs/rgb_1.tif
+  dtm: data/fjell/inputs/dtm.tif
+  chm: data/fjell/inputs/chm.tif
+  panel_px: 600
+  jpeg_quality: 80

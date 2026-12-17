@@ -1,0 +1,57 @@
+# Novelty candidates outlined by SAM 3, classed by their nearest labelled polygons.
+#
+# Dummy data: nearest each box, two SAM polygons and one fallback patch. The batch has requires_review: without expert
+# verdicts it stays out of the combined dataset.
+dataset_id: naturkart_novelty_sam3
+description: Novelty candidates by Field Geospatial - sites with an AlphaEarth embedding unlike every labelled NiN polygon of their zone, outlined by SAM 3 on the 1 m orthophoto. The hovedtype is only the mode of the 20 nearest labelled polygons in embedding space, hence requires_review.
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_novelty_sam3/sam3_candidate_polygons_polynovelty_202610.gpkg
+  batch: sam3_novelty_202610
+  requires_review: true
+  survey_date: 2026-10-01
+  derived_from: SAM 3 on 1 m orthophoto;class = nearest labelled polygon in AlphaEarth-2025 space
+  description: Status fallback marks placeholder patches where SAM 3 found no unit. survey_date is a placeholder for the month of delivery; the orthophoto dates are not recorded per polygon.
+processed_save_path: outputs/nin/harmonized/naturkart_novelty_sam3.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  point_id: registration_id
+
+# Source uncertainty columns, captured verbatim into original_uncertainty
+uncertainty_columns:
+  - status
+  - reason
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - zone
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - poly_nn20_mode
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "poly_nn20_mode.notna() and poly_nn20_mode != ''"
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

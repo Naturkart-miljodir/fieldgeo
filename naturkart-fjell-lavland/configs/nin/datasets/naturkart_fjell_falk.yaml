@@ -1,0 +1,55 @@
+# FALK pilot of the naturkart fjell desktop mapping.
+#
+# Dummy data: the 4 polygons nearest the fjell box (178 km away) and the nearest water polygon (code F), comments
+# blanked. The file is in EPSG:32633 and is reprojected on harmonization.
+dataset_id: naturkart_fjell_falk
+description: FALK pilot for the naturkart fjell project - experimental desktop (2D) mapping by Sallir, kept separate from the main desktop delivery because the pilot predates the final mapping protocol
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_fjell_falk/2D_202XXXX_FALK_labels_cleaned.gpkg
+  batch: fjell_falk_pilot
+processed_save_path: outputs/nin/harmonized/naturkart_fjell_falk.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  id: registration_id
+  dato: survey_date
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kilde
+  - innsamlingstype
+  - kartlegger
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - kommentar
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - hovedtype_kode
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "hovedtype_kode.notna() and hovedtype_kode != ''"
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

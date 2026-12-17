@@ -1,0 +1,47 @@
+# Snow and ice polygons digitized by Field Geospatial for the fjell area.
+#
+# Dummy data: the 5 polygons nearest the fjell box (16 km away), mapper name replaced by a placeholder.
+dataset_id: naturkart_fgeo_ice
+description: Snø- og issystemer (NA-I) hand-digitized in-house by Field Geospatial for the naturkart fjell area
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_fgeo_ice/2D_20250411_ice_labels_selection_cleaned.gpkg
+  batch: fgeo_ice_20250411
+  derived_from: manual digitization
+processed_save_path: outputs/nin/harmonized/naturkart_fgeo_ice.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  id: registration_id
+  dato: survey_date
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kilde
+  - innsamlingstype
+  - kartlegger
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - kommentar
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - hovedtype_kode
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "hovedtype_kode.notna() and hovedtype_kode != ''"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

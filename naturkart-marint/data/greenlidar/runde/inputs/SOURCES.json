@@ -1,0 +1,17 @@
+[
+ {
+  "file": "cloud.laz",
+  "source": "Airborne green lidar survey Runde 2026 (Teledyne CZMIL), classified point cloud (edited classes; 40 seabed, 41 water surface, 46 marine vegetation), RGB from the survey's orthophoto",
+  "how": "points in (18020, 6948597, 18516, 6949093) EPSG:25833, standard LAS dimensions only; 849 points more than 30 m below the water surface removed (surface at the 95th percentile of class 41, z 0.0 m)"
+ },
+ {
+  "file": "depth.tif",
+  "source": "Water depth per 1 m cell (water surface minus cleaned seabed, metres, positive down) from the same survey",
+  "how": "cut to (18020, 6948597, 18516, 6949093) EPSG:25833 on the source's 1 m grid; 17 cells deeper than 30 m left empty"
+ },
+ {
+  "file": "intensity_table.json",
+  "source": "the survey's intensity table of the delivered prediction",
+  "how": "intensity -> intensity_n of the delivered prediction input, 1029 intensities"
+ }
+]

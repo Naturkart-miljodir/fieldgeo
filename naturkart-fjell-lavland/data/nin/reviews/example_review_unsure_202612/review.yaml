@@ -1,0 +1,9 @@
+name: example_review_unsure_202612
+reviewer: reviewer_2
+title: Example second look at the unsure verdicts of example_review_202612
+purpose: Made-up verdicts that settle the unsure verdicts of example_review_202612. Not a real review.
+select:
+  from_reviews:
+  - review: example_review_202612
+    verdicts:
+    - unsure

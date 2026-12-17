@@ -1,0 +1,42 @@
+[
+ {
+  "file": "buildings.gpkg",
+  "source": "OpenStreetMap contributors, ODbL 1.0 (Geofabrik free extract of 14 September 2026, vestlandet.gpkg)",
+  "how": "layer gis_osm_buildings_a_free meeting the bounds + 200 m; 155 buildings"
+ },
+ {
+  "file": "chm.tif",
+  "source": "Canopy height model (DSM - DTM) 1 m, from Kartverket's hoydedata.no",
+  "how": "cut to (-39968.5, 6587739.5, -37936.5, 6590267.5) on the source's pixel grid, 2033 x 2529 px"
+ },
+ {
+  "file": "coast_band_50m.gpkg",
+  "source": "N50 Kartdata (Kartverket, CC BY 4.0), layer N50_Arealdekke_omrade, objtype Havflate",
+  "how": "within 50 m of the shoreline (the boundary of the dissolved sea), on land only, cut to the bounds (-39968.5, 6587739.5, -37936.5, 6590267.5); 22 polygons, 57.4 ha"
+ },
+ {
+  "file": "dtm.tif",
+  "source": "Terrain model DTM 1 m (Kartverket, hoydedata.no), version of 22 April 2026, not gap-filled",
+  "how": "cut to (-39968.5, 6587739.5, -37936.5, 6590267.5) on the source's pixel grid, 2033 x 2529 px"
+ },
+ {
+  "file": "rgb.tif",
+  "source": "Orthophoto mosaic MosaikkOmlopNorge 2025, 0.5 m (Norge i bilder, Kartverket / Geovekst)",
+  "how": "cut to (-39968.5, 6587739.5, -37936.5, 6590267.5) on the source's pixel grid, 4064 x 5056 px"
+ },
+ {
+  "file": "roads.gpkg",
+  "source": "OpenStreetMap contributors, ODbL 1.0 (Geofabrik free extract of 14 September 2026, vestlandet.gpkg)",
+  "how": "layer gis_osm_roads_free (every fclass) meeting the bounds + 200 m, buffered by 2 m as road surfaces; 89 roads"
+ },
+ {
+  "file": "strandberg.gpkg",
+  "source": "Lavland naturkart (NKL), final delivery of 1 December 2026 (FieldGeo for Miljødirektoratet), nkl-nin-hovedtyper-class_norge_2026_25833.gpkg",
+  "how": "the polygons with nin_type = 'strandberg' (NA-TC01) meeting the bounds + 200 m; 107 polygons"
+ },
+ {
+  "file": "water_mask.gpkg",
+  "source": "N50 Kartdata (Kartverket, CC BY 4.0), layer N50_Arealdekke_omrade, objtype Havflate",
+  "how": "dissolved and cut to the bounds + 2000 m (-41968.5, 6585739.5, -35936.5, 6592267.5); 2 polygons"
+ }
+]

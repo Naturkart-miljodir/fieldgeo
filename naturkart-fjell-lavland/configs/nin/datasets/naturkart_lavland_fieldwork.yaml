@@ -1,0 +1,75 @@
+# Naturkart lavland fieldwork, as harmonized for the delivered lavland models.
+#
+# Dummy data: segments of the first delivery in the lavland box (one per common kartleggingsenhet, a hovedtype without
+# KLE, a discarded segment without hovedtype and a segment delivered as two polygons) and the 3 segments nearest the
+# box of each later layer (A, B). Mapper ids renumbered, free-text columns blanked.
+dataset_id: naturkart_lavland_fieldwork
+description: In situ fieldwork reference data for the naturkart lavland project. Two deliveries, the 2025 season (quality-assured by Naturkart) and the 2026 season, whose segments come from two segmentation algorithms (A and B).
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_lavland_fieldwork/referansedata_lavland_naturkart_kvalitetssikret_20260120.gpkg
+  batch: lavland_fieldwork_20260120
+  survey_date: 2025-07-01
+- path: data/nin/naturkart_lavland_fieldwork/referansedata_lavland_2026_10_A.gpkg
+  batch: lavland_fieldwork_segA_20261014
+  survey_date: 2026-08-01
+  description: 2026-season export, layer A (segmentation algorithm A), converted 1:1 to GPKG. No survey dates recorded; survey_date is a placeholder.
+- path: data/nin/naturkart_lavland_fieldwork/referansedata_lavland_2026_10_B.gpkg
+  batch: lavland_fieldwork_segB_20261014
+  survey_date: 2026-08-01
+  description: Same export, layer B (segmentation algorithm B).
+processed_save_path: outputs/nin/harmonized/naturkart_lavland_fieldwork.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  segment_id: registration_id
+
+# Source uncertainty columns, captured verbatim into original_uncertainty
+uncertainty_columns:
+  - sikkerhet
+  - grunn_usikkerhet
+  - grunn_mangler_ke
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - kartlagt_av
+  - deloppdrag
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - grunn_forkastet_tekst
+  - grunn_usikkerhet_tekst
+  - grunn_mangler_ke_tekst
+  - notat
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - kartleggingsenhet20k
+  - hovedtype
+
+mapping_scale_default: M020
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "hovedtype.notna() and hovedtype != ''"
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

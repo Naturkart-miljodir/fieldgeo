@@ -1,0 +1,494 @@
+{
+ "name": "lavland_hovedtype",
+ "title": "NiN 3 hovedtyper, lavland: final ensemble of the countrywide map",
+ "window": {
+  "size": 1024,
+  "stride": 768,
+  "resolution": 1.0
+ },
+ "inputs": {
+  "rgb": {
+   "description": "orthophoto RGB, 1 m, uint8",
+   "bands": 3
+  },
+  "rgb_dino": {
+   "description": "DINOv3 embedding of the normalised orthophoto, 16 m",
+   "bands": 1024,
+   "read_scale": 16,
+   "variant_of": "rgb"
+  },
+  "dtm": {
+   "description": "terrain model, 1 m, metres",
+   "bands": 1
+  },
+  "dtm_dino": {
+   "description": "DINOv3 embedding of the normalised VAT render of the DTM, 16 m",
+   "bands": 1024,
+   "read_scale": 16,
+   "variant_of": "dtm"
+  },
+  "chm": {
+   "description": "canopy height model, 1 m, metres",
+   "bands": 1
+  },
+  "ae": {
+   "description": "AlphaEarth satellite embedding (64 bands, 10 m), read at 8 m and upsampled bilinearly to 1 m",
+   "bands": 64,
+   "read_scale": 8,
+   "upsample": true
+  }
+ },
+ "preprocessing": {
+  "rgb": [
+   {
+    "op": "normalize",
+    "mean": [
+     109.65,
+     104.805,
+     75.48
+    ],
+    "std": [
+     54.315,
+     39.78,
+     36.465
+    ]
+   }
+  ],
+  "dtm": [
+   {
+    "op": "vat",
+    "azimuth": 225.0,
+    "altitude": 45.0,
+    "sky_light": 0.3,
+    "slope_max": 70.0,
+    "openness_range": [
+     68.0,
+     93.0
+    ],
+    "svf_min": 0.7,
+    "num_directions": 16,
+    "max_radius": 10,
+    "pixel_size": 1.0
+   },
+   {
+    "op": "repeat",
+    "times": 3
+   },
+   {
+    "op": "normalize",
+    "mean": [
+     0.43,
+     0.411,
+     0.296
+    ],
+    "std": [
+     0.213,
+     0.156,
+     0.143
+    ]
+   }
+  ],
+  "chm": [
+   {
+    "op": "log1p",
+    "max": 40.0
+   }
+  ]
+ },
+ "branches": [
+  {
+   "key": "rgb_dino",
+   "scale": 16,
+   "channels": 1024
+  },
+  {
+   "key": "dtm_dino",
+   "scale": 16,
+   "channels": 1024
+  },
+  {
+   "key": "ae",
+   "scale": 8,
+   "channels": 64,
+   "pool": 8
+  },
+  {
+   "key": "rgb",
+   "scale": 1,
+   "channels": 3
+  },
+  {
+   "key": "dtm",
+   "scale": 1,
+   "channels": 3
+  },
+  {
+   "key": "chm",
+   "scale": 1,
+   "channels": 1
+  },
+  {
+   "key": "chm",
+   "scale": 8,
+   "channels": 1,
+   "pool": 8
+  }
+ ],
+ "head": {
+  "decoder_channels": [
+   32,
+   32,
+   32,
+   32
+  ]
+ },
+ "outputs": [
+  {
+   "name": "nin_pred",
+   "levels": [
+    {
+     "index": 0,
+     "code": "NA-TA01",
+     "label": "nakent berg",
+     "color": [
+      140,
+      140,
+      140
+     ]
+    },
+    {
+     "index": 1,
+     "code": "NA-TG01",
+     "label": "nakne løsmasser",
+     "color": [
+      194,
+      179,
+      154
+     ]
+    },
+    {
+     "index": 2,
+     "code": "NA-TA02",
+     "label": "åpen grunnlendt mark",
+     "color": [
+      205,
+      201,
+      140
+     ]
+    },
+    {
+     "index": 3,
+     "code": "NA-TK01",
+     "label": "eng",
+     "color": [
+      165,
+      207,
+      74
+     ]
+    },
+    {
+     "index": 4,
+     "code": "NA-TB01 + NA-TF01",
+     "label": "skog",
+     "color": [
+      45,
+      106,
+      47
+     ]
+    },
+    {
+     "index": 5,
+     "code": "NA-TF02",
+     "label": "flomskogsmark",
+     "color": [
+      127,
+      176,
+      105
+     ]
+    },
+    {
+     "index": 6,
+     "code": "NA-VF02",
+     "label": "strandsumpskogsmark",
+     "color": [
+      42,
+      138,
+      138
+     ]
+    },
+    {
+     "index": 7,
+     "code": "NA-VB01 + NA-VF01",
+     "label": "wetland forest",
+     "color": [
+      63,
+      122,
+      99
+     ]
+    },
+    {
+     "index": 8,
+     "code": "NA-TI01 + NA-TM06",
+     "label": "disturbed forest",
+     "color": [
+      163,
+      161,
+      91
+     ]
+    },
+    {
+     "index": 9,
+     "code": "NA-TM05 + NA-VI01",
+     "label": "ditched/drained forest",
+     "color": [
+      109,
+      122,
+      74
+     ]
+    },
+    {
+     "index": 10,
+     "code": "NA-VA01 + NA-VK01 + NA-VK02",
+     "label": "myr",
+     "color": [
+      169,
+      116,
+      60
+     ]
+    },
+    {
+     "index": 11,
+     "code": "NA-VC01",
+     "label": "nedbørsmyr",
+     "color": [
+      107,
+      66,
+      38
+     ]
+    },
+    {
+     "index": 12,
+     "code": "NA-VM01",
+     "label": "sterkt endret torvmark",
+     "color": [
+      140,
+      100,
+      78
+     ]
+    },
+    {
+     "index": 13,
+     "code": "NA-TC01",
+     "label": "strandberg",
+     "color": [
+      168,
+      154,
+      144
+     ]
+    },
+    {
+     "index": 14,
+     "code": "NA-TC03",
+     "label": "løsmassestrand",
+     "color": [
+      207,
+      160,
+      106
+     ]
+    },
+    {
+     "index": 15,
+     "code": "NA-TC05 + NA-TK02 + NA-TC04 + NA-TE06",
+     "label": "strandeng",
+     "color": [
+      156,
+      198,
+      135
+     ]
+    },
+    {
+     "index": 16,
+     "code": "NA-TE01",
+     "label": "sanddynemark",
+     "color": [
+      240,
+      226,
+      160
+     ]
+    },
+    {
+     "index": 17,
+     "code": "NA-TH01 + NA-TK03",
+     "label": "hei",
+     "color": [
+      147,
+      112,
+      168
+     ]
+    },
+    {
+     "index": 18,
+     "code": "NA-TD01",
+     "label": "rasmark",
+     "color": [
+      160,
+      128,
+      97
+     ]
+    },
+    {
+     "index": 19,
+     "code": "NA-TD03",
+     "label": "rasmarkeng",
+     "color": [
+      143,
+      166,
+      60
+     ]
+    },
+    {
+     "index": 20,
+     "code": "NA-TE02",
+     "label": "aktiv skredmark",
+     "color": [
+      160,
+      90,
+      70
+     ]
+    },
+    {
+     "index": 21,
+     "code": "NA-TE03",
+     "label": "åpen flomfastmark",
+     "color": [
+      216,
+      192,
+      112
+     ]
+    },
+    {
+     "index": 22,
+     "code": "NA-TE08",
+     "label": "flommarkseng",
+     "color": [
+      210,
+      224,
+      106
+     ]
+    },
+    {
+     "index": 23,
+     "code": "NA-TO01 + NA-TO02 + NA-TO03 + NA-TO04",
+     "label": "jordbruk",
+     "color": [
+      224,
+      154,
+      62
+     ]
+    },
+    {
+     "index": 24,
+     "code": "NA-TM01 + NA-TM03",
+     "label": "urban",
+     "color": [
+      74,
+      74,
+      74
+     ]
+    },
+    {
+     "index": 25,
+     "code": "NA-TN01 + NA-TN02 + NA-TN03",
+     "label": "urban grønt",
+     "color": [
+      143,
+      174,
+      155
+     ]
+    },
+    {
+     "index": 26,
+     "code": "NA-F",
+     "label": "vann",
+     "color": [
+      74,
+      128,
+      200
+     ]
+    }
+   ]
+  }
+ ],
+ "uncertainty": true,
+ "members": [
+  {
+   "name": "v143",
+   "weights": "v143.safetensors",
+   "sha256": "89f05fa8434a959259e87bc5890deed2e294ca4a0e5c2c8a95099dddf7e49818",
+   "source_checkpoint": "v143_e319_last.ckpt",
+   "source_sha256": "4b0fcd401f84ec0463049ebd37cb64cced23e6331ba35e89bdc010644cab9e19",
+   "epoch": 319,
+   "global_step": 128000,
+   "training_config": "configs/training/lavland.yaml"
+  },
+  {
+   "name": "v144",
+   "weights": "v144.safetensors",
+   "sha256": "1e45bf771e25bea025608c95a3919de05f04c6de84f1614c5380187d559773cc",
+   "source_checkpoint": "v144_e319_last.ckpt",
+   "source_sha256": "919123ccca6986915f5e42a985cb691031a2e3cfff84af240456902008513407",
+   "epoch": 319,
+   "global_step": 128000,
+   "training_config": "configs/training/lavland.yaml"
+  },
+  {
+   "name": "v145",
+   "weights": "v145.safetensors",
+   "sha256": "fb38d042e1e68948dddc1f17c93198bc83b93171ef86ce4d70356a086aab922a",
+   "source_checkpoint": "v145_e319_last.ckpt",
+   "source_sha256": "6fcd75626cad1be55ebc5a46b7f14e34be41c407ce3de3becf98840013a93c8a",
+   "epoch": 319,
+   "global_step": 128000,
+   "training_config": "configs/training/lavland.yaml"
+  },
+  {
+   "name": "v146",
+   "weights": "v146.safetensors",
+   "sha256": "62df32e291b89641e477dce5e0fb84a4a104d23c936c767d71a065a5e9a2df06",
+   "source_checkpoint": "v146_e59_last.ckpt",
+   "source_sha256": "6a33f88ad473e62e3e3be2988a76bd4b471d00bd9c3056a0c02c919c351230d3",
+   "epoch": 59,
+   "global_step": 24000,
+   "training_config": "configs/training/lavland.yaml"
+  },
+  {
+   "name": "v147",
+   "weights": "v147.safetensors",
+   "sha256": "8293f52df343d61d94c2f25a14e9c8e4dfada059b3f90491c996fe59c2a8b25b",
+   "source_checkpoint": "v147_e59_last.ckpt",
+   "source_sha256": "19a32580510bdda5ec1d48bf7c4de5859a2a085800c5091b86e26f96cd594441",
+   "epoch": 59,
+   "global_step": 24000,
+   "training_config": "configs/training/lavland.yaml"
+  }
+ ],
+ "embeddings": {
+  "model": "facebook/dinov3-vitl16-pretrain-sat493m",
+  "revision": "f692fa42da72c6797b67cd73494a168d1120d3ee",
+  "out_index": 23,
+  "patch_size": 16,
+  "channels": 1024,
+  "inputs": [
+   "rgb_dino",
+   "dtm_dino"
+  ],
+  "precision": "bfloat16 autocast in the delivered runs (GPU)"
+ },
+ "provenance": {
+  "trained_with": "geoml (Field Geospatial), FoundationModelNetwork: frozen DINOv3 on the ortho and on the DTM VAT render + AlphaEarth, ortho, VAT and CHM passed through, SimpleSequentialDecoderHead",
+  "notes": "v143-v145: three seeds, last checkpoint after 320 epochs; v146/v147: two earlier models fine-tuned 60 epochs on the final config",
+  "delivered_run": "geoml-predict --method ensemble --shared-trunk, alt inputs: ortho 2 (2025), AlphaEarth 2023 and 2025",
+  "geoml_commit": "bb9af9d (reproduces the delivered run)",
+  "checkpoints": "each checkpoint holds the head and two copies of the stock DINOv3 weights (checked bitwise equal to the Hugging Face release); only the heads are stored here"
+ }
+}

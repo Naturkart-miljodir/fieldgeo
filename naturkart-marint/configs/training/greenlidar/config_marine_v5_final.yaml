@@ -1,0 +1,627 @@
+# Training config of the delivered greenlidar model, as the run saved it (pcml LightningCLI). Kept for documentation:
+# training needs pcml, Field Geospatial's point-cloud training framework, which is not part of marinkart, and the
+# paths are Field Geospatial's internal data paths. models/greenlidar/marine_v5_final is this run's checkpoint of
+# epoch 94 (best validation loss of 100), the network part only; marinkart.greenlidar.network is its forward pass.
+# The run used bf16 mixed precision on a GPU; marinkart predicts in float32 (see models/README.md).
+# pytorch_lightning==2.5.2
+seed_everything: 42
+trainer:
+  accelerator: auto
+  strategy: auto
+  devices: 1
+  num_nodes: 1
+  precision: bf16-mixed
+  logger:
+    class_path: pytorch_lightning.loggers.TensorBoardLogger
+    init_args:
+      save_dir: logs
+      name: marine_v5_final
+      version: null
+      log_graph: false
+      default_hp_metric: true
+      prefix: ''
+      sub_dir: null
+      comment: ''
+      purge_step: null
+      max_queue: 10
+      flush_secs: 120
+      filename_suffix: ''
+  callbacks:
+  - class_path: pytorch_lightning.callbacks.ModelCheckpoint
+    init_args:
+      dirpath: null
+      filename: '{epoch}-{step}'
+      monitor: val/loss
+      verbose: false
+      save_last: true
+      save_top_k: 2
+      save_weights_only: false
+      mode: min
+      auto_insert_metric_name: true
+      every_n_train_steps: null
+      train_time_interval: null
+      every_n_epochs: null
+      save_on_train_epoch_end: null
+      enable_version_counter: true
+  - class_path: pytorch_lightning.callbacks.LearningRateMonitor
+    init_args:
+      logging_interval: epoch
+      log_momentum: false
+      log_weight_decay: false
+  fast_dev_run: false
+  max_epochs: 100
+  min_epochs: null
+  max_steps: -1
+  min_steps: null
+  max_time: null
+  limit_train_batches: null
+  limit_val_batches: null
+  limit_test_batches: null
+  limit_predict_batches: null
+  overfit_batches: 0.0
+  val_check_interval: null
+  check_val_every_n_epoch: 1
+  num_sanity_val_steps: null
+  log_every_n_steps: 50
+  enable_checkpointing: null
+  enable_progress_bar: null
+  enable_model_summary: null
+  accumulate_grad_batches: 2
+  gradient_clip_val: 1.0
+  gradient_clip_algorithm: null
+  deterministic: null
+  benchmark: null
+  inference_mode: true
+  use_distributed_sampler: true
+  profiler: null
+  detect_anomaly: false
+  barebones: false
+  plugins: null
+  sync_batchnorm: false
+  reload_dataloaders_every_n_epochs: 0
+  default_root_dir: null
+  model_registry: null
+model:
+  network:
+    class_path: pcml.PointCloudMultiHeadNetworkWrapper
+    init_args:
+      network:
+        class_path: pcml.SparseBEVNet
+        init_args:
+          backbone:
+            class_path: pcml.SparseResUNet
+            init_args:
+              in_channels: 12
+              planes:
+              - 32
+              - 64
+              - 96
+              - 128
+              - 160
+              block_reps: 2
+          heads:
+            sub: 4
+            veg: 3
+          cell_size: 1.0
+          bev_channels: 64
+          bev_layers: 3
+          label_key: label_sem
+          label_base: 5
+          ignore_index: -1
+          mask_empty_cells: true
+          point_heads: null
+          point_hidden: 64
+          head_sets:
+            veg:
+              4:
+              - 1
+              - 2
+          photo_channels: 0
+          photo_bands: 4
+          photo_dropout: 0.0
+      pre_processing:
+      - class_path: pcml.PointCloudVoxelizer
+        init_args:
+          voxel_size: 0.2
+          xyz_mode: both
+          extra_feature_slice: true
+          label_reduce: first
+          sem_label_key: label_sem
+          inst_label_key: label_inst
+          ignore_index: -1
+          align: 16
+      - class_path: pcml.DictNormalization
+        init_args:
+          key: voxel_feats
+          values:
+          - 16.0
+          - 16.0
+          - 20.0
+          - 1.0
+          - 65535.0
+          - 65535.0
+          - 65535.0
+          - 7.0
+          - 7.0
+          channels:
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+      post_processing: null
+      key_map: null
+  loss:
+    class_path: pcml.PointCloudCompositeLoss
+    init_args:
+      losses:
+        sub:
+          class_path: pcml.PointCloudPointwiseLoss
+          init_args:
+            loss:
+              class_path: torch.nn.CrossEntropyLoss
+              init_args:
+                weight: null
+                size_average: null
+                ignore_index: -1
+                reduce: null
+                reduction: mean
+                label_smoothing: 0.0
+            prediction_key: pred_sub
+            label_key: label_sub
+            valid_key: null
+            class_weights:
+            - 0.648
+            - 0.895
+            - 1.42
+            - 1.037
+        veg:
+          class_path: pcml.PointCloudPointwiseLoss
+          init_args:
+            loss:
+              class_path: pcml.SetCrossEntropyLoss
+              init_args:
+                num_classes: 3
+                sets:
+                - - 1
+                  - 2
+                ignore_index: -1
+                weight: null
+            prediction_key: pred_veg
+            label_key: label_veg
+            valid_key: null
+            class_weights:
+            - 1.807
+            - 0.855
+            - 0.338
+      weights:
+        veg: 1.0
+        sub: 1.0
+  metrics:
+    SubF1:
+      class_path: pcml.PointCloudMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassF1Score
+          init_args:
+            num_classes: 4
+            top_k: 1
+            average: macro
+            multidim_average: global
+            ignore_index: null
+            validate_args: true
+            zero_division: 0.0
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: pred_sub
+        label_key: label_sub
+        channel_dim: -1
+        ignore_index: -1
+        groups: null
+    SubCM:
+      class_path: pcml.PointCloudMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassConfusionMatrix
+          init_args:
+            num_classes: 4
+            ignore_index: null
+            normalize: 'true'
+            validate_args: true
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: pred_sub
+        label_key: label_sub
+        channel_dim: -1
+        ignore_index: -1
+        groups: null
+    SubLvl1F1:
+      class_path: pcml.PointCloudMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassF1Score
+          init_args:
+            num_classes: 2
+            top_k: 1
+            average: macro
+            multidim_average: global
+            ignore_index: null
+            validate_args: true
+            zero_division: 0.0
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: pred_sub
+        label_key: label_sub
+        channel_dim: -1
+        ignore_index: -1
+        groups:
+        - 0
+        - 0
+        - 1
+        - 1
+    VegF1:
+      class_path: pcml.PointCloudMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassF1Score
+          init_args:
+            num_classes: 2
+            top_k: 1
+            average: macro
+            multidim_average: global
+            ignore_index: null
+            validate_args: true
+            zero_division: 0.0
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: pred_veg
+        label_key: label_veg
+        channel_dim: -1
+        ignore_index: -1
+        groups:
+        - 0
+        - 1
+        - 1
+        - 1
+    VegCM:
+      class_path: pcml.PointCloudMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassConfusionMatrix
+          init_args:
+            num_classes: 2
+            ignore_index: null
+            normalize: 'true'
+            validate_args: true
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: pred_veg
+        label_key: label_veg
+        channel_dim: -1
+        ignore_index: -1
+        groups:
+        - 0
+        - 1
+        - 1
+        - 1
+    VegTypeF1:
+      class_path: pcml.PointCloudMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassF1Score
+          init_args:
+            num_classes: 3
+            top_k: 1
+            average: macro
+            multidim_average: global
+            ignore_index: null
+            validate_args: true
+            zero_division: 0.0
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: pred_veg
+        label_key: label_veg_eval
+        channel_dim: -1
+        ignore_index: -1
+        groups: null
+    VegTypeCM:
+      class_path: pcml.PointCloudMetricWrapper
+      init_args:
+        metric:
+          class_path: torchmetrics.classification.MulticlassConfusionMatrix
+          init_args:
+            num_classes: 3
+            ignore_index: null
+            normalize: 'true'
+            validate_args: true
+            compute_on_cpu: false
+            dist_sync_on_step: false
+            process_group: null
+            dist_sync_fn: null
+            distributed_available_fn: null
+            sync_on_compute: true
+            compute_with_cache: true
+        prediction_key: pred_veg
+        label_key: label_veg_eval
+        channel_dim: -1
+        ignore_index: -1
+        groups: null
+  augmentation:
+    class_path: pcml.PointCloudAugmentationChain
+    init_args:
+      augmentations:
+      - class_path: pcml.PointCloudAugmentationWrapper
+        init_args:
+          keys:
+          - points
+          augmentations:
+          - class_path: pcml.RandomRotationZ
+            init_args:
+              max_angle: 360.0
+          - class_path: pcml.RandomFlip
+            init_args:
+              axes:
+              - 0
+              - 1
+              p: 0.5
+      - class_path: pcml.FeatureGroupDropout
+        init_args:
+          groups:
+          - - 3
+          - - 4
+            - 5
+            - 6
+          - - 7
+            - 8
+          p_all: 0.15
+          p_group: 0.15
+          key: points
+  init_ckpt: null
+  lr_multipliers: null
+data:
+  train_dataset:
+    class_path: pcml.PointCloudDataset
+    init_args:
+      data_pattern: /mnt/work/datasets/marine_v5_final/copc/train/*.copc.laz
+      name: train
+      features:
+      - x
+      - y
+      - z
+      - intensity_n
+      - red
+      - green
+      - blue
+      - return_number
+      - number_of_returns
+      dtm_path: null
+      query_resolution: null
+      sem_label_field: marine_label
+      inst_label_field: null
+      sem_label_offset: 0
+      inst_label_offset: 0
+      class_mapping: null
+      ignore_classes: null
+      reclassification: null
+      ignore_label: null
+      crop_radius: null
+      max_points: 300000
+      voxel_size: null
+      ratio_resolution: null
+      thin_range: null
+      thin_density_range:
+      - 8.0
+      - 30.0
+      thin_p: 0.5
+      thin_seed: null
+      ignore_index: -1
+      legacy_float32_coords: false
+      photo_pattern: null
+      photo_res: 0.25
+      photo_size: 33.0
+  val_dataset:
+    class_path: pcml.PointCloudDataset
+    init_args:
+      data_pattern: /mnt/work/datasets/marine_v5_final/copc/val/*.copc.laz
+      name: val
+      features:
+      - x
+      - y
+      - z
+      - intensity_n
+      - red
+      - green
+      - blue
+      - return_number
+      - number_of_returns
+      dtm_path: null
+      query_resolution: null
+      sem_label_field: marine_label
+      inst_label_field: null
+      sem_label_offset: 0
+      inst_label_offset: 0
+      class_mapping: null
+      ignore_classes: null
+      reclassification: null
+      ignore_label: null
+      crop_radius: null
+      max_points: 300000
+      voxel_size: null
+      ratio_resolution: null
+      thin_range: null
+      thin_density_range: null
+      thin_p: 1.0
+      thin_seed: null
+      ignore_index: -1
+      legacy_float32_coords: false
+      photo_pattern: null
+      photo_res: 0.25
+      photo_size: 33.0
+  test_dataset: null
+  predict_dataset:
+    class_path: pcml.PointCloudDataset
+    init_args:
+      data_pattern: /mnt/work/datasets/marine_v5_final/copc/val/*.copc.laz
+      name: predict
+      features:
+      - x
+      - y
+      - z
+      - intensity_n
+      - red
+      - green
+      - blue
+      - return_number
+      - number_of_returns
+      dtm_path: null
+      query_resolution: null
+      sem_label_field: null
+      inst_label_field: null
+      sem_label_offset: 0
+      inst_label_offset: 0
+      class_mapping: null
+      ignore_classes: null
+      reclassification: null
+      ignore_label: null
+      crop_radius: null
+      max_points: 300000
+      voxel_size: null
+      ratio_resolution: null
+      thin_range: null
+      thin_density_range: null
+      thin_p: 1.0
+      thin_seed: null
+      ignore_index: -1
+      legacy_float32_coords: false
+      photo_pattern: null
+      photo_res: 0.25
+      photo_size: 33.0
+  train_sampler:
+    class_path: pcml.GridSampler
+    init_args:
+      chunk_size:
+      - 32.0
+      - 32.0
+      stride:
+      - 16.0
+      - 16.0
+      shuffle: true
+      num_samples: 4000
+      max_samples: null
+      export_windows: null
+      num_workers: 16
+      distance_weighting_shapes: null
+      distance_weight_offset: 5.0
+      weight_raster: /mnt/work/datasets/marine_v5_final/weights/weights.vrt
+  val_sampler:
+    class_path: pcml.GridSampler
+    init_args:
+      chunk_size:
+      - 32.0
+      - 32.0
+      stride:
+      - 32.0
+      - 32.0
+      shuffle: false
+      num_samples: null
+      max_samples: null
+      export_windows: null
+      num_workers: 16
+      distance_weighting_shapes: null
+      distance_weight_offset: 5.0
+      weight_raster: /mnt/work/datasets/marine_v5_final/weights/val_labelled.vrt
+  test_sampler: null
+  predict_sampler:
+    class_path: pcml.GridSampler
+    init_args:
+      chunk_size:
+      - 32.0
+      - 32.0
+      stride:
+      - 16.0
+      - 16.0
+      shuffle: false
+      num_samples: null
+      max_samples: null
+      export_windows: null
+      num_workers: 16
+      distance_weighting_shapes: null
+      distance_weight_offset: 5.0
+      weight_raster: null
+  dataloader_kwargs:
+    batch_size: 4
+    num_workers: 8
+    pin_memory: true
+    persistent_workers: true
+    multiprocessing_context: spawn
+  collate_fn:
+    class_path: pcml.PointCloudRaggedCollate
+    init_args:
+      point_keys:
+      - points
+      - label_sem
+      sample_keys:
+      - center
+      - bounds
+      - index
+      - label_cls
+      instance_key: label_inst
+      instance_keys:
+      - inst_ratio
+      skip_empty: false
+optimizer:
+  class_path: torch.optim.AdamW
+  init_args:
+    lr: 0.001
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    weight_decay: 0.01
+    amsgrad: false
+    maximize: false
+    foreach: null
+    capturable: false
+    differentiable: false
+    fused: null
+lr_scheduler:
+  class_path: torch.optim.lr_scheduler.PolynomialLR
+  init_args:
+    total_iters: 100
+    power: 0.9
+    last_epoch: -1
+ckpt_path: null

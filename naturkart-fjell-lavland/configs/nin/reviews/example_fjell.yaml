@@ -1,0 +1,28 @@
+# Example deck review: the NiN polygons that lie inside the fjell example rasters.
+#
+#   naturkart nin review create configs/nin/reviews/example_fjell.yaml --source <harmonized dir> --reviews-dir <dir>
+#
+# Only positive labels with one registration go into a deck; polygons with a verdict in a review of --reviews-dir
+# are left out. data/nin/review_exports/ holds a made-up export of this deck for `naturkart nin review ingest`.
+name: example_fjell
+reviewer: Reviewer A
+title: Example review of the NiN polygons in the fjell example area
+purpose: Made-up review that shows the round trip (create, deck, returned CSV, ingest, combine). Not a real review.
+background: |
+  ## What these polygons are
+
+  Every NiN polygon in the fjell example area: fieldwork, desktop mapping and rule-based candidates. Choose the
+  hovedtype the polygon is; "other" names a hovedtype that has no button.
+# a discard that suggests a hovedtype relabels the polygon at combine instead of dropping it
+on_suggestion: relabel
+select:
+  # any of: datasets, batches, hovedtyper (lists, AND-ed), polygon_list (CSV with polygon_id [, list_order]),
+  # aoi (vector file, or a raster's footprint: polygons that lie within it), from_reviews ([{review, verdicts}])
+  aoi: data/fjell/inputs/rgb_1.tif
+# sample: {n: 500, seed: 1}
+deck:
+  rgb: data/fjell/inputs/rgb_1.tif
+  dtm: data/fjell/inputs/dtm.tif
+  chm: data/fjell/inputs/chm.tif
+  panel_px: 600
+  jpeg_quality: 80

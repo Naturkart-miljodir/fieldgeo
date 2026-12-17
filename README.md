@@ -19,6 +19,10 @@ For **marine areas** (Naturkart Marint), the models produce habitat maps based o
 - **Code delivery:** [GitHub Release v1.0.0](https://github.com/Naturkart-miljodir/nk-fieldgeo/releases/tag/v1.0.0)
 - **Report and Data delivery:** [Report and maps](https://dataleveranser.miljodirektoratet.no/nedlasting/c1a365bf-ddfd-49ed-af75-a6f9da8ad011/)
 
+#### v0.1.0 – 2025 delivery (temporary)
+
+- **Code delivery:** [tag v0.1.0](https://github.com/Naturkart-miljodir/nk-fieldgeo/tree/v0.1.0); the same code is now in `delivery-2025/`.
+
 ### Resulting Products
 
 _List the main resulting datasetts, applications, or other products resulting from this project._
@@ -29,12 +33,23 @@ _List the main resulting datasetts, applications, or other products resulting fr
 
 ### Repository Structure
 
-_Provide an overview of the repository structure here._
+The 2026 delivery is the two project folders in the root. Each is its own uv project with its own README, command-line
+tool, models and example data. The 2025 delivery is kept in `delivery-2025/`.
 
 ```text
-nk-template/
-├── src/
-├── LICENSE
+nk-fieldgeo/
+├── naturkart-fjell-lavland/   NiN main types for fjell and lavland (naturkart)
+├── naturkart-marint/          marine habitat maps from airborne green lidar and Sentinel-2,
+│                              helofytter and littoral basins (marinkart)
+├── delivery-2025/             the 2025 delivery, kept for reference, not maintained
+│   ├── alphaearth-downloader/
+│   ├── cdse-download/
+│   ├── clms-download/
+│   ├── fiftyone_tools/
+│   ├── GEOML/
+│   ├── mspc/
+│   ├── NIN/
+│   └── OBIA/
 └── README.md
 ```
 
@@ -89,11 +104,41 @@ _Document all prerequisites needed to run the analysis and reproduce the results
 
 ## Installation
 
-_Provide installation instructions here._
+Needs [uv](https://docs.astral.sh/uv/) and [Git LFS](https://git-lfs.com/). The rasters, point clouds and models are
+stored in Git LFS: 1.05 GB for naturkart-fjell-lavland and 0.81 GB for naturkart-marint (delivery-2025 has none).
+Clone without them, then fetch only the folder you need, from inside that folder:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Naturkart-miljodir/nk-fieldgeo.git
+cd nk-fieldgeo
+git lfs install
+
+# Naturkart Fjell and Lavland (command: naturkart)
+cd naturkart-fjell-lavland
+git lfs pull --include="naturkart-fjell-lavland/**"
+uv sync
+uv run naturkart --help
+
+# Naturkart Marint (command: marinkart)
+cd ../naturkart-marint
+git lfs pull --include="naturkart-marint/**"
+uv sync
+uv run marinkart --help
+```
+
+The `--include` path is always written from the repository root, wherever the command runs. A plain `git clone`
+(without `GIT_LFS_SKIP_SMUDGE=1`) downloads the large files of both folders. Each folder is its own uv project:
+run its commands from inside it. The pipeline and the example data are described in
+[naturkart-fjell-lavland/README.md](naturkart-fjell-lavland/README.md) and
+[naturkart-marint/README.md](naturkart-marint/README.md).
 
 ## Development Workflow
 
 _Provide instructions for the typical development workflow here (e.g. in which order to run scripts, how to test changes and how to make contributions)._
+
+For the 2026 delivery, see the READMEs of [naturkart-fjell-lavland](naturkart-fjell-lavland/README.md) and
+[naturkart-marint](naturkart-marint/README.md). The tools described below are the 2025 delivery, now in
+[delivery-2025/](delivery-2025/).
 
 ### Downloaders
 

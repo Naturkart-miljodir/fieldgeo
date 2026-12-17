@@ -1,0 +1,83 @@
+# Natur i verneområder (Miljødirektoratet), NiN 2.3, converted to NiN 3.0 on harmonization.
+#
+# Dummy data: registrations in the lavland box and nearest the fjell box, and the nearest one with Usikkerhet 1
+# (filtered out); it shows mosaics, one row per type with its coverage share (Andel). Mapper names replaced by
+# placeholders, free-text columns blanked.
+dataset_id: natur_i_vern
+description: Natur i verneomrader - basiskartlegging of protected areas published by Miljodirektoratet, mapped by many contractors under successive kartleggingsinstruks versions (see original_origin). Included whole; a FiftyOne-screened (non-expert) subset lives in naturkart_fgeo_screened.
+spatial_type: polygon
+nin_version: NiN2.3
+
+raw_dataset_paths:
+- path: data/nin/natur_i_vern/natur_i_verneomraader_fixgeom_20250928.gpkg
+  batch: natur_i_vern_20250928
+processed_save_path: outputs/nin/harmonized/natur_i_vern.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  Kartleggingsenhet5kid: registration_id
+  Andel: nin_coverage_pct
+  Kartlagtdato: survey_date
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - Oppdragstaker
+  - Kartleggingsinstruks
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - Områdemerknad
+  - Kartleggingsenhetmerknad
+  - Usikkerhetsbeskrivelse
+
+# Andel records tenths (0-10), not percent
+coverage_scale: 10
+
+# NiN 2.3 variabel recordings (source column -> recording format)
+nin23_variabel_columns:
+  ULKM: hovedtype_trinn
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - Kartleggingsenhetkode
+
+# Source uncertainty columns, captured verbatim into original_uncertainty
+uncertainty_columns:
+  - Usikkerhet
+
+# Quality filters (applied before column mapping, using source column names)
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN classification
+    condition: "Kartleggingsenhetkode.notna() and Kartleggingsenhetkode != ''"
+
+  - name: exclude_high_uncertainty
+    description: Remove high uncertainty records (keep only records with uncertainty != 1.0)
+    condition: "Usikkerhet != 1.0"
+
+  - name: remove_duplicates
+    description: Remove duplicate object IDs, keep first occurrence
+    method: drop_duplicates
+    subset: [registration_id]
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  code_preprocessing:
+    remove_prefix: "NA_"
+    convert_kle_format: true
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: keep_distinct
+    sort_by: ["nin_coverage_pct"]
+    ascending: false
+  fix_geometries: true
+  validate_nin_codes: true

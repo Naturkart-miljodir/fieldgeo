@@ -1,0 +1,870 @@
+[
+ {
+  "file": "data/nin/ano_250m2/naturovervaking_eksport_20250928.gpkg",
+  "source": "ANO, arealrepresentativ naturovervåking (Miljødirektoratet): naturovervaking_eksport_20250928.gpkg",
+  "layer": "ANO_SurveyPoint",
+  "rows": 18,
+  "source_rows": 20240,
+  "source_fids": [
+   366,
+   5949,
+   6311,
+   6312,
+   6313,
+   6314,
+   6319,
+   6320,
+   6321,
+   6704,
+   6731,
+   12837,
+   12839,
+   12840,
+   12841,
+   12842,
+   19645,
+   19647
+  ],
+  "how": "6 points of ANO flate ANO0101 nearest the fjell box (2.6 km) plus its I1-C-1 point, 5 points of ANO0553 nearest the lavland box (26 km), ANO1272_53 registered twice on one day (remove_reedited_registrations keeps the later edit), ANO0076_66 (2019 visit without a code, 2021 visit) and ANO1012_31 (two visits, two codes; keep_distinct keeps both)",
+  "anonymised": "creator: 7 distinct value(s) -> bruker_1, bruker_2, bruker_3, bruker_4, bruker_5, bruker_6, bruker_7; editor: 7 distinct value(s) -> bruker_1, bruker_2, bruker_3, bruker_4, bruker_5, bruker_6, bruker_7; kommentar_posisjon: emptied (2 non-empty); kommentar_ruteanalyse: emptied (4 non-empty); kommentar_fastmerker: emptied (3 non-empty); kommentar_naturtyperegistering: emptied (9 non-empty); kommentar_250m2_flate: emptied (2 non-empty); utilgjengelig_begrunnelse: emptied (2 non-empty)",
+  "note": "only layer ANO_SurveyPoint, the one the harmonization reads; ANO_Flate, ANO_Art, ANO_FremmedArt, ANO_Problemart and ANO_Treslag are left out"
+ },
+ {
+  "file": "data/nin/fgeo_fkb_to_nin_hovedtype/F_merged.gpkg",
+  "source": "FKB polygons (Kartverket) translated to NiN hovedtyper by Field Geospatial",
+  "layer": "F_merged",
+  "rows": 3,
+  "source_rows": 3271,
+  "source_fids": [
+   49,
+   1671,
+   3185
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the 2 polygons nearest the lavland box and the 1 nearest the fjell box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/fgeo_fkb_to_nin_hovedtype/TB01_merged.gpkg",
+  "source": "FKB polygons (Kartverket) translated to NiN hovedtyper by Field Geospatial",
+  "layer": "TB01_merged",
+  "rows": 2,
+  "source_rows": 4302,
+  "source_fids": [
+   41,
+   3133
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the 2 polygons nearest the lavland box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/fgeo_fkb_to_nin_hovedtype/TM01_merged.gpkg",
+  "source": "FKB polygons (Kartverket) translated to NiN hovedtyper by Field Geospatial",
+  "layer": "TM01_merged",
+  "rows": 2,
+  "source_rows": 6347,
+  "source_fids": [
+   2507,
+   3451
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the 2 polygons nearest the lavland box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/fgeo_fkb_to_nin_hovedtype/TM03_merged.gpkg",
+  "source": "FKB polygons (Kartverket) translated to NiN hovedtyper by Field Geospatial",
+  "layer": "TM03_merged",
+  "rows": 2,
+  "source_rows": 2164,
+  "source_fids": [
+   1439,
+   1440
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the 2 polygons nearest the lavland box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/fgeo_fkb_to_nin_hovedtype/TN03_merged.gpkg",
+  "source": "FKB polygons (Kartverket) translated to NiN hovedtyper by Field Geospatial",
+  "layer": "TN03_merged",
+  "rows": 2,
+  "source_rows": 2877,
+  "source_fids": [
+   1803,
+   2438
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the 2 polygons nearest the lavland box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/fgeo_fkb_to_nin_hovedtype/TO01_merged.gpkg",
+  "source": "FKB polygons (Kartverket) translated to NiN hovedtyper by Field Geospatial",
+  "layer": "TO01_merged",
+  "rows": 2,
+  "source_rows": 1531,
+  "source_fids": [
+   162,
+   192
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the 2 polygons nearest the lavland box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/fgeo_fkb_to_nin_hovedtype/VA01_merged.gpkg",
+  "source": "FKB polygons (Kartverket) translated to NiN hovedtyper by Field Geospatial",
+  "layer": "VA01_merged",
+  "rows": 2,
+  "source_rows": 3124,
+  "source_fids": [
+   420,
+   448
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the 2 polygons nearest the lavland box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/md_naturtyper/md_naturtyper_fixgeom_20250930.gpkg",
+  "source": "Naturtyper på land (Miljødirektoratet): md_naturtyper_fixgeom_20250930.gpkg",
+  "layer": "md_nin_naturtyper_fixgeom_20250930",
+  "rows": 11,
+  "source_rows": 172144,
+  "source_fids": [
+   25554,
+   39815,
+   40226,
+   137388,
+   141426,
+   141427,
+   141428,
+   141429,
+   141431,
+   141432,
+   144923
+  ],
+  "how": "7 polygons in the lavland box, the nearest with nøyaktighetsklasse 'Mindre god (>50m)' (5.5 km) and with a non-C-scale code (3.4 km), 2 nearest the fjell box (20 km): NINFP2410154524 two codes in one cell (explode_multi_codes); NINFP1910017425 usikkerhet Ja (exclude_high_uncertainty); NINFP1910017435 NA_T40-C-1; NINFP1910017426 LKMSP_a in ninBeskrivelsesvariable (lkm_basistrinn); NINFP1910017429 NA_T21-C-2,NA_T21-C-1; NINFP1910017433 NA_T4-C-3; NINFP1910017430 NA_T4-C-2; NINFP1910026079 Mindre god (>50m) (exclude_low_delineation_quality); NINFP1910044992 NA_T35-E-1, not C scale (include_kartleggingsenhet_pattern); NINFP2310128076 nearest the fjell box (20 km); NINFP2310126948 nearest the fjell box, two codes",
+  "anonymised": "kartlegger: 6 distinct value(s) -> kartlegger_1, kartlegger_2, kartlegger_3, kartlegger_4, kartlegger_5, kartlegger_6; naturmangfoldBeskrivelse: emptied (11 non-empty); tilstandBeskrivelse: emptied (11 non-empty)"
+ },
+ {
+  "file": "data/nin/natur_i_vern/natur_i_verneomraader_fixgeom_20250928.gpkg",
+  "source": "Natur i verneområder (Miljødirektoratet): natur_i_verneomraader_fixgeom_20250928.gpkg",
+  "layer": "natur_i_vern_fixgeom",
+  "rows": 13,
+  "source_rows": 181327,
+  "source_fids": [
+   87790,
+   117981,
+   118053,
+   118082,
+   118242,
+   156037,
+   156041,
+   156096,
+   156168,
+   156181,
+   156184,
+   156285,
+   156293
+  ],
+  "how": "8 registrations in the lavland box, the nearest with Usikkerhet 1, 4 nearest the fjell box: NIN5017767-01 mosaic NA_T4-C-6, Andel 7; NIN5017767-02 mosaic NA_T4-C-9, Andel 3; NIN5028241-01 mosaic hovedtype NA_T43, Andel 6; NIN5028241-02 mosaic hovedtype NA_T39, Andel 4; NIN5016006-01 NA_T4-C-4 with ULKM; NIN5016010-01 hovedtype NA_T38; NIN5016071-01 NA_L; NIN5016008-01 NA_V8-C-2; NIN5K2310158987-NT1 Usikkerhet 1 (exclude_high_uncertainty), nearest the lavland box (6 km); NIN5K2410213083-NT1 mosaic of 3 nearest the fjell box (17 km); NIN5K2410213083-NT2 mosaic of 3 nearest the fjell box; NIN5K2410213083-NT3 mosaic of 3 nearest the fjell box; NIN5K2410213081-NT1 NA_V1-C-1 near the fjell box",
+  "anonymised": "Kartlegger: 4 distinct value(s) -> kartlegger_1, kartlegger_2, kartlegger_3, kartlegger_4; Områdemerknad: emptied (1 non-empty); Usikkerhetsbeskrivelse: emptied (1 non-empty); Prosjektbeskrivelse: emptied (13 non-empty)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/TC03_merged.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "TC03_merged",
+  "rows": 1,
+  "source_rows": 300,
+  "source_fids": [
+   51
+  ],
+  "how": "made-up rectangles in the example boxes (lavland; the F row nearest the fjell box in the fjell box), centred where the example prediction has the row's class; they replace the rows first cut from the source (the polygon nearest the lavland box)",
+  "anonymised": "geometry made up; FKB attributes emptied, LOKALID replaced by a placeholder; nin_kode, source_dataset and geom_id kept"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/TM02_merged.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "TM02_merged",
+  "rows": 1,
+  "source_rows": 135,
+  "source_fids": [
+   118
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/nin-hovedtyper-manually-collected_25833_202606.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "nin-hovedtyper-manually-collected_25833_202606",
+  "rows": 2,
+  "source_rows": 2030,
+  "source_fids": [
+   212,
+   825
+  ],
+  "how": "nearest the lavland box: one polygon of a class in review_exempt_hovedtyper (kept at combine) and one of another class (awaits review: left out at combine without verdicts)",
+  "anonymised": "kartlegger: 1 distinct value(s) -> kartlegger_1"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/nin_forest_curated_merged_20260618.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "nin_forest_curated_merged_20260618",
+  "rows": 1,
+  "source_rows": 22355,
+  "source_fids": [
+   7747
+  ],
+  "how": "the polygon nearest the lavland box",
+  "anonymised": "kartlegger: 1 distinct value(s) -> kartlegger_2"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_forest_20260926.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "fgeo_rule_based_forest_20260926",
+  "rows": 2,
+  "source_rows": 190994,
+  "source_fids": [
+   39859,
+   51627
+  ],
+  "how": "nearest the lavland box: one candidate with a single code, one with a one-of-these code (NA-TM05|NA-VI01)",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_l2_20261009.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "candidates",
+  "rows": 1,
+  "source_rows": 968,
+  "source_fids": [
+   110
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l1_20261020.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "candidates",
+  "rows": 1,
+  "source_rows": 800,
+  "source_fids": [
+   561
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l2_20261020.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "candidates",
+  "rows": 1,
+  "source_rows": 359,
+  "source_fids": [
+   193
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l2b_20261021.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "candidates",
+  "rows": 1,
+  "source_rows": 800,
+  "source_fids": [
+   533
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_sv_l2ma_20261023.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "candidates",
+  "rows": 1,
+  "source_rows": 600,
+  "source_fids": [
+   328
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_snowbed_readmit_20261027.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "candidates",
+  "rows": 1,
+  "source_rows": 67,
+  "source_fids": [
+   57
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_flommark_20261014.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "fgeo_rule_based_flommark_20261014",
+  "rows": 1,
+  "source_rows": 8815,
+  "source_fids": [
+   1709
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_skredmark_v2_screened_20261022.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "skredmark",
+  "rows": 1,
+  "source_rows": 398,
+  "source_fids": [
+   246
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/KI-dey.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "kidey",
+  "rows": 1,
+  "source_rows": 99,
+  "source_fids": [
+   91
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/fgeo_rule_based_kilde_20261015.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "kilde",
+  "rows": 2,
+  "source_rows": 749,
+  "source_fids": [
+   97,
+   559
+  ],
+  "how": "nearest the fjell box: one 'rule' candidate and one 'circle_seed' candidate",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/forest_at_forestline_sallir_20260922.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "forest",
+  "rows": 2,
+  "source_rows": 3630,
+  "source_fids": [
+   1292,
+   1296
+  ],
+  "how": "nearest the fjell box: one kept polygon (nin_kode set) and one discarded (no nin_kode, dropped by remove_no_nin_code)",
+  "anonymised": "expert_verdict: emptied (2 non-empty)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/nakent_berg_ncp_manual_v2.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "nakent_berg_ncp_manual_v2",
+  "rows": 1,
+  "source_rows": 326,
+  "source_fids": [
+   212
+  ],
+  "how": "the polygon nearest the lavland box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/løsmasse_strand_ncp_manual.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "løsmasse_strand_ncp_manual",
+  "rows": 1,
+  "source_rows": 93,
+  "source_fids": [
+   62
+  ],
+  "how": "the polygon nearest the lavland box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_desktop/nakne_losmasser_ncp_manual.gpkg",
+  "source": "desktop and rule-based labels by Field Geospatial",
+  "layer": "nakne_losmasser_ncp_manual",
+  "rows": 1,
+  "source_rows": 71,
+  "source_fids": [
+   39
+  ],
+  "how": "the polygon nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_ice/2D_20250411_ice_labels_selection_cleaned.gpkg",
+  "source": "snow and ice polygons digitized by Field Geospatial",
+  "layer": "2D_20250411_ice_labels_selection_cleaned",
+  "rows": 5,
+  "source_rows": 116,
+  "source_fids": [
+   72,
+   76,
+   77,
+   78,
+   79
+  ],
+  "how": "the 5 polygons nearest the fjell box",
+  "anonymised": "kartlegger: 1 distinct value(s) -> kartlegger_1"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_screened/nin-hovedtyper-filtered-coarse-clipped-to-land-mask_25833_202606.gpkg",
+  "source": "published naturtype polygons kept by a FiftyOne screening (Field Geospatial)",
+  "layer": "output",
+  "rows": 5,
+  "source_rows": 2445,
+  "source_fids": [
+   774,
+   1436,
+   1505,
+   1993,
+   2046
+  ],
+  "how": "the 4 polygons nearest the lavland box and the nearest NA-TC01 (review_exempt_hovedtyper: kept at combine; the others await review)",
+  "anonymised": "kartlegger: 1 distinct value(s) -> kartlegger_1"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_water/2D_20250624_water_labels_selection_cleaned.gpkg",
+  "source": "water polygons digitized by Field Geospatial",
+  "layer": "2D_20250624_water_labels_selection_cleaned",
+  "rows": 4,
+  "source_rows": 456,
+  "source_fids": [
+   304,
+   305,
+   412,
+   413
+  ],
+  "how": "the 4 polygons nearest the fjell box",
+  "anonymised": "kartlegger: 1 distinct value(s) -> kartlegger_1"
+ },
+ {
+  "file": "data/nin/naturkart_fgeo_water/water_training_polygons_clean.gpkg",
+  "source": "water polygons digitized by Field Geospatial",
+  "layer": "water_training_polygons",
+  "rows": 4,
+  "source_rows": 956,
+  "source_fids": [
+   501,
+   508,
+   518,
+   519
+  ],
+  "how": "the 4 ocean chips nearest the lavland box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_desktop/2D_20260608_sallir_labels_cleaned.gpkg",
+  "source": "naturkart fjell desktop mapping by Sallir",
+  "layer": "2D_20260608_sallir_labels_cleaned",
+  "rows": 9,
+  "source_rows": 9310,
+  "source_fids": [
+   4456,
+   4462,
+   4463,
+   4467,
+   5218,
+   6088,
+   6725,
+   6726,
+   7344
+  ],
+  "how": "the 6 polygons nearest the fjell box (2 inside it; KLE codes and codes like VC04-X-02), the 2 nearest with registered variabel trinn (uf/ki/sv) and the nearest with code TX01/TX03 (not a NiN 3 hovedtype: dropped by validation)",
+  "anonymised": "kartlegger: 1 distinct value(s) -> kartlegger_1"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_falk/2D_202XXXX_FALK_labels_cleaned.gpkg",
+  "source": "FALK pilot of the naturkart fjell desktop mapping by Sallir",
+  "layer": "2D_202XXXX_FALK_labels_cleaned",
+  "rows": 5,
+  "source_rows": 1787,
+  "source_fids": [
+   1210,
+   1211,
+   1212,
+   1220,
+   1431
+  ],
+  "how": "the 4 polygons nearest the fjell box (178 km; EPSG:32633, reprojected at harmonization) and the nearest water polygon (code F, alias of NA-F)",
+  "anonymised": "kommentar: emptied (5 non-empty)"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fieldwork/fieldwork_data_20250919.gpkg",
+  "source": "naturkart fjell fieldwork (Sallir, MFU and Biota)",
+  "layer": "fieldwork_data_20250919_formatted",
+  "rows": 13,
+  "source_rows": 23370,
+  "source_fids": [
+   11868,
+   11882,
+   13336,
+   13387,
+   13412,
+   13427,
+   13464,
+   13491,
+   13501,
+   13537,
+   13564,
+   14803,
+   15403
+  ],
+  "how": "one polygon per hovedtype in the fjell box (IA01 registered as subtype I-M005), one with usikkerhet 1, ids 11867 and 11881 (the config's dato corrections) and the water polygon (F) nearest the box",
+  "anonymised": "kartlegger: 3 distinct value(s) -> kartlegger_1, kartlegger_2, kartlegger_3; kommentar: emptied (1 non-empty)"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fieldwork/fieldwork_data_20261028.gpkg",
+  "source": "naturkart fjell fieldwork (Sallir, MFU and Biota)",
+  "layer": "feltdata_2026",
+  "rows": 14,
+  "source_rows": 26003,
+  "source_fids": [
+   6854,
+   17797,
+   17858,
+   17918,
+   17921,
+   19755,
+   20421,
+   20439,
+   21868,
+   23163,
+   23166,
+   23167,
+   24230,
+   24231
+  ],
+  "how": "the rows the config's corrections name (segment_id 35922, 36005, 36075, 32066, 32176) and, nearest the fjell box (73 km), one row per subtype_kode correction, one Forkastet segment (dropped), one without Dato (survey_date falls back to the batch date) and two with Usikker Hovedtype",
+  "anonymised": "Kartlegger: 4 distinct value(s) -> kartlegger_4, kartlegger_5, kartlegger_6, kartlegger_7; Usikkerhetsbeskrivelse HT: emptied (1 non-empty)"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/aktiv_skredmark_reviewer1_20260309.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "predictions_aktiv_skredmark_reviewer1_09-03",
+  "rows": 3,
+  "source_rows": 3000,
+  "source_fids": [
+   528,
+   743,
+   2099
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box, one unreviewed (no tag) and one accepted ('yes'); both are dropped",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/apen_jordvannsmyr_reviewer2_20260306.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "jordvannsmyr_reviewer2",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   51
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box (fid 51), also rejected in rasmark_reviewer2_20260506 (identical geometry)",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/arktisk_alpin_grasmark_reviewer3_20260218.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "arktisk_alpin_grasmark_reviewer3",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   823
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/arktisk_alpin_grasmark_reviewer2_20260504.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "arktisk_alpin_grasmark_reviewer2",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   491
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/arktisk_alpin_hei_leside_reviewer3_20260218.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "arktisk_alpin_hei_leside_reviewer3",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   719
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/grunnkilder_reviewer4_20260608.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "reviewer4_kilder",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   744
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/is_og_snosystemer_reviewer3_20260218.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "is_og_snosystemer_reviewer3_quick",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   2563
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/nakent_berg_reviewer3_20260218.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "nakent_berg_reviewer3",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   666
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/nakent_berg_reviewer2_20260505.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "nakent_berg_reviewer2",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   146
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/oppfrysningsmark_reviewer5_20260219.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "oppfrysningsmark_reviewer5_19022026",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   1080
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/oppfrysningsmark_reviewer2_20260504.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "oppfrysningsmark_reviewer2",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   827
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/rabbe_reviewer3_20260226.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "rabbe_reviewer3_20260226",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   535
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/rasmark_reviewer2_20260506.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "rasmark_reviewer2",
+  "rows": 2,
+  "source_rows": 3000,
+  "source_fids": [
+   51,
+   134
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box, and fid 51, also rejected in apen_jordvannsmyr_reviewer2_20260306 (identical geometry)",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/snoleie_reviewer3_20260220.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "snoleie_reviewer3_20260220",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   859
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_fjell_fiftyone_negatives/vat_kildesnoleie_reviewer2_20260414.gpkg",
+  "source": "expert-rejected model predictions from FiftyOne reviews (naturkart fjell)",
+  "layer": "vat_kildesnoleie_1-150_reviewer2",
+  "rows": 1,
+  "source_rows": 3000,
+  "source_fids": [
+   102
+  ],
+  "how": "the rejected ('no' tag) prediction nearest the fjell box",
+  "anonymised": "nothing (no person names or free text)",
+  "note": "reviewer first name in the file and layer name replaced by a placeholder"
+ },
+ {
+  "file": "data/nin/naturkart_lavland_desktop/aapen_grunnlendt_mark.gpkg",
+  "source": "naturkart lavland desktop examples by Sallir",
+  "layer": "aapen_grunnlendt_mark",
+  "rows": 3,
+  "source_rows": 116,
+  "source_fids": [
+   18,
+   19,
+   27
+  ],
+  "how": "the 3 polygons nearest the lavland box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_lavland_desktop/kystlynghei.gpkg",
+  "source": "naturkart lavland desktop examples by Sallir",
+  "layer": "kystlynghei",
+  "rows": 3,
+  "source_rows": 105,
+  "source_fids": [
+   95,
+   96,
+   98
+  ],
+  "how": "the 3 polygons nearest the lavland box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_lavland_fieldwork/referansedata_lavland_naturkart_kvalitetssikret_20260120.gpkg",
+  "source": "naturkart lavland fieldwork reference data",
+  "layer": "referansedata_lavland_naturkart_kvalitetssikret_20260120",
+  "rows": 11,
+  "source_rows": 36632,
+  "source_fids": [
+   3297,
+   3364,
+   3423,
+   3596,
+   3650,
+   3714,
+   3740,
+   3818,
+   3861,
+   4204,
+   4213
+  ],
+  "how": "in the lavland box: one segment per kartleggingsenhet20k of the 7 most common, one hovedtype without KLE (grunn_mangler_ke set), one discarded segment (status 3, no hovedtype: dropped) and segment moss_03982, delivered as two polygons",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_lavland_fieldwork/referansedata_lavland_2026_10_A.gpkg",
+  "source": "naturkart lavland fieldwork reference data",
+  "layer": "referansedata_lavland_2026_10_A",
+  "rows": 3,
+  "source_rows": 40958,
+  "source_fids": [
+   24921,
+   25450,
+   26402
+  ],
+  "how": "the 3 segments nearest the lavland box",
+  "anonymised": "kartlagt_av: 1 distinct value(s) -> 1; notat: emptied (1 non-empty)"
+ },
+ {
+  "file": "data/nin/naturkart_lavland_fieldwork/referansedata_lavland_2026_10_B.gpkg",
+  "source": "naturkart lavland fieldwork reference data",
+  "layer": "referansedata_lavland_2026_10_B",
+  "rows": 3,
+  "source_rows": 20786,
+  "source_fids": [
+   12958,
+   12959,
+   12961
+  ],
+  "how": "the 3 segments nearest the lavland box",
+  "anonymised": "kartlagt_av: 1 distinct value(s) -> 2; grunn_usikkerhet_tekst: emptied (1 non-empty)"
+ },
+ {
+  "file": "data/nin/naturkart_marint_niva/helofytt-digitized-from-aerial-photographies_NIVA_202606.gpkg",
+  "source": "helofytt sumps digitized by NIVA from aerial photos",
+  "layer": "helofytter-manually-collected_NIVA_25833",
+  "rows": 5,
+  "source_rows": 255,
+  "source_fids": [
+   76,
+   77,
+   78,
+   79,
+   80
+  ],
+  "how": "the 5 polygons nearest the lavland box",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/naturkart_novelty_sam3/sam3_candidate_polygons_polynovelty_202610.gpkg",
+  "source": "novelty candidates outlined by SAM 3 (Field Geospatial)",
+  "layer": "polygons",
+  "rows": 6,
+  "source_rows": 14241,
+  "source_fids": [
+   615,
+   6880,
+   7751,
+   8526,
+   9025,
+   11768
+  ],
+  "how": "nearest each box: two SAM polygons and one fallback patch (status fallback)",
+  "anonymised": "nothing (no person names or free text)"
+ },
+ {
+  "file": "data/nin/reviews/",
+  "source": "made up",
+  "how": "two reviews in the production format: example_review_202612 (keep, discard, unsure, two relabels) and example_review_unsure_202612 (settles its unsure verdicts); verdicts by polygon_id of the dummy polygons",
+  "anonymised": "reviewers are placeholders"
+ },
+ {
+  "file": "data/nin/review_exports/",
+  "source": "made up",
+  "how": "the verdict CSVs the decks of configs/nin/reviews/example_fjell.yaml (keep, discard, discard with a suggested hovedtype and unsure verdicts) and example_fjell_snowbed.yaml (answers about the snøleie level, LM-SV) export, by polygon_id of the dummy polygons",
+  "anonymised": "reviewer is a placeholder"
+ }
+]

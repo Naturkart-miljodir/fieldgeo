@@ -1,0 +1,44 @@
+# Naturkart lavland desktop examples by Sallir, geometry only, one file per class.
+#
+# Dummy data: the 3 polygons per file nearest the lavland box; the batch descriptions describe the production files.
+dataset_id: naturkart_lavland_desktop
+description: Desktop (2D) hovedtype examples for the naturkart lavland project, hand-drawn by Sallir on aerial imagery. Delivered as geometry-only files (one per class, no attributes; the class comes from the per-batch nin_code constant). Expert-drawn, so trusted.
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/naturkart_lavland_desktop/aapen_grunnlendt_mark.gpkg
+  batch: sallir_desktop_ta02_202610
+  survey_date: 2026-10-14
+  nin_code: NA-TA02
+  derived_from: manual digitization;md_naturtyper;natur_i_vern
+  description: NA-TA02 Aapen grunnlendt mark examples across lavland Norway. None copies an md_naturtyper / natur_i_vern geometry; some lie on same-type polygons of those maps.
+- path: data/nin/naturkart_lavland_desktop/kystlynghei.gpkg
+  batch: sallir_desktop_tk03_202610
+  survey_date: 2026-10-14
+  nin_code: NA-TK03
+  derived_from: manual digitization;md_naturtyper;natur_i_vern
+  description: NA-TK03 Kystlynghei examples on the west coast. None copies an md_naturtyper / natur_i_vern geometry; some lie on same-type md_naturtyper polygons.
+processed_save_path: outputs/nin/harmonized/naturkart_lavland_desktop.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - batch_nin_code
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code (the batch constant)
+    condition: "batch_nin_code.notna()"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

@@ -1,0 +1,28 @@
+<VRTDataset rasterXSize="3012" rasterYSize="3012">
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["ETRS89 / UTM zone 33N",GEOGCS["ETRS89",DATUM["European_Terrestrial_Reference_System_1989",SPHEROID["GRS 1980",6378137,298.257222101,AUTHORITY["EPSG","7019"]],AUTHORITY["EPSG","6258"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4258"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",15],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","25833"]]</SRS>
+  <GeoTransform>510494.0, 1.0, 0.0, 7384006.0, 0.0, -1.0</GeoTransform>
+  <Metadata>
+    <MDI key="DESCRIPTION">height_above_treeline.tif (m above the treeline surface) inside bioclimatic section b (RM-SE_b Klart oseanisk seksjon, bioklim_seksjoner.vrt == 2); -32768 elsewhere</MDI>
+    <MDI key="USE">configs/postprocess/fjell.yaml: NA-TE05+NA-VE01 refused where &lt; 400</MDI>
+  </Metadata>
+  <VRTRasterBand dataType="Int16" band="1">
+    <Description>m above the treeline surface v14, section b only</Description>
+    <NoDataValue>-32768</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">height_above_treeline.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="3012" ySize="3012" />
+      <DstRect xOff="0" yOff="0" xSize="3012" ySize="3012" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">bioklim_seksjoner.vrt</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="194" yOff="194" xSize="3012" ySize="3012" />
+      <DstRect xOff="0" yOff="0" xSize="3012" ySize="3012" />
+      <NODATA>2</NODATA>
+      <ScaleOffset>-32768</ScaleOffset>
+      <ScaleRatio>0</ScaleRatio>
+    </ComplexSource>
+  </VRTRasterBand>
+</VRTDataset>

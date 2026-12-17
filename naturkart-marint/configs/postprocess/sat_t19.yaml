@@ -1,0 +1,33 @@
+# marinkart polygons options of the delivered satellite habitat map (scenario T19), used by `marinkart sat postprocess`
+# on its habitat_raw.tif (the marint classes). Options on the command line override these; `marinkart polygons run
+# --help` describes each one.
+#
+#   marinkart polygons run --config configs/postprocess/sat_t19.yaml --raster habitat_raw.tif \
+#     --aoi SEA.gpkg --tiles TILES.gpkg --tile-id-column ID --output-dir WORK_DIR --output OUT.gpkg
+#
+# The delivery ran it twice: "nogrid" (one processing tile per 50 km cell, as the examples: the box cut at the cell
+# lines) and "grid" (SSB 5 km processing tiles, `tiles`, cut on the SSB 1 km grid: `delivery-tiles`,
+# `delivery-id-column: objid`). Both burned FKB floating docks (Flytebrygge) in as ANTHRO (`burn-layer`,
+# `burn-where: "role = 'burn'"`; `sat postprocess --burn-layer`). FKB is not part of this repository, so the examples
+# have no burn layer and map no ANTHRO.
+class-system: marint
+# no raster smoothing or despeckle at 10 m: both would remove small eelgrass first
+sigma: 0
+despeckle: 0
+# minimum mapping unit 1,000 m2; eelgrass (3 ANGIO) and bare rock (0 ROCK) 500 m2
+min-area: 1000
+min-area-class: {3: 500, 0: 500}
+# outlines: coverage simplify 5 m (the 10 m staircase), Taubin x8, final simplify 2 m, coordinates on 1 cm
+tolerance: 5
+smooth-iterations: 8
+final-tolerance: 2
+precision: 0.01
+# p_<class>: mean probability of every class over the polygon
+polygon-stats: true
+extra-attr:
+  opphav: marint
+  opphav_id: "NKM-{fid:010d}"
+rename:
+  class_name: klasse
+  class_description: beskrivelse
+  source: kilde

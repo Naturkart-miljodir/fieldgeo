@@ -1,0 +1,4 @@
+# Input rasters of models/sat/subveg_ensemble, relative to this file (the first sets the output CRS).
+s2: s2.tif
+ae: ae.tif
+bathy: bathy.tif

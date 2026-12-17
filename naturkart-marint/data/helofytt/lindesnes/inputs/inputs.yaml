@@ -1,0 +1,4 @@
+# Input rasters of models/helofytt/v2, relative to this file (the first sets the output CRS).
+rgb: rgb.tif
+dtm: dtm.tif
+chm: chm.tif

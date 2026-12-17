@@ -1,0 +1,71 @@
+# ANO (arealrepresentativ naturovervåking) points, NiN 2.3, converted to NiN 3.0 and drawn as 250 m2 circles on
+# harmonization.
+#
+# Dummy data (layer ANO_SurveyPoint only): the ANO flate nearest each box, a point registered twice on one day (the
+# later edit wins) and two points visited twice. User names replaced by placeholders, free-text columns blanked;
+# data/nin/SOURCES.json lists the rows.
+dataset_id: ano_250m2
+description: Arealrepresentativ naturovervaking - nationwide field-surveyed monitoring points published by Miljodirektoratet. Uses the 250m2 kartleggingsenhet registration and its per-point coverage; the 1m2 registration in the same source is not read here.
+spatial_type: point
+nin_version: NiN2.3
+
+raw_dataset_paths:
+- path: data/nin/ano_250m2/naturovervaking_eksport_20250928.gpkg
+  batch: ano_20250928
+processed_save_path: outputs/nin/harmonized/ano_250m2.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  ano_punkt_id: registration_id
+  andel_kartleggingsenhet_250m2: nin_coverage_pct
+  registeringsdato: survey_date
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - kartleggingsenhet_250m2
+
+# Source uncertainty columns, captured verbatim into original_uncertainty
+uncertainty_columns:
+  - noeyaktighet
+
+# Source provenance columns, captured verbatim into original_origin
+origin_columns:
+  - firma
+  - instruks
+
+# Source free-text columns, captured verbatim into original_comment
+comment_columns:
+  - kommentar_naturtyperegistering
+  - kommentar_250m2_flate
+  - kommentar_ruteanalyse
+
+# Quality filters (applied before column mapping, using source column names)
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN classification
+    condition: "kartleggingsenhet_250m2.notna() and kartleggingsenhet_250m2 != ''"
+
+  - name: remove_reedited_registrations
+    description: Collapse same-day re-edits of one point to its final edit, keeping repeat visits
+    method: drop_duplicates
+    subset: [registration_id, survey_date]
+    keep_latest_by: editdate
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+
+# Accepted extra codes beyond the target hierarchy level (e.g., hovedtypegruppe)
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: keep_distinct
+    sort_by: [survey_date]
+    ascending: false
+  fix_geometries: true
+  validate_nin_codes: true

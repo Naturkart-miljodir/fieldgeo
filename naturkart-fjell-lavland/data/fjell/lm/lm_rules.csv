@@ -1,0 +1,496 @@
+matrix,hovedtype,zone,variabel,level,allowed,basis,n_labels
+hovedtype_zone,NA-TA01,MB+,,,1,sheet X,533
+hovedtype_zone,NA-TA01,NB,,,1,sheet X,168
+hovedtype_zone,NA-TA01,LA,,,1,sheet X,1211
+hovedtype_zone,NA-TA01,MA,,,1,sheet X,190
+hovedtype_zone,NA-TA01,HA,,,1,sheet X,16
+hovedtype_zone,NA-TA02,MB+,,,1,sheet X,9
+hovedtype_zone,NA-TA02,NB,,,1,sheet X,3
+hovedtype_zone,NA-TA02,LA,,,0,sheet -,0
+hovedtype_zone,NA-TA02,MA,,,0,sheet -,0
+hovedtype_zone,NA-TA02,HA,,,0,sheet -,0
+hovedtype_zone,NA-TA03,MB+,,,0,sheet -,2216
+hovedtype_zone,NA-TA03,NB,,,1,sheet X*,2589
+hovedtype_zone,NA-TA03,LA,,,1,sheet X,14563
+hovedtype_zone,NA-TA03,MA,,,1,sheet X*,744
+hovedtype_zone,NA-TA03,HA,,,0,sheet -,0
+hovedtype_zone,NA-TA04,MB+,,,0,sheet -,0
+hovedtype_zone,NA-TA04,NB,,,0,sheet -,0
+hovedtype_zone,NA-TA04,LA,,,,sheet X* / conflict C1,1803
+hovedtype_zone,NA-TA04,MA,,,1,sheet X,2467
+hovedtype_zone,NA-TA04,HA,,,,sheet X* / conflict C2,10
+hovedtype_zone,NA-TB01,MB+,,,1,sheet X,654
+hovedtype_zone,NA-TB01,NB,,,1,sheet X,2019
+hovedtype_zone,NA-TB01,LA,,,1,sheet X*,5
+hovedtype_zone,NA-TB01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TB01,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC01,MB+,,,1,sheet X,1079
+hovedtype_zone,NA-TC01,NB,,,1,sheet X,92
+hovedtype_zone,NA-TC01,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TC01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TC01,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC02,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TC02,NB,,,1,sheet X,0
+hovedtype_zone,NA-TC02,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TC02,MA,,,0,sheet -,0
+hovedtype_zone,NA-TC02,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC03,MB+,,,1,sheet X,1390
+hovedtype_zone,NA-TC03,NB,,,1,sheet X,122
+hovedtype_zone,NA-TC03,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TC03,MA,,,0,sheet -,0
+hovedtype_zone,NA-TC03,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC04,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TC04,NB,,,1,sheet X,0
+hovedtype_zone,NA-TC04,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TC04,MA,,,0,sheet -,0
+hovedtype_zone,NA-TC04,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC05,MB+,,,1,sheet X,924
+hovedtype_zone,NA-TC05,NB,,,1,sheet X,10
+hovedtype_zone,NA-TC05,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TC05,MA,,,0,sheet -,0
+hovedtype_zone,NA-TC05,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC06,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TC06,NB,,,1,sheet X,0
+hovedtype_zone,NA-TC06,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TC06,MA,,,0,sheet -,0
+hovedtype_zone,NA-TC06,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC07,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TC07,NB,,,1,sheet X,0
+hovedtype_zone,NA-TC07,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TC07,MA,,,0,sheet -,0
+hovedtype_zone,NA-TC07,HA,,,0,sheet -,0
+hovedtype_zone,NA-TC08,MB+,,,0,sheet -,19
+hovedtype_zone,NA-TC08,NB,,,1,sheet X*,206
+hovedtype_zone,NA-TC08,LA,,,1,sheet X,7712
+hovedtype_zone,NA-TC08,MA,,,1,sheet X,1652
+hovedtype_zone,NA-TC08,HA,,,1,sheet X*,0
+hovedtype_zone,NA-TD01,MB+,,,1,sheet X,39
+hovedtype_zone,NA-TD01,NB,,,1,sheet X,44
+hovedtype_zone,NA-TD01,LA,,,1,sheet X,666
+hovedtype_zone,NA-TD01,MA,,,1,sheet X*,83
+hovedtype_zone,NA-TD01,HA,,,0,sheet -,1
+hovedtype_zone,NA-TD03,MB+,,,1,sheet X,187
+hovedtype_zone,NA-TD03,NB,,,1,sheet X,46
+hovedtype_zone,NA-TD03,LA,,,1,sheet X*,198
+hovedtype_zone,NA-TD03,MA,,,0,sheet -,46
+hovedtype_zone,NA-TD03,HA,,,0,sheet -,0
+hovedtype_zone,NA-TD04,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TD04,NB,,,1,sheet X,0
+hovedtype_zone,NA-TD04,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TD04,MA,,,0,sheet -,0
+hovedtype_zone,NA-TD04,HA,,,0,sheet -,0
+hovedtype_zone,NA-TD06,MB+,,,0,sheet -,23
+hovedtype_zone,NA-TD06,NB,,,1,sheet X*,136
+hovedtype_zone,NA-TD06,LA,,,1,sheet X,1697
+hovedtype_zone,NA-TD06,MA,,,1,sheet X,458
+hovedtype_zone,NA-TD06,HA,,,,sheet X* / conflict C5,0
+hovedtype_zone,NA-TE01,MB+,,,1,sheet X,4
+hovedtype_zone,NA-TE01,NB,,,1,sheet X,3
+hovedtype_zone,NA-TE01,LA,,,1,sheet X*,2
+hovedtype_zone,NA-TE01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TE01,HA,,,0,sheet -,0
+hovedtype_zone,NA-TE02,MB+,,,1,sheet X,156
+hovedtype_zone,NA-TE02,NB,,,1,sheet X,152
+hovedtype_zone,NA-TE02,LA,,,1,sheet X,282
+hovedtype_zone,NA-TE02,MA,,,1,sheet X*,16
+hovedtype_zone,NA-TE02,HA,,,0,sheet -,0
+hovedtype_zone,NA-TE03,MB+,,,1,sheet X,643
+hovedtype_zone,NA-TE03,NB,,,1,sheet X,394
+hovedtype_zone,NA-TE03,LA,,,1,sheet X,230
+hovedtype_zone,NA-TE03,MA,,,0,sheet -,6
+hovedtype_zone,NA-TE03,HA,,,0,sheet -,0
+hovedtype_zone,NA-TE04,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TE04,NB,,,1,sheet X,2
+hovedtype_zone,NA-TE04,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TE04,MA,,,0,sheet -,0
+hovedtype_zone,NA-TE04,HA,,,0,sheet -,0
+hovedtype_zone,NA-TE05,MB+,,,0,sheet -,0
+hovedtype_zone,NA-TE05,NB,,,0,sheet -,0
+hovedtype_zone,NA-TE05,LA,,,1,sheet X*,31
+hovedtype_zone,NA-TE05,MA,,,1,sheet X,40
+hovedtype_zone,NA-TE05,HA,,,1,sheet X,481
+hovedtype_zone,NA-TE06,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TE06,NB,,,1,sheet X,0
+hovedtype_zone,NA-TE06,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TE06,MA,,,0,sheet -,0
+hovedtype_zone,NA-TE06,HA,,,0,sheet -,0
+hovedtype_zone,NA-TE07,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TE07,NB,,,1,sheet X,0
+hovedtype_zone,NA-TE07,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TE07,MA,,,0,sheet -,0
+hovedtype_zone,NA-TE07,HA,,,0,sheet -,0
+hovedtype_zone,NA-TE08,MB+,,,1,sheet X,364
+hovedtype_zone,NA-TE08,NB,,,1,sheet X,379
+hovedtype_zone,NA-TE08,LA,,,1,sheet X*,29
+hovedtype_zone,NA-TE08,MA,,,0,sheet -,0
+hovedtype_zone,NA-TE08,HA,,,0,sheet -,0
+hovedtype_zone,NA-TE09,MB+,,,1,sheet X*,0
+hovedtype_zone,NA-TE09,NB,,,1,sheet X,1
+hovedtype_zone,NA-TE09,LA,,,1,sheet X,28
+hovedtype_zone,NA-TE09,MA,,,0,sheet -,52
+hovedtype_zone,NA-TE09,HA,,,0,sheet -,0
+hovedtype_zone,NA-TF01,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TF01,NB,,,1,sheet X*,0
+hovedtype_zone,NA-TF01,LA,,,0,sheet -,0
+hovedtype_zone,NA-TF01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TF01,HA,,,0,sheet -,0
+hovedtype_zone,NA-TF02,MB+,,,1,sheet X,334
+hovedtype_zone,NA-TF02,NB,,,1,sheet X,10
+hovedtype_zone,NA-TF02,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TF02,MA,,,0,sheet -,0
+hovedtype_zone,NA-TF02,HA,,,0,sheet -,0
+hovedtype_zone,NA-TG01,MB+,,,1,sheet X,178
+hovedtype_zone,NA-TG01,NB,,,1,sheet X,166
+hovedtype_zone,NA-TG01,LA,,,1,sheet X,3070
+hovedtype_zone,NA-TG01,MA,,,1,sheet X,575
+hovedtype_zone,NA-TG01,HA,,,1,sheet X,82
+hovedtype_zone,NA-TH01,MB+,,,1,sheet X,11
+hovedtype_zone,NA-TH01,NB,,,1,sheet X,34
+hovedtype_zone,NA-TH01,LA,,,0,sheet -,0
+hovedtype_zone,NA-TH01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TH01,HA,,,0,sheet -,0
+hovedtype_zone,NA-TI01,MB+,,,1,sheet X,68
+hovedtype_zone,NA-TI01,NB,,,1,sheet X,5
+hovedtype_zone,NA-TI01,LA,,,0,sheet -,0
+hovedtype_zone,NA-TI01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TI01,HA,,,0,sheet -,0
+hovedtype_zone,NA-TK01,MB+,,,1,sheet X,5
+hovedtype_zone,NA-TK01,NB,,,1,sheet X,9
+hovedtype_zone,NA-TK01,LA,,,1,sheet X*,159
+hovedtype_zone,NA-TK01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TK01,HA,,,0,sheet -,0
+hovedtype_zone,NA-TK02,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TK02,NB,,,1,sheet X,0
+hovedtype_zone,NA-TK02,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TK02,MA,,,0,sheet -,0
+hovedtype_zone,NA-TK02,HA,,,0,sheet -,0
+hovedtype_zone,NA-TK03,MB+,,,1,sheet X,6
+hovedtype_zone,NA-TK03,NB,,,1,sheet X,1
+hovedtype_zone,NA-TK03,LA,,,0,sheet -,0
+hovedtype_zone,NA-TK03,MA,,,0,sheet -,0
+hovedtype_zone,NA-TK03,HA,,,0,sheet -,0
+hovedtype_zone,NA-TL01,MB+,,,1,sheet X,0
+hovedtype_zone,NA-TL01,NB,,,1,sheet X,0
+hovedtype_zone,NA-TL01,LA,,,1,sheet X*,0
+hovedtype_zone,NA-TL01,MA,,,0,sheet -,0
+hovedtype_zone,NA-TL01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VA01,MB+,,,1,sheet X,294
+hovedtype_zone,NA-VA01,NB,,,1,sheet X,674
+hovedtype_zone,NA-VA01,LA,,,1,sheet X,3321
+hovedtype_zone,NA-VA01,MA,,,,sheet - / conflict C6,49
+hovedtype_zone,NA-VA01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VB01,MB+,,,1,sheet X,111
+hovedtype_zone,NA-VB01,NB,,,1,sheet X,28
+hovedtype_zone,NA-VB01,LA,,,1,sheet X*,0
+hovedtype_zone,NA-VB01,MA,,,0,sheet -,0
+hovedtype_zone,NA-VB01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VC01,MB+,,,1,sheet X,0
+hovedtype_zone,NA-VC01,NB,,,1,sheet X,0
+hovedtype_zone,NA-VC01,LA,,,1,sheet X*,0
+hovedtype_zone,NA-VC01,MA,,,0,sheet -,0
+hovedtype_zone,NA-VC01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VC02,MB+,,,1,sheet X,0
+hovedtype_zone,NA-VC02,NB,,,1,sheet X,0
+hovedtype_zone,NA-VC02,LA,,,1,sheet X,8
+hovedtype_zone,NA-VC02,MA,,,,sheet - / conflict C9,0
+hovedtype_zone,NA-VC02,HA,,,0,sheet -,0
+hovedtype_zone,NA-VC03,MB+,,,1,sheet X,3
+hovedtype_zone,NA-VC03,NB,,,1,sheet X,31
+hovedtype_zone,NA-VC03,LA,,,1,sheet X,99
+hovedtype_zone,NA-VC03,MA,,,1,sheet X*,12
+hovedtype_zone,NA-VC03,HA,,,,sheet - / conflict C8,0
+hovedtype_zone,NA-VC04,MB+,,,0,sheet -,1
+hovedtype_zone,NA-VC04,NB,,,0,sheet -,6
+hovedtype_zone,NA-VC04,LA,,,1,sheet X,558
+hovedtype_zone,NA-VC04,MA,,,1,sheet X,306
+hovedtype_zone,NA-VC04,HA,,,,sheet - / conflict C7,0
+hovedtype_zone,NA-VE01,MB+,,,0,sheet -,0
+hovedtype_zone,NA-VE01,NB,,,1,sheet X*,0
+hovedtype_zone,NA-VE01,LA,,,1,sheet X*,3
+hovedtype_zone,NA-VE01,MA,,,1,sheet X*,0
+hovedtype_zone,NA-VE01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VF01,MB+,,,1,sheet X,307
+hovedtype_zone,NA-VF01,NB,,,1,sheet X,25
+hovedtype_zone,NA-VF01,LA,,,0,sheet -,0
+hovedtype_zone,NA-VF01,MA,,,0,sheet -,0
+hovedtype_zone,NA-VF01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VF02,MB+,,,1,sheet X,578
+hovedtype_zone,NA-VF02,NB,,,1,sheet X*,1
+hovedtype_zone,NA-VF02,LA,,,0,sheet -,0
+hovedtype_zone,NA-VF02,MA,,,0,sheet -,0
+hovedtype_zone,NA-VF02,HA,,,0,sheet -,0
+hovedtype_zone,NA-VG01,MB+,,,1,sheet X,0
+hovedtype_zone,NA-VG01,NB,,,1,sheet X,0
+hovedtype_zone,NA-VG01,LA,,,1,sheet X,0
+hovedtype_zone,NA-VG01,MA,,,0,sheet -,0
+hovedtype_zone,NA-VG01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VG02,MB+,,,1,sheet X,0
+hovedtype_zone,NA-VG02,NB,,,1,sheet X,0
+hovedtype_zone,NA-VG02,LA,,,1,sheet X,0
+hovedtype_zone,NA-VG02,MA,,,1,sheet X*,0
+hovedtype_zone,NA-VG02,HA,,,0,sheet -,0
+hovedtype_zone,NA-VI01,MB+,,,1,sheet X,41
+hovedtype_zone,NA-VI01,NB,,,1,sheet X,0
+hovedtype_zone,NA-VI01,LA,,,0,sheet -,0
+hovedtype_zone,NA-VI01,MA,,,0,sheet -,0
+hovedtype_zone,NA-VI01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VK01,MB+,,,1,sheet X,0
+hovedtype_zone,NA-VK01,NB,,,1,sheet X,0
+hovedtype_zone,NA-VK01,LA,,,1,sheet X*,0
+hovedtype_zone,NA-VK01,MA,,,0,sheet -,0
+hovedtype_zone,NA-VK01,HA,,,0,sheet -,0
+hovedtype_zone,NA-VK02,MB+,,,1,sheet X,0
+hovedtype_zone,NA-VK02,NB,,,1,sheet X,0
+hovedtype_zone,NA-VK02,LA,,,1,sheet X*,0
+hovedtype_zone,NA-VK02,MA,,,0,sheet -,0
+hovedtype_zone,NA-VK02,HA,,,0,sheet -,0
+hovedtype_zone,NA-IA01,MB+,,,0,sheet -,0
+hovedtype_zone,NA-IA01,NB,,,,sheet ? / conflict C12,9
+hovedtype_zone,NA-IA01,LA,,,1,sheet X,25
+hovedtype_zone,NA-IA01,MA,,,1,sheet X,107
+hovedtype_zone,NA-IA01,HA,,,1,sheet X,61
+lm_given_hovedtype_zone,NA-TA03,LA,LM-SV,0,1,figure,14563
+lm_given_hovedtype_zone,NA-TA03,LA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,LA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,LA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,LA,LM-SV,y,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,LA,LM-UF,bc,1,figure,1984
+lm_given_hovedtype_zone,NA-TA03,LA,LM-UF,de,1,figure,4777
+lm_given_hovedtype_zone,NA-TA03,LA,LM-UF,fg,1,figure,2685
+lm_given_hovedtype_zone,NA-TA03,LA,LM-UF,h,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,MA,LM-SV,0,1,figure,744
+lm_given_hovedtype_zone,NA-TA03,MA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,MA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,MA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,MA,LM-SV,y,0,figure,0
+lm_given_hovedtype_zone,NA-TA03,MA,LM-UF,bc,0,"figure (lower MA, pos. III) + message",27
+lm_given_hovedtype_zone,NA-TA03,MA,LM-UF,de,1,colleague review 2026-11-05,434
+lm_given_hovedtype_zone,NA-TA03,MA,LM-UF,fg,1,"figure (lower MA, pos. III) + message",248
+lm_given_hovedtype_zone,NA-TA03,MA,LM-UF,h,0,"figure (lower MA, pos. III) + message",0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-SV,0,1,figure (TA04 up to pos. VII) + message (never efg),0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-SV,ab,1,figure (TA04 up to pos. VII) + message (never efg),0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-SV,cd,1,figure (TA04 up to pos. VII) + message (never efg),0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-SV,efg,0,figure (TA04 up to pos. VII) + message (never efg),0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-SV,y,0,figure (TA04 up to pos. VII) + message (never efg),0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-UF,bc,1,figure + message,0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-UF,de,1,figure + message,0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-UF,fg,,figure + message / conflict C3,0
+lm_given_hovedtype_zone,NA-TA04,MA,LM-UF,h,0,figure + message,0
+lm_given_hovedtype_zone,NA-TC08,LA,LM-SV,0,0,figure,0
+lm_given_hovedtype_zone,NA-TC08,LA,LM-SV,ab,1,figure,3206
+lm_given_hovedtype_zone,NA-TC08,LA,LM-SV,cd,1,figure,1883
+lm_given_hovedtype_zone,NA-TC08,LA,LM-SV,efg,1,figure,174
+lm_given_hovedtype_zone,NA-TC08,LA,LM-SV,y,0,figure,0
+lm_given_hovedtype_zone,NA-TC08,MA,LM-SV,0,0,figure + message (ab only LA),0
+lm_given_hovedtype_zone,NA-TC08,MA,LM-SV,ab,1,colleague review 2026-11-05 (R1: allowed everywhere in MA),370
+lm_given_hovedtype_zone,NA-TC08,MA,LM-SV,cd,1,figure + message (ab only LA),786
+lm_given_hovedtype_zone,NA-TC08,MA,LM-SV,efg,1,figure + message (ab only LA),197
+lm_given_hovedtype_zone,NA-TC08,MA,LM-SV,y,0,figure + message (ab only LA),0
+lm_given_hovedtype_zone,NA-TC08,HA,LM-SV,0,0,figure + message (HA only efg),0
+lm_given_hovedtype_zone,NA-TC08,HA,LM-SV,ab,0,figure + message (HA only efg),0
+lm_given_hovedtype_zone,NA-TC08,HA,LM-SV,cd,0,figure + message (HA only efg),0
+lm_given_hovedtype_zone,NA-TC08,HA,LM-SV,efg,1,figure + message (HA only efg),0
+lm_given_hovedtype_zone,NA-TC08,HA,LM-SV,y,0,figure + message (HA only efg),0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-SV,0,1,figure,1697
+lm_given_hovedtype_zone,NA-TD06,LA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-SV,y,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,MA,LM-SV,0,1,figure,458
+lm_given_hovedtype_zone,NA-TD06,MA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,MA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,MA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,MA,LM-SV,y,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-UF,bc,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-UF,de,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-UF,fg,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,LA,LM-UF,h,1,figure,1697
+lm_given_hovedtype_zone,NA-TD06,MA,LM-UF,bc,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,MA,LM-UF,de,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,MA,LM-UF,fg,0,figure,0
+lm_given_hovedtype_zone,NA-TD06,MA,LM-UF,h,1,figure,458
+lm_given_hovedtype_zone,NA-VA01,LA,LM-SV,0,1,figure,3321
+lm_given_hovedtype_zone,NA-VA01,LA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-VA01,LA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-VA01,LA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-VA01,LA,LM-SV,y,0,figure,0
+lm_given_hovedtype_zone,NA-VA01,MA,LM-SV,0,1,figure,49
+lm_given_hovedtype_zone,NA-VA01,MA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-VA01,MA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-VA01,MA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-VA01,MA,LM-SV,y,0,figure,0
+lm_given_hovedtype_zone,NA-VC04,LA,LM-SV,0,0,figure (ab-ef; g has no wetland type),0
+lm_given_hovedtype_zone,NA-VC04,LA,LM-SV,ab,1,figure (ab-ef; g has no wetland type),219
+lm_given_hovedtype_zone,NA-VC04,LA,LM-SV,cd,1,figure (ab-ef; g has no wetland type),160
+lm_given_hovedtype_zone,NA-VC04,LA,LM-SV,efg,1,figure (ab-ef; g has no wetland type),2
+lm_given_hovedtype_zone,NA-VC04,LA,LM-SV,y,0,figure (ab-ef; g has no wetland type),0
+lm_given_hovedtype_zone,NA-VC04,MA,LM-SV,0,0,figure (ab-ef; g has no wetland type),0
+lm_given_hovedtype_zone,NA-VC04,MA,LM-SV,ab,1,colleague review 2026-11-05 (R1: allowed everywhere in MA),76
+lm_given_hovedtype_zone,NA-VC04,MA,LM-SV,cd,1,figure (ab-ef; g has no wetland type),101
+lm_given_hovedtype_zone,NA-VC04,MA,LM-SV,efg,1,figure (ab-ef; g has no wetland type),49
+lm_given_hovedtype_zone,NA-VC04,MA,LM-SV,y,0,figure (ab-ef; g has no wetland type),0
+lm_given_hovedtype_zone,NA-VC04,HA,LM-SV,0,0,"figure (scattered, ef)",0
+lm_given_hovedtype_zone,NA-VC04,HA,LM-SV,ab,0,"figure (scattered, ef)",0
+lm_given_hovedtype_zone,NA-VC04,HA,LM-SV,cd,0,"figure (scattered, ef)",0
+lm_given_hovedtype_zone,NA-VC04,HA,LM-SV,efg,1,"figure (scattered, ef)",0
+lm_given_hovedtype_zone,NA-VC04,HA,LM-SV,y,0,"figure (scattered, ef)",0
+lm_given_hovedtype_zone,NA-IA01,LA,LM-SV,0,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,LA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,LA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,LA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,LA,LM-SV,y,1,figure,25
+lm_given_hovedtype_zone,NA-IA01,MA,LM-SV,0,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,MA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,MA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,MA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,MA,LM-SV,y,1,figure,107
+lm_given_hovedtype_zone,NA-IA01,HA,LM-SV,0,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,HA,LM-SV,ab,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,HA,LM-SV,cd,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,HA,LM-SV,efg,0,figure,0
+lm_given_hovedtype_zone,NA-IA01,HA,LM-SV,y,1,figure,61
+lm_given_hovedtype_zone,NA-TG01,*,LM-SV,0,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-TG01,*,LM-SV,ab,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-TG01,*,LM-SV,cd,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-TG01,*,LM-SV,efg,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-TG01,*,LM-SV,y,0,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC02,*,LM-SV,0,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC02,*,LM-SV,ab,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC02,*,LM-SV,cd,0,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC02,*,LM-SV,efg,0,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC02,*,LM-SV,y,0,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC03,*,LM-SV,0,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC03,*,LM-SV,ab,1,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC03,*,LM-SV,cd,0,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC03,*,LM-SV,efg,0,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-VC03,*,LM-SV,y,0,colleague review 2026-11-05,0
+lm_given_hovedtype_zone,NA-TA01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TA02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TA03,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TA04,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TB01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC03,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC04,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC05,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC06,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC07,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TC08,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TD01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TD03,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TD04,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TD06,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE03,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE04,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE05,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE06,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE07,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE08,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TE09,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TF01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TF02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TG01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TH01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TI01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TK01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TK02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TK03,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TL01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VA01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VB01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VC01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VC02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VC03,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VC04,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VE01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VF01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VF02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VG01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VG02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VI01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VK01,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-VK02,*,LM-SV,y,0,decision 2026-11-10 (SV y only on IA01),0
+lm_given_hovedtype_zone,NA-TA01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TA02,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TA03,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TA04,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TB01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC02,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC03,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC04,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC05,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC06,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC07,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TC08,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TD01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TD03,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TD04,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TD06,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE02,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE03,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE04,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE05,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE06,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE07,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE08,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TE09,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TF01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TF02,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TG01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TH01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TI01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TK01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TK02,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TK03,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-TL01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_given_hovedtype_zone,NA-IA01,*,LM-VM,z,0,decision 2026-11-10 (VM z only on wetland types NA-V*),0
+lm_pair,*,*,LM-VM|LM-UF,bc|fg,0,figure (VM bc only at lynghei/leside and snowbed positions),0
+lm_pair,*,*,LM-VM|LM-UF,bc|h,0,figure (VM bc only at lynghei/leside and snowbed positions),0
+lm_pair,*,*,LM-VM|LM-KI,0a|dey,0,figure + LM-KI text (KI <= VM); already a recipe constraint,0
+lm_pair,*,*,LM-VM|LM-KI,bc|dey,0,figure + LM-KI text (KI <= VM); already a recipe constraint,0
+lm_given_hovedtype_zone,NA-TA04,*,LM-SV,efg,0,"decision 2026-11-16 (TA04 never SV efg, all zones)",0
+lm_given_hovedtype_zone,NA-TA02,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TA03,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TA04,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TB01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TC01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TC02,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TC03,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TC04,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TC05,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TC06,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TC07,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TD01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TD03,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TD04,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE02,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE03,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE04,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE05,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE06,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE07,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE08,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TE09,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TF01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TF02,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TG01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TH01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TI01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TK01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TK02,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TK03,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+lm_given_hovedtype_zone,NA-TL01,*,LM-UF,h,0,decision 2026-11-16 (UF h only on TD06 Rabbe),0
+hovedtype_zone,NA-TE05+NA-VE01,MB+,,,0,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0
+hovedtype_zone,NA-TE05+NA-VE01,NB,,,0,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0
+hovedtype_zone,NA-TE05+NA-VE01,LA,,,1,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0
+hovedtype_zone,NA-TE05+NA-VE01,MA,,,1,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0
+hovedtype_zone,NA-TE05+NA-VE01,HA,,,1,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0
+lm_given_hovedtype_zone,NA-TE05+NA-VE01,*,LM-SV,y,0,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0
+lm_given_hovedtype_zone,NA-TE05+NA-VE01,*,LM-VM,z,0,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0
+lm_given_hovedtype_zone,NA-TE05+NA-VE01,*,LM-UF,h,0,decision 2026-11-16 (TE05+VE01 treated as TE05: fastmark),0

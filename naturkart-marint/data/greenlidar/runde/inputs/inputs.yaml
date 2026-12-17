@@ -1,0 +1,15 @@
+# Inputs of models/greenlidar for this area, relative to this file. window_origin repeats the delivered
+# run's window lattice; intensity_table is the survey's training table (without one, the table is built
+# from the cloud's own bottom points).
+clouds:
+- cloud.laz
+epsg: 25832
+bottom_classes:
+- 40
+- 46
+rgb_bits: 8
+intensity_table: intensity_table.json
+depth: depth.tif
+window_origin:
+- 10125.871
+- 6945995.356

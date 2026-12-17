@@ -1,0 +1,14 @@
+name: example_review_202612
+reviewer: reviewer_1
+title: Example review of the dummy label polygons
+purpose: Made-up verdicts on the example polygons, showing what naturkart nin combine --reviews-dir does with keep,
+  discard, unsure and a suggested hovedtype. Not a real review.
+on_suggestion: relabel
+select:
+  datasets:
+  - naturkart_fgeo_desktop
+  - naturkart_fgeo_screened
+  - naturkart_marint_niva
+  - naturkart_novelty_sam3
+  - md_naturtyper
+  - natur_i_vern

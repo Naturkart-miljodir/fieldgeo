@@ -1,0 +1,57 @@
+# FKB polygons translated to NiN hovedtyper by Field Geospatial, one file per hovedtype.
+#
+# Dummy data: FKB (Kartverket) is not open data, so the files hold made-up rectangles, 2 per file in the lavland box and
+# 1 F (water) in the fjell box, placed where the example prediction has their class; FKB attributes emptied.
+dataset_id: fgeo_fkb_to_nin_hovedtype
+description: Felles kartdatabase polygons for roads, water, forest, wetlands and urban areas, translated in-house by Field Geospatial into NiN hovedtyper and screened in FiftyOne by a Field Geospatial screener. One raw file per hovedtype, each its own source_batch.
+spatial_type: polygon
+nin_version: NiN3.0
+
+raw_dataset_paths:
+- path: data/nin/fgeo_fkb_to_nin_hovedtype/F_merged.gpkg
+  batch: fkb_F
+- path: data/nin/fgeo_fkb_to_nin_hovedtype/TB01_merged.gpkg
+  batch: fkb_TB01
+- path: data/nin/fgeo_fkb_to_nin_hovedtype/TM01_merged.gpkg
+  batch: fkb_TM01
+- path: data/nin/fgeo_fkb_to_nin_hovedtype/TM03_merged.gpkg
+  batch: fkb_TM03
+- path: data/nin/fgeo_fkb_to_nin_hovedtype/TN03_merged.gpkg
+  batch: fkb_TN03
+- path: data/nin/fgeo_fkb_to_nin_hovedtype/TO01_merged.gpkg
+  batch: fkb_TO01
+- path: data/nin/fgeo_fkb_to_nin_hovedtype/VA01_merged.gpkg
+  batch: fkb_VA01
+derived_from: fkb
+processed_save_path: outputs/nin/harmonized/fgeo_fkb_to_nin_hovedtype.parquet
+
+# Column mappings (source column -> target column)
+column_mappings:
+  geometry: geometry
+  LOKALID: registration_id
+
+# Columns holding NiN codes as registered, most detailed first
+nin_code_columns:
+  - nin_kode
+
+# Quality filters
+quality_filters:
+  - name: remove_no_nin_code
+    description: Remove entries without NiN hovedtype code
+    condition: "nin_kode.notna() and nin_kode != ''"
+
+# Code aliases - map shorthand codes to canonical NiN codes
+code_aliases:
+  "F": "NA-F"
+
+# Accepted extra codes beyond the target hierarchy level
+accepted_extra_codes:
+  - "NA-F"
+
+# Preprocessing
+preprocessing:
+  spatial_deduplication:
+    enabled: true
+    conflict_policy: drop_conflicts
+  fix_geometries: true
+  validate_nin_codes: true

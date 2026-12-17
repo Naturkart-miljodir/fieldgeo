@@ -1,0 +1,24 @@
+# Spring candidates (high LM-KI) in the fjell area, coded as the NA-VC04 våt- og kildesnøleie kartleggingsenheter
+# VC04-M020-01 kalkfattig til litt rikt moderat våtsnøleie og kildepåvirket snøleie,
+# VC04-M020-02 sterkt kalkrikt våtsnøleie og kildepåvirket snøleie and
+# VC04-M020-03 kalkfattig til litt rikt sent våtsnøleie og kilde-utgaver av snøleie (one of them).
+# Source batch fgeo_rule_kilde_202610 ('rule' rows) in configs/nin/datasets/naturkart_fgeo_desktop.yaml.
+name: kilde
+domain: kilde
+res_m: 2
+
+inputs:
+  pred: <hovedtype probabilities of the fjell model, one band per class, 0-100 (naturkart predict *_nin_pred_raw.tif)>
+  dtm: <national 1 m DTM (Kartverket), gaps filled>
+  fjell_aoi: <fjell area polygons>
+
+params:
+  pred_band_vc04: 15  # NA-VC04 in the fjell class order (src/naturkart/class_systems.yaml, band = id + 1)
+  curv_sigma_m: 5
+  slope_sigma_m: 20
+
+# NA-VC04 probability, a concave hollow at 5 m smoothing, a slope at 20 m smoothing
+rules:
+  "VC04-M020-01|VC04-M020-02|VC04-M020-03": fjell & (p_vc04 >= 70) & (curv > 0) & (slope >= 6)
+
+min_area_m2: 50

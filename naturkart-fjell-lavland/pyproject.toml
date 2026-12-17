@@ -1,0 +1,52 @@
+[project]
+name = "naturkart"
+version = "0.1.0"
+description = "NiN hovedtype mapping pipeline (fjell and lavland): NiN training labels, model inference and postprocessing"
+readme = "README.md"
+requires-python = ">=3.12"
+# The geospatial stack is pinned to the versions the delivered maps were made with:
+# GEOS and GDAL versions change polygon and raster details.
+dependencies = [
+    "affine==2.4.0",
+    "click>=8.1",
+    "geopandas==1.0.1",
+    "loguru>=0.7",
+    "numpy==2.2.6",
+    "pandas==2.3.1",
+    "pyarrow==23.0.1",
+    "pyogrio==0.11.1",
+    "pyyaml>=6.0",
+    "rasterio==1.5.2",
+    "safetensors>=0.6",
+    "scipy==1.14.1",
+    "shapely==2.1.1",
+    "torch==2.10.0",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+naturkart = "naturkart.cli:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naturkart"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+embeddings = [
+    "transformers==5.5.4",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["scripts/zones"]  # standalone scripts, not part of the package (scripts/zones/README.md)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
